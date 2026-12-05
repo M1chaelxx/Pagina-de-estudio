@@ -20,7 +20,15 @@
             <li class="rounded-lg bg-white p-3 shadow-sm">✅ Tailwind CSS funcionando</li>
         </ul>
 
-        <p class="mt-8 text-xs text-slate-400">Próximo paso: usuarios y roles (Etapa 2).</p>
+        <div class="mt-8 flex gap-3">
+            @auth
+                <a href="{{ route('panel') }}" class="rounded-lg bg-sky-500 px-5 py-2.5 font-semibold text-white hover:bg-sky-600">Ir a mi panel</a>
+            @else
+                <a href="{{ route('login') }}" class="rounded-lg border border-sky-500 px-5 py-2.5 font-semibold text-sky-600 hover:bg-sky-50">Ingresar</a>
+                <a href="{{ route('registro') }}" class="rounded-lg bg-sky-500 px-5 py-2.5 font-semibold text-white hover:bg-sky-600">Crear cuenta</a>
+            @endauth
+        </div>
+        <p class="mt-6 text-xs text-slate-400">Etapa 2 lista: usuarios y roles.</p>
     </main>
 </body>
 </html>

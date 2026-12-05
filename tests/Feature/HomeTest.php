@@ -8,7 +8,7 @@ class HomeTest extends TestCase
 {
     public function test_la_portada_carga_correctamente(): void
     {
-        $this->get('/')->assertOk()->assertSee('Etapa 1 completa');
+        $this->get('/')->assertOk()->assertSee('Etapa 1 completa')->assertSee('Crear cuenta');
     }
 
     public function test_idioma_y_zona_horaria_de_argentina(): void

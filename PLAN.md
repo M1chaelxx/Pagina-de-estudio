@@ -17,9 +17,10 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - Resultado: sitio vacío que abre en `http://pagina-de-estudio.test`.
 
 ## Etapa 2 – Usuarios y roles
-- ☐ Registro, login, recuperar contraseña, verificación de email.
-- ☐ Roles: admin, profesor, alumno (Spatie Permission).
-- ☐ Usuario admin de ejemplo.
+- ☑ Registro, login, cerrar sesión, recuperar contraseña.
+- ☐ Verificación de email (se hace en la Etapa 9, junto con los emails).
+- ☑ Roles: admin, profesor, alumno (Spatie Permission).
+- ☑ Usuario admin de ejemplo.
 
 ## Etapa 3 – Panel de administración (Filament)
 - ☐ CRUD de usuarios, materias, lecciones, ejercicios, documentos.

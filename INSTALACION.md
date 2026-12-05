@@ -28,6 +28,24 @@ npm install
 npm run build
 ```
 
+## Usuarios de prueba (solo en tu computadora)
+Para crearlos (una vez, y cada vez que quieras empezar de cero):
+
+```
+php artisan migrate:fresh --seed
+```
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | admin@estudiopro.test | password |
+| Profesor | profesor@estudiopro.test | password |
+| Alumno | alumno@estudiopro.test | password |
+
+`migrate:fresh` **borra todos los datos** y los vuelve a crear. Úsalo solo mientras desarrollamos.
+
+## Emails en desarrollo
+Los correos (por ejemplo "recuperar contraseña") no se envían: se guardan en `storage\logs\laravel.log`. Abre ese archivo y busca el enlace.
+
 ## Para ver el diseño (maqueta)
 Abrir `maqueta\index.html` con doble clic.
 
