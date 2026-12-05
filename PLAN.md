@@ -6,14 +6,14 @@ La carpeta `maqueta/` es solo el diseño de referencia (datos inventados).
 Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 
 ## Etapa 0 – Preparación (tú)
-- ☐ Instalar Laravel Herd (Windows) y Git.
-- ☐ Clonar el repositorio dentro de la carpeta `Herd`.
+- ☑ Instalar Laravel Herd (Windows) y GitHub Desktop.
+- ☑ Clonar el repositorio dentro de la carpeta `Herd`.
 
 ## Etapa 1 – Base del proyecto
-- ☐ Crear proyecto Laravel en la raíz del repo, idioma español, zona horaria Argentina.
-- ☐ Base de datos SQLite para desarrollo.
-- ☐ Tailwind y Livewire instalados.
-- ☐ README con pasos para encenderlo en Herd.
+- ☑ Crear proyecto Laravel en la raíz del repo, idioma español, zona horaria Argentina.
+- ☑ Base de datos SQLite para desarrollo.
+- ☑ Tailwind y Livewire instalados.
+- ☑ README con pasos para encenderlo en Herd.
 - Resultado: sitio vacío que abre en `http://pagina-de-estudio.test`.
 
 ## Etapa 2 – Usuarios y roles
