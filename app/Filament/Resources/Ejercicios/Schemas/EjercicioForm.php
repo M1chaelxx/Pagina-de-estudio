@@ -19,7 +19,7 @@ class EjercicioForm
             Section::make('Datos del ejercicio')->columns(2)->columnSpanFull()->schema([
                 Select::make('leccion_id')
                     ->label('Lección')
-                    ->relationship('leccion', 'titulo', fn (Builder $q) => $q->gestionablePor(auth()->user()))
+                    ->relationship('leccion', 'titulo', fn (Builder $query) => $query->gestionablePor(auth()->user()))
                     ->searchable()
                     ->preload()
                     ->required(),

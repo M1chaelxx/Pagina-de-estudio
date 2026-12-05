@@ -37,7 +37,7 @@ class MateriaForm
                     ->unique(ignoreRecord: true),
                 Select::make('profesor_id')
                     ->label('Profesor')
-                    ->relationship('profesor', 'name', fn (Builder $q) => $q->role('profesor'))
+                    ->relationship('profesor', 'name', fn (Builder $query) => $query->role('profesor'))
                     ->searchable()
                     ->preload()
                     ->visible(fn () => auth()->user()->hasRole('admin')),

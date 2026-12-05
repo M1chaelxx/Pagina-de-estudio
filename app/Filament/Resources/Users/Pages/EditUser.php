@@ -17,4 +17,9 @@ class EditUser extends EditRecord
                 ->hidden(fn ($record) => $record->is(auth()->user())),
         ];
     }
+
+    protected function getRedirectUrl(): ?string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

@@ -18,7 +18,7 @@ class LeccionForm
             Section::make('Datos de la lección')->columns(2)->columnSpanFull()->schema([
                 Select::make('materia_id')
                     ->label('Materia')
-                    ->relationship('materia', 'nombre', fn (Builder $q) => $q->gestionablePor(auth()->user()))
+                    ->relationship('materia', 'nombre', fn (Builder $query) => $query->gestionablePor(auth()->user()))
                     ->searchable()
                     ->preload()
                     ->required(),

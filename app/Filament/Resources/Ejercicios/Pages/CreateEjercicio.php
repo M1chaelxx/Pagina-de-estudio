@@ -8,4 +8,9 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateEjercicio extends CreateRecord
 {
     protected static string $resource = EjercicioResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }
