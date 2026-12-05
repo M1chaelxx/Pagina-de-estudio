@@ -104,8 +104,8 @@ class AutenticacionTest extends TestCase
     public function test_un_usuario_logueado_no_ve_login_ni_registro(): void
     {
         $this->actingAs($this->usuarioConRol('alumno'));
-        $this->get('/ingresar')->assertRedirect();
-        $this->get('/registro')->assertRedirect();
+        $this->get('/ingresar')->assertRedirect('/panel');
+        $this->get('/registro')->assertRedirect('/panel');
     }
 
     public function test_recuperar_contrasena(): void
@@ -124,6 +124,16 @@ class AutenticacionTest extends TestCase
 
         $this->post('/ingresar', ['email' => $usuario->email, 'password' => 'nueva-clave-456'])
             ->assertRedirect('/panel');
+    }
+
+    public function test_el_correo_de_recuperacion_esta_en_espanol(): void
+    {
+        $usuario = User::factory()->create();
+        $correo = (new ResetPassword('token-de-prueba'))->toMail($usuario);
+        $texto = $correo->subject.' '.implode(' ', $correo->introLines).' '.$correo->actionText;
+
+        $this->assertStringContainsString('Restablece tu contraseña', $texto);
+        $this->assertStringContainsString('Restablecer contraseña', $texto);
     }
 
     public function test_existen_los_tres_roles(): void
