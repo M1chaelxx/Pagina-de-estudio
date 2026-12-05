@@ -38,6 +38,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 .rv .card{transition:transform .25s,box-shadow .25s}.rv .card:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0002}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#mascot{display:none!important}}
 .lock{opacity:.55}.art{height:110px;border-radius:10px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:40px}
+
+.view{position:relative}
+.deco{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:0}
+.view.fx>*:not(.deco):not(#mascot){position:relative;z-index:1}
+.di{position:absolute;will-change:transform;color:#0ea5e9}.di span{display:block;animation:flt 7s ease-in-out infinite;font-weight:700}
+@keyframes flt{50%{transform:translateY(-16px) rotate(9deg)}}
+.card.rv.in{transition:opacity .8s ease,transform .25s ease,box-shadow .25s ease}.card.rv.in:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0002}
+@media(prefers-reduced-motion:reduce){.di span{animation:none}}
 @media(max-width:900px){.g2,.g3,.g4,.stats{grid-template-columns:1fr}.lay{flex-direction:column}.side{width:auto}}
 </style></head><body>
 <div class="tabs"><b>PÚBLICO</b><button data-v="landing" class="on">Landing y planes</button><button data-v="muestra">Clase gratis</button><button data-v="blog">Blog</button><button data-v="contacto">Contacto</button><button data-v="pago">Registro y pago</button>
@@ -180,15 +188,30 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 <div class="tech">🔧 Menú del alumno logueado: reemplaza al público para no distraerlo. Laravel + Livewire.</div></div></div>
 
 <div id="prog"></div><script>
-function show(v,sid){document.querySelectorAll('.tabs button,.view').forEach(e=>e.classList.remove('on'));var t=document.querySelector('.tabs button[data-v="'+v+'"]');if(t)t.classList.add('on');document.getElementById(v).classList.add('on');
- if(sid){var el=document.getElementById(sid);if(el){el.classList.add('in');el.scrollIntoView({behavior:'smooth',block:'start'})}}else scrollTo(0,0);update();io();}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-document.addEventListener('click',e=>{var a=e.target.closest('[data-go]');if(a)show(a.dataset.go,a.dataset.s)});
-var obs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
-function io(){document.querySelectorAll('.view.on .rv:not(.in)').forEach(e=>obs.observe(e))}
+var ICONS=['📐','∑','π','⚛️','🧪','💻','📚','✏️','∫','√','🔬','🧮','💡','📖','∞','🎯'],mx=0,my=0,sd=7;
+function rnd(){var r=Math.sin(sd++)*10000;return r-Math.floor(r)}
+var views=[].slice.call(document.querySelectorAll('.view')).filter(function(v){return v.id.indexOf('a-')!==0});
+views.forEach(function(v){v.classList.add('fx');var d=document.createElement('div');d.className='deco';v.insertBefore(d,v.firstChild);
+ if(v.id!=='landing'){v.querySelectorAll('.card,.tech').forEach(function(c,i){c.classList.add('rv');var par=c.parentElement;
+  if(par&&par.classList.contains('g2')){c.classList.add(c===par.children[0]?'l':'r')}c.style.transitionDelay=((i%4)*90)+'ms'})}});
+function build(v){if(v._b||!v.offsetHeight||!v.classList.contains('fx'))return;v._b=1;var d=v.querySelector('.deco'),h=v.offsetHeight,n=Math.max(7,Math.round(h/120));
+ for(var i=0;i<n;i++){var e=document.createElement('div'),ic=ICONS[Math.floor(rnd()*ICONS.length)],sz=34+Math.round(rnd()*34);
+  e.className='di';e.dataset.sp=((rnd()-.5)*.3).toFixed(3);e.dataset.d=(8+rnd()*28).toFixed(0);
+  e.style.left=(2+rnd()*94)+'%';e.style.top=((i+.4+rnd()*.4)/n*100)+'%';e.style.fontSize=sz+'px';e.style.opacity=(.2+rnd()*.2).toFixed(2);
+  var sp=document.createElement('span');sp.textContent=ic;sp.style.animationDelay=(-rnd()*6).toFixed(1)+'s';e.appendChild(sp);d.appendChild(e)}}
+function show(v,sid){document.querySelectorAll('.tabs button,.view').forEach(function(e){e.classList.remove('on')});var t=document.querySelector('.tabs button[data-v="'+v+'"]');if(t)t.classList.add('on');var vw=document.getElementById(v);vw.classList.add('on');build(vw);
+ if(sid){var el=document.getElementById(sid);if(el){el.classList.add('in');el.scrollIntoView({behavior:'smooth',block:'start'})}}else scrollTo(0,0);update();io()}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a)show(a.dataset.go,a.dataset.s)});
+var obs=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);setTimeout(function(){x.target.style.transitionDelay='0ms'},1300)}})},{threshold:.12});
+function io(){document.querySelectorAll('.view.on .rv:not(.in)').forEach(function(e){obs.observe(e)})}
 function update(){var y=scrollY,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,y/max);
  document.getElementById('prog').style.width=(p*100)+'%';
- document.querySelectorAll('#landing .blob').forEach(b=>b.style.transform='translateY('+(y*b.dataset.sp)+'px) rotate('+(y*0.05)+'deg)');
+ document.querySelectorAll('#landing .blob').forEach(function(b){b.style.transform='translateY('+(y*b.dataset.sp)+'px) rotate('+(y*0.05)+'deg)'});
+ var v=document.querySelector('.view.on');if(v&&v.classList.contains('fx')){var off=-v.getBoundingClientRect().top;
+  v.querySelectorAll('.di').forEach(function(e){var d=+e.dataset.d,s=+e.dataset.sp;e.style.transform='translate('+(mx*d)+'px,'+(off*s+my*d)+'px)'})}
  var m=document.getElementById('mascot');m.style.transform='translate('+(Math.sin(p*Math.PI*6)*-140)+'px,'+(Math.sin(p*Math.PI*3)*110)+'px) rotate('+(p*720)+'deg)'}
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();io();
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;update()},{passive:true});
+build(document.getElementById('landing'));update();io();
 </script></body></html>
