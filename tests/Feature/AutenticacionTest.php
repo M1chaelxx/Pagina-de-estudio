@@ -93,12 +93,12 @@ class AutenticacionTest extends TestCase
         $this->actingAs($this->usuarioConRol('alumno'))->get('/panel')->assertOk()->assertSee('Alumno');
     }
 
-    public function test_solo_el_admin_entra_a_administracion(): void
+    public function test_solo_admin_y_profesor_entran_al_panel_de_administracion(): void
     {
         $this->get('/admin')->assertRedirect('/ingresar');
         $this->actingAs($this->usuarioConRol('alumno'))->get('/admin')
             ->assertForbidden()->assertSee('No tienes permiso');
-        $this->actingAs($this->usuarioConRol('profesor'))->get('/admin')->assertForbidden();
+        $this->actingAs($this->usuarioConRol('profesor'))->get('/admin')->assertOk();
         $this->actingAs($this->usuarioConRol('admin'))->get('/admin')->assertOk();
     }
 

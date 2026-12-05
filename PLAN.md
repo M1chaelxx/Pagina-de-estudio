@@ -23,8 +23,13 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☑ Usuario admin de ejemplo.
 
 ## Etapa 3 – Panel de administración (Filament)
-- ☐ CRUD de usuarios, materias, lecciones, ejercicios, documentos.
-- ☐ Panel de resumen con estadísticas.
+- ☑ Panel en `/admin` para admin y profesor (el alumno no entra).
+- ☑ Gestión de usuarios y roles (solo admin).
+- ☑ Materias, lecciones, ejercicios (con archivos) y documentos.
+- ☑ Cada profesor ve y edita solo su propio contenido; el admin ve todo.
+- ☑ Escritorio con resumen de cifras.
+- ☑ Contenido de ejemplo en local (4 materias, 9 lecciones).
+- ☐ Ordenar lecciones arrastrando (mejora opcional).
 
 ## Etapa 4 – Pantallas públicas (diseño de la maqueta)
 - ☐ Portada con todas las secciones y efectos de scroll.

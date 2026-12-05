@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
 
         if (app()->environment('local')) {
             $this->call(UsuariosDemoSeeder::class);
+            $this->call(ContenidoDemoSeeder::class);
         }
     }
 }

@@ -24,7 +24,4 @@ Route::middleware('auth')->group(function () {
     Route::post('/salir', [SesionController::class, 'destroy'])->name('logout');
 
     Route::view('/panel', 'panel')->name('panel');
-
-    // Provisorio: en la Etapa 3 lo reemplaza el panel de administración (Filament).
-    Route::view('/admin', 'admin')->middleware('role:admin')->name('admin');
 });

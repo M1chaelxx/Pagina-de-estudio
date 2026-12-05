@@ -46,6 +46,12 @@ php artisan migrate:fresh --seed
 ## Emails en desarrollo
 Los correos (por ejemplo "recuperar contraseña") no se envían: se guardan en `storage\logs\laravel.log`. Abre ese archivo y busca el enlace.
 
+## Panel de administración
+Ingresa con el administrador o el profesor y abre **http://pagina-de-estudio.test/admin**
+(también hay una tarjeta "Administración" en **Mi panel**).
+
+Los archivos que subas (documentos, archivos de ejercicios) se guardan en `storage\app\private`.
+
 ## Para ver el diseño (maqueta)
 Abrir `maqueta\index.html` con doble clic.
 
