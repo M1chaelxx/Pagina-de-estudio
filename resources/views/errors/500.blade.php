@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('codigo', '500')
+@section('icono', '🛠️')
+@section('titulo', 'Algo salió mal de nuestro lado')
+@section('mensaje', 'Ya estamos al tanto. Inténtalo de nuevo en unos minutos.')

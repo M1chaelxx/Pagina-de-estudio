@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('codigo', '403')
+@section('icono', '🔒')
+@section('titulo', 'No tienes permiso para entrar aquí')
+@section('mensaje', 'Tu cuenta no tiene acceso a esta sección. Si crees que es un error, escríbenos.')

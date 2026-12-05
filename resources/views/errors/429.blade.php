@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('codigo', '429')
+@section('icono', '🚦')
+@section('titulo', 'Demasiados intentos')
+@section('mensaje', 'Espera un momento antes de volver a intentarlo.')

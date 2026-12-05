@@ -96,7 +96,8 @@ class AutenticacionTest extends TestCase
     public function test_solo_el_admin_entra_a_administracion(): void
     {
         $this->get('/admin')->assertRedirect('/ingresar');
-        $this->actingAs($this->usuarioConRol('alumno'))->get('/admin')->assertForbidden();
+        $this->actingAs($this->usuarioConRol('alumno'))->get('/admin')
+            ->assertForbidden()->assertSee('No tienes permiso');
         $this->actingAs($this->usuarioConRol('profesor'))->get('/admin')->assertForbidden();
         $this->actingAs($this->usuarioConRol('admin'))->get('/admin')->assertOk();
     }
@@ -134,6 +135,11 @@ class AutenticacionTest extends TestCase
 
         $this->assertStringContainsString('Restablece tu contraseña', $texto);
         $this->assertStringContainsString('Restablecer contraseña', $texto);
+    }
+
+    public function test_la_pagina_inexistente_muestra_el_error_en_espanol(): void
+    {
+        $this->get('/no-existe')->assertNotFound()->assertSee('No encontramos esa página');
     }
 
     public function test_existen_los_tres_roles(): void

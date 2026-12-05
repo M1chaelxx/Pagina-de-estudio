@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('codigo', '419')
+@section('icono', '⏳')
+@section('titulo', 'Tu sesión venció')
+@section('mensaje', 'Vuelve atrás, recarga la página e inténtalo de nuevo.')
