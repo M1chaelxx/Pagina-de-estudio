@@ -1,0 +1,68 @@
+# Plan de construcción – Plataforma de estudio
+
+Stack: Laravel + Livewire + Filament + Spatie Permission · Mercado Pago · Cloudflare (R2 y Stream) · Laravel Herd en desarrollo (Windows) · SQLite en local, MySQL/PostgreSQL en producción.
+La carpeta `maqueta/` es solo el diseño de referencia (datos inventados).
+
+Estado: ☐ pendiente · ◐ en curso · ☑ hecho
+
+## Etapa 0 – Preparación (tú)
+- ☐ Instalar Laravel Herd (Windows) y Git.
+- ☐ Clonar el repositorio dentro de la carpeta `Herd`.
+
+## Etapa 1 – Base del proyecto
+- ☐ Crear proyecto Laravel en la raíz del repo, idioma español, zona horaria Argentina.
+- ☐ Base de datos SQLite para desarrollo.
+- ☐ Tailwind y Livewire instalados.
+- ☐ README con pasos para encenderlo en Herd.
+- Resultado: sitio vacío que abre en `http://pagina-de-estudio.test`.
+
+## Etapa 2 – Usuarios y roles
+- ☐ Registro, login, recuperar contraseña, verificación de email.
+- ☐ Roles: admin, profesor, alumno (Spatie Permission).
+- ☐ Usuario admin de ejemplo.
+
+## Etapa 3 – Panel de administración (Filament)
+- ☐ CRUD de usuarios, materias, lecciones, ejercicios, documentos.
+- ☐ Panel de resumen con estadísticas.
+
+## Etapa 4 – Pantallas públicas (diseño de la maqueta)
+- ☐ Portada con todas las secciones y efectos de scroll.
+- ☐ Materias, Clase gratis, Blog, Contacto.
+
+## Etapa 5 – Zona del alumno
+- ☐ Inicio del alumno, listado de materias, página de clase.
+- ☐ Ejercicios con archivos, biblioteca de documentos, progreso.
+- ☐ Efectos de fondo en los paneles del alumno.
+
+## Etapa 6 – Videos y archivos protegidos
+- ☐ Cloudflare R2 (documentos) y Cloudflare Stream (videos) con enlaces firmados.
+- ☐ Bloqueo por suscripción (middleware).
+
+## Etapa 7 – Cobros con Mercado Pago
+- ☐ Planes (mensual / anual), prueba gratis de 7 días.
+- ☐ Suscripción, cancelación, historial de pagos.
+- ☐ Webhooks: activar o cortar acceso según el pago.
+- ☐ Precios editables desde el panel.
+
+## Etapa 8 – Foro (y chat opcional)
+- ☐ Preguntas, respuestas, "marcar como resuelta", moderación.
+- ☐ Chat en tiempo real (Laravel Reverb) solo si hace falta.
+
+## Etapa 9 – Emails y avisos
+- ☐ Bienvenida, pago fallido, fin de prueba, nueva clase.
+
+## Etapa 10 – Pruebas y seguridad
+- ☐ Pruebas automáticas de permisos y de cobro (modo sandbox).
+- ☐ Revisión de que nadie accede a contenido sin suscripción.
+
+## Etapa 11 – Publicación
+- ☐ Servidor, dominio, Cloudflare, HTTPS, copias de seguridad.
+
+## Etapa 12 – Legal y operación (con contador/abogado)
+- ☐ Términos, privacidad, facturación (AFIP).
+
+## Qué necesita el dueño del proyecto
+- Cuenta de vendedor de Mercado Pago (credenciales de prueba y reales).
+- Cuenta de Cloudflare (R2 y Stream).
+- Dominio y servidor (más adelante).
+- Contenido real: videos, PDFs, textos, fotos de profesores.
