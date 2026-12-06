@@ -4,21 +4,61 @@ namespace App\Http\Controllers;
 
 use App\Models\Leccion;
 use App\Models\Materia;
+use App\Models\Progreso;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class LeccionController extends Controller
 {
-    public function show(string $slug, int $leccion): View
+    public function show(Request $request, string $slug, int $leccion): View
     {
         $materia = Materia::where('publicada', true)->where('slug', $slug)->firstOrFail();
         $leccion = $materia->lecciones()->where('publicada', true)->where('id', $leccion)->firstOrFail();
 
-        // Hasta la Etapa 7 (cobros), solo las clases gratuitas se ven completas.
-        $abierta = $leccion->es_gratis;
+        $usuario = $request->user();
+        $abierta = $leccion->estaAbiertaPara($usuario);
 
         $ejercicios = $abierta ? $leccion->ejercicios()->where('publicado', true)->get() : collect();
-        $siguientes = $materia->lecciones()->where('publicada', true)->get();
+        $clases = $materia->lecciones()->where('publicada', true)->get();
 
-        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'siguientes'));
+        $completadas = collect();
+        $completada = false;
+
+        if ($usuario) {
+            $completadas = Progreso::where('user_id', $usuario->id)->where('completada', true)->whereIn('leccion_id', $clases->pluck('id'))->pluck('leccion_id');
+            $completada = $completadas->contains($leccion->id);
+
+            if ($abierta) {
+                Progreso::updateOrCreate(
+                    ['user_id' => $usuario->id, 'leccion_id' => $leccion->id],
+                    ['ultima_vista_en' => now()],
+                );
+            }
+        }
+
+        $posicion = $clases->search(fn ($c) => $c->id === $leccion->id);
+        $siguiente = $clases->get($posicion + 1);
+
+        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente'));
+    }
+
+    public function completar(Request $request, string $slug, int $leccion): RedirectResponse
+    {
+        $materia = Materia::where('publicada', true)->where('slug', $slug)->firstOrFail();
+        $leccion = $materia->lecciones()->where('publicada', true)->where('id', $leccion)->firstOrFail();
+
+        abort_unless($leccion->estaAbiertaPara($request->user()), 403);
+
+        $progreso = Progreso::firstOrNew(['user_id' => $request->user()->id, 'leccion_id' => $leccion->id]);
+        $terminar = ! $progreso->completada;
+
+        $progreso->fill([
+            'completada' => $terminar,
+            'completada_en' => $terminar ? now() : null,
+            'ultima_vista_en' => now(),
+        ])->save();
+
+        return back()->with($terminar ? 'clase_completada' : 'estado', $terminar ? true : 'Quitaste la marca de completada.');
     }
 }

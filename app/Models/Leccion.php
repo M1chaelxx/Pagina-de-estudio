@@ -26,6 +26,17 @@ class Leccion extends Model
         return $this->belongsTo(Materia::class);
     }
 
+    public function progresos(): HasMany
+    {
+        return $this->hasMany(Progreso::class);
+    }
+
+    /** Una clase se ve completa si es gratuita o si el usuario tiene acceso. */
+    public function estaAbiertaPara(?User $usuario): bool
+    {
+        return $this->es_gratis || ($usuario?->tieneAcceso() ?? false);
+    }
+
     public function ejercicios(): HasMany
     {
         return $this->hasMany(Ejercicio::class)->orderBy('orden');

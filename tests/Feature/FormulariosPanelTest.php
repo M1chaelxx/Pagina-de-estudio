@@ -244,5 +244,6 @@ class FormulariosPanelTest extends TestCase
         foreach ($ejercicio->archivos as $ruta) {
             Storage::disk('local')->assertExists($ruta);
         }
+        $this->assertSame(['enunciado.pdf', 'diagrama.png'], array_map(fn ($r) => $ejercicio->nombreArchivo($r), $ejercicio->archivos));
     }
 }

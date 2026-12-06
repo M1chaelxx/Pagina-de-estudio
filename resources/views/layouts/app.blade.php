@@ -21,17 +21,24 @@
             <a href="{{ route('inicio') }}" class="text-xl font-bold">Estudio<span class="text-sky-500">Pro</span></a>
 
             <nav class="hidden items-center gap-6 lg:flex" aria-label="Menú principal">
-                <a href="{{ route('materias.index') }}" class="{{ $enlace(request()->routeIs('materias.*', 'lecciones.*')) }}">Materias</a>
-                <a href="{{ route('clase-gratis') }}" class="{{ $enlace(request()->routeIs('clase-gratis')) }}">Clase gratis</a>
-                <a href="{{ route('inicio') }}#como" class="{{ $enlace(false) }}">Cómo funciona</a>
-                <a href="{{ route('inicio') }}#precios" class="{{ $enlace(false) }}">Precios</a>
-                <a href="{{ route('blog.index') }}" class="{{ $enlace(request()->routeIs('blog.*')) }}">Blog</a>
-                <a href="{{ route('contacto') }}" class="{{ $enlace(request()->routeIs('contacto')) }}">Contacto</a>
+                @auth
+                    <a href="{{ route('panel') }}" class="{{ $enlace(request()->routeIs('panel')) }}">Mi panel</a>
+                    <a href="{{ route('materias.index') }}" class="{{ $enlace(request()->routeIs('materias.*', 'lecciones.*')) }}">Materias</a>
+                    <a href="{{ route('documentos.index') }}" class="{{ $enlace(request()->routeIs('documentos.*')) }}">Documentos</a>
+                    <a href="{{ route('blog.index') }}" class="{{ $enlace(request()->routeIs('blog.*')) }}">Blog</a>
+                    <a href="{{ route('contacto') }}" class="{{ $enlace(request()->routeIs('contacto')) }}">Contacto</a>
+                @else
+                    <a href="{{ route('materias.index') }}" class="{{ $enlace(request()->routeIs('materias.*', 'lecciones.*')) }}">Materias</a>
+                    <a href="{{ route('clase-gratis') }}" class="{{ $enlace(request()->routeIs('clase-gratis')) }}">Clase gratis</a>
+                    <a href="{{ route('inicio') }}#como" class="{{ $enlace(false) }}">Cómo funciona</a>
+                    <a href="{{ route('inicio') }}#precios" class="{{ $enlace(false) }}">Precios</a>
+                    <a href="{{ route('blog.index') }}" class="{{ $enlace(request()->routeIs('blog.*')) }}">Blog</a>
+                    <a href="{{ route('contacto') }}" class="{{ $enlace(request()->routeIs('contacto')) }}">Contacto</a>
+                @endauth
             </nav>
 
             <div class="hidden items-center gap-4 text-sm lg:flex">
                 @auth
-                    <a href="{{ route('panel') }}" class="text-slate-600 hover:text-sky-500">Mi panel</a>
                     <span class="rounded-full bg-sky-100 px-3 py-1 text-sky-700">👤 {{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button class="text-slate-600 hover:text-red-500">Salir</button></form>
                 @else
@@ -45,15 +52,21 @@
 
         <div id="menu-movil" class="hidden border-t border-slate-100 px-6 pb-4 lg:hidden">
             <div class="flex flex-col gap-3 pt-3 text-sm">
-                <a href="{{ route('materias.index') }}">Materias</a>
-                <a href="{{ route('clase-gratis') }}">Clase gratis</a>
-                <a href="{{ route('inicio') }}#como">Cómo funciona</a>
-                <a href="{{ route('inicio') }}#precios">Precios</a>
+                @auth
+                    <a href="{{ route('panel') }}">Mi panel</a>
+                    <a href="{{ route('materias.index') }}">Materias</a>
+                    <a href="{{ route('documentos.index') }}">Documentos</a>
+                @else
+                    <a href="{{ route('materias.index') }}">Materias</a>
+                    <a href="{{ route('clase-gratis') }}">Clase gratis</a>
+                    <a href="{{ route('inicio') }}#como">Cómo funciona</a>
+                    <a href="{{ route('inicio') }}#precios">Precios</a>
+                @endauth
                 <a href="{{ route('blog.index') }}">Blog</a>
                 <a href="{{ route('contacto') }}">Contacto</a>
                 <hr>
                 @auth
-                    <a href="{{ route('panel') }}">Mi panel ({{ auth()->user()->name }})</a>
+                    <span class="text-slate-500">👤 {{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button class="text-red-500">Salir</button></form>
                 @else
                     <a href="{{ route('login') }}">Ingresar</a>
@@ -66,6 +79,10 @@
     <div class="relative flex-1 overflow-hidden">
         <div class="deco" data-deco aria-hidden="true"></div>
         <div class="relative z-10">
+            @if (session('clase_completada'))
+                <div id="confeti-disparar" class="hidden"></div>
+                <div class="mx-auto mt-6 max-w-5xl px-6"><div class="rounded-lg bg-green-100 px-4 py-3 text-sm font-semibold text-green-800">🎉 ¡Clase completada! Muy buen trabajo.</div></div>
+            @endif
             @if (session('estado'))
                 <div class="mx-auto mt-6 max-w-5xl px-6"><div class="rounded-lg bg-green-100 px-4 py-3 text-sm text-green-800">{{ session('estado') }}</div></div>
             @endif

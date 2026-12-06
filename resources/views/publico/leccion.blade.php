@@ -27,10 +27,41 @@
                         <div class="prose prose-sm max-w-none text-slate-700">{!! \Filament\Forms\Components\RichEditor\RichContentRenderer::make($ejercicio->enunciado)->toHtml() !!}</div>
                     @endif
                     @if (! empty($ejercicio->archivos))
-                        <p class="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">📎 Incluye {{ count($ejercicio->archivos) }} {{ count($ejercicio->archivos) === 1 ? 'archivo' : 'archivos' }} para descargar (disponible con tu cuenta).</p>
+                        <div class="mt-4 space-y-2">
+                            @foreach ($ejercicio->archivos as $n => $ruta)
+                                @auth
+                                    <a href="{{ route('ejercicios.archivo', [$ejercicio, $n]) }}" class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm hover:bg-sky-50">
+                                        <span>📎 {{ $ejercicio->nombreArchivo($ruta) }}</span><span class="text-sky-600">Descargar</span>
+                                    </a>
+                                @else
+                                    <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-500">
+                                        <span>📎 {{ $ejercicio->nombreArchivo($ruta) }}</span>
+                                        <a href="{{ route('login') }}" class="text-sky-600 hover:underline">Ingresa para descargar</a>
+                                    </div>
+                                @endauth
+                            @endforeach
+                        </div>
                     @endif
                 </div>
             @endforeach
+
+            @auth
+                <div class="rv mt-6 flex flex-wrap items-center gap-3">
+                    <form method="POST" action="{{ route('lecciones.completar', [$materia->slug, $leccion->id]) }}">
+                        @csrf
+                        <button class="rounded-lg px-6 py-3 font-semibold shadow-sm {{ $completada ? 'bg-green-100 text-green-800 hover:bg-green-200' : 'bg-sky-500 text-white hover:bg-sky-600' }}">
+                            {{ $completada ? '✓ Completada (clic para desmarcar)' : '✓ Marcar como completada' }}
+                        </button>
+                    </form>
+                    @if ($siguiente)
+                        <a href="{{ route('lecciones.show', [$materia->slug, $siguiente->id]) }}" class="rounded-lg border border-sky-500 bg-white px-6 py-3 font-semibold text-sky-600 hover:bg-sky-50">Siguiente clase →</a>
+                    @endif
+                </div>
+            @else
+                <div class="rv mt-6 rounded-2xl bg-sky-50 p-5 text-sm text-slate-700">
+                    ¿Te gustó la clase? <a href="{{ route('registro') }}" class="font-semibold text-sky-600 hover:underline">Crea tu cuenta gratis</a> para guardar tu progreso y descargar los archivos.
+                </div>
+            @endauth
         @else
             <div class="rv rounded-2xl bg-white p-10 text-center shadow-sm">
                 <div class="text-5xl">🔒</div>
@@ -45,11 +76,17 @@
     <aside class="rv rv-r h-fit rounded-2xl bg-white p-5 shadow-sm">
         <h2 class="mb-3 font-semibold">Clases de {{ $materia->nombre }}</h2>
         <div class="space-y-1 text-sm">
-            @foreach ($siguientes as $otra)
+            @foreach ($clases as $otra)
                 <a href="{{ route('lecciones.show', [$materia->slug, $otra->id]) }}" class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-slate-50 {{ $otra->id === $leccion->id ? 'bg-sky-50 font-semibold' : '' }}">
                     <span class="w-5 text-center text-xs text-slate-400">{{ $loop->iteration }}</span>
                     <span class="flex-1">{{ $otra->titulo }}</span>
-                    {!! $otra->es_gratis ? '<span class="text-xs text-green-600">Gratis</span>' : '<span class="text-slate-300">🔒</span>' !!}
+                    @if ($completadas->contains($otra->id))
+                        <span class="text-green-600" title="Completada">✓</span>
+                    @elseif ($otra->es_gratis)
+                        <span class="text-xs text-green-600">Gratis</span>
+                    @elseif (! auth()->user()?->tieneAcceso())
+                        <span class="text-slate-300">🔒</span>
+                    @endif
                 </a>
             @endforeach
         </div>

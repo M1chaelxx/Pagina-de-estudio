@@ -10,6 +10,8 @@ use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class EjercicioForm
 {
@@ -49,6 +51,7 @@ class EjercicioForm
                         'image/png',
                         'image/jpeg',
                     ])
+                    ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file) => Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)).'__'.Str::random(6).'.'.$file->getClientOriginalExtension())
                     ->maxSize(20480)
                     ->downloadable()
                     ->columnSpanFull(),

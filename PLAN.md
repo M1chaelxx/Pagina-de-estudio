@@ -42,9 +42,12 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Video real en las clases (Etapa 6).
 
 ## Etapa 5 – Zona del alumno
-- ☐ Inicio del alumno, listado de materias, página de clase.
-- ☐ Ejercicios con archivos, biblioteca de documentos, progreso.
-- ☐ Efectos de fondo en los paneles del alumno.
+- ☑ Mi panel: continuar donde dejaste, mis materias con barra de progreso, documentos recientes.
+- ☑ Clases con ejercicios, descarga protegida de archivos y botón "Marcar como completada" (con confeti).
+- ☑ Biblioteca de documentos con buscador y descarga protegida.
+- ☑ Menú propio del alumno y efectos de fondo en todas las pantallas.
+- ☐ Acceso provisorio: por ahora todo usuario con cuenta ve todo. En la Etapa 7 pasa a depender de la prueba gratis o la suscripción.
+- ☐ Video real en las clases (Etapa 6).
 
 ## Etapa 6 – Videos y archivos protegidos
 - ☐ Cloudflare R2 (documentos) y Cloudflare Stream (videos) con enlaces firmados.

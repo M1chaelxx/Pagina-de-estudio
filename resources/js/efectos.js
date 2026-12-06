@@ -60,6 +60,18 @@ function actualizar() {
     }
 }
 
+function confeti() {
+    const simbolos = ['🎉', '✨', '⭐', '🎊', '📚'];
+    for (let i = 0; i < 36; i++) {
+        const e = document.createElement('span');
+        e.textContent = simbolos[i % simbolos.length];
+        e.style.cssText = `position:fixed;top:-30px;left:${Math.random() * 100}vw;font-size:${18 + Math.random() * 18}px;z-index:60;pointer-events:none;`
+            + `animation:confeti ${1.8 + Math.random() * 1.4}s ease-in ${Math.random() * 0.6}s forwards`;
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 4200);
+    }
+}
+
 function iniciar() {
     document.documentElement.classList.add('js');
     construirDeco();
@@ -77,6 +89,8 @@ function iniciar() {
         if (e.dataset.retardo) e.style.transitionDelay = e.dataset.retardo + 'ms';
         observador.observe(e);
     });
+
+    if (document.getElementById('confeti-disparar') && !reducir) confeti();
 
     const boton = document.getElementById('menu-boton');
     const menu = document.getElementById('menu-movil');

@@ -26,9 +26,11 @@
                         @if ($leccion->duracion_minutos){{ $leccion->duracion_minutos }} min · @endif{{ $leccion->ejercicios_publicados_count }} {{ $leccion->ejercicios_publicados_count === 1 ? 'ejercicio' : 'ejercicios' }}
                     </span>
                 </span>
-                @if ($leccion->es_gratis)
+                @if ($completadas->contains($leccion->id))
+                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs text-green-800">✓ Completada</span>
+                @elseif ($leccion->es_gratis)
                     <span class="rounded-full bg-green-100 px-3 py-1 text-xs text-green-800">Gratis</span>
-                @else
+                @elseif (! auth()->user()?->tieneAcceso())
                     <span class="text-slate-400" title="Con suscripción">🔒</span>
                 @endif
             </a>

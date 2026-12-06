@@ -25,6 +25,12 @@ class Ejercicio extends Model
         return $this->belongsTo(Leccion::class);
     }
 
+    /** Nombre legible de un archivo adjunto (sin el sufijo aleatorio con el que se guarda). */
+    public function nombreArchivo(string $ruta): string
+    {
+        return preg_replace('/__[A-Za-z0-9]{6}(\.[^.]+)$/', '$1', basename($ruta));
+    }
+
     public function scopeGestionablePor(Builder $consulta, User $usuario): Builder
     {
         return $usuario->hasRole('admin')

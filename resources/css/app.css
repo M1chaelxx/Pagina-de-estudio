@@ -32,6 +32,8 @@ details.faq summary::-webkit-details-marker { display: none; }
 details.faq[open] summary .mas { transform: rotate(45deg); }
 .mas { transition: transform .25s ease; display: inline-block; }
 
+@keyframes confeti { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   .js .rv { opacity: 1; transform: none; transition: none; }
   .di > span { animation: none; }

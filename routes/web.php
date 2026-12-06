@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\ArchivoEjercicioController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ClaseGratisController;
 use App\Http\Controllers\ClaveController;
 use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\LeccionController;
 use App\Http\Controllers\MateriaController;
+use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PortadaController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\SesionController;
@@ -38,5 +41,11 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/salir', [SesionController::class, 'destroy'])->name('logout');
-    Route::view('/panel', 'panel')->name('panel');
+    Route::get('/panel', PanelController::class)->name('panel');
+
+    // ---------- Zona del alumno ----------
+    Route::post('/materias/{slug}/clases/{leccion}/completar', [LeccionController::class, 'completar'])->whereNumber('leccion')->name('lecciones.completar');
+    Route::get('/ejercicios/{ejercicio}/archivos/{indice}', ArchivoEjercicioController::class)->whereNumber('indice')->name('ejercicios.archivo');
+    Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos.index');
+    Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->name('documentos.descargar');
 });
