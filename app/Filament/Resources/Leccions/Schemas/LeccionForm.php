@@ -24,7 +24,7 @@ class LeccionForm
                     ->required(),
                 TextInput::make('titulo')->label('Título')->required()->maxLength(255),
                 Textarea::make('descripcion')->label('Descripción')->rows(3)->columnSpanFull(),
-                TextInput::make('orden')->label('Número de orden en la materia')->numeric()->default(0)->required(),
+                TextInput::make('orden')->label('Número de orden en la materia')->numeric()->integer()->minValue(0)->default(0)->required(),
                 TextInput::make('duracion_minutos')->label('Duración (minutos)')->numeric()->minValue(1),
                 TextInput::make('video_id')
                     ->label('ID del video (Cloudflare Stream)')

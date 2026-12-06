@@ -53,6 +53,8 @@ class MateriaForm
                 TextInput::make('orden')
                     ->label('Orden en el listado')
                     ->numeric()
+                    ->integer()
+                    ->minValue(0)
                     ->default(0)
                     ->required(),
                 Toggle::make('publicada')

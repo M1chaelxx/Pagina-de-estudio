@@ -29,8 +29,12 @@ class EjercicioForm
                     ->options(['facil' => 'Fácil', 'media' => 'Media', 'dificil' => 'Difícil'])
                     ->default('media')
                     ->required(),
-                TextInput::make('orden')->label('Orden en la lección')->numeric()->default(0)->required(),
-                RichEditor::make('enunciado')->label('Enunciado')->columnSpanFull(),
+                TextInput::make('orden')->label('Orden en la lección')->numeric()->integer()->minValue(0)->default(0)->required(),
+                RichEditor::make('enunciado')
+                    ->label('Enunciado')
+                    ->helperText('Escribe el texto del ejercicio. Las imágenes y archivos se agregan abajo, en "Archivos del ejercicio".')
+                    ->disableToolbarButtons(['attachFiles'])
+                    ->columnSpanFull(),
                 FileUpload::make('archivos')
                     ->label('Archivos del ejercicio (PDF, Word, imágenes)')
                     ->multiple()

@@ -18,6 +18,8 @@ use Database\Seeders\RoleSeeder;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -176,5 +178,71 @@ class FormulariosPanelTest extends TestCase
             ->assertHasFormErrors(['materia_id']);
 
         $this->assertDatabaseCount('lecciones', 0);
+    }
+
+    public function test_el_orden_no_puede_ser_negativo(): void
+    {
+        $prof = $this->usuario('profesor');
+        $materia = $this->materia($prof);
+        $this->actingAs($prof);
+
+        Livewire::test(CreateMateria::class)
+            ->fillForm(['nombre' => 'X', 'slug' => 'x', 'icono' => '📚', 'orden' => -1])
+            ->call('create')
+            ->assertHasFormErrors(['orden']);
+
+        Livewire::test(CreateLeccion::class)
+            ->fillForm(['materia_id' => $materia->id, 'titulo' => 'X', 'orden' => -1])
+            ->call('create')
+            ->assertHasFormErrors(['orden']);
+
+        $leccion = Leccion::create(['materia_id' => $materia->id, 'titulo' => 'Clase']);
+        Livewire::test(CreateEjercicio::class)
+            ->fillForm(['leccion_id' => $leccion->id, 'titulo' => 'X', 'dificultad' => 'media', 'orden' => -5])
+            ->call('create')
+            ->assertHasFormErrors(['orden']);
+    }
+
+    public function test_se_suben_documentos_y_archivos_de_ejercicios(): void
+    {
+        Storage::fake('local');
+        $prof = $this->usuario('profesor');
+        $materia = $this->materia($prof);
+        $leccion = Leccion::create(['materia_id' => $materia->id, 'titulo' => 'Clase']);
+        $this->actingAs($prof);
+
+        Livewire::test(CreateDocumento::class)
+            ->fillForm([
+                'materia_id' => $materia->id,
+                'titulo' => 'Guía',
+                'archivo' => UploadedFile::fake()->createWithContent('guia.pdf', str_repeat('a', 2048)),
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $documento = Documento::firstOrFail();
+        Storage::disk('local')->assertExists($documento->archivo);
+        $this->assertSame('guia.pdf', $documento->nombre_original);
+        $this->assertGreaterThan(0, $documento->tamano);
+
+        Livewire::test(CreateEjercicio::class)
+            ->fillForm([
+                'leccion_id' => $leccion->id,
+                'titulo' => 'Con archivos',
+                'dificultad' => 'facil',
+                'orden' => 1,
+                'archivos' => [
+                    UploadedFile::fake()->create('enunciado.pdf', 80, 'application/pdf'),
+                    UploadedFile::fake()->image('diagrama.png', 200, 120),
+                ],
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $ejercicio = Ejercicio::firstOrFail();
+        $this->assertCount(2, $ejercicio->archivos);
+        foreach ($ejercicio->archivos as $ruta) {
+            Storage::disk('local')->assertExists($ruta);
+        }
     }
 }
