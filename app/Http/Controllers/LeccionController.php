@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Leccion;
 use App\Models\Materia;
 use App\Models\Progreso;
+use App\Support\VideoStream;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,7 +41,11 @@ class LeccionController extends Controller
         $posicion = $clases->search(fn ($c) => $c->id === $leccion->id);
         $siguiente = $clases->get($posicion + 1);
 
-        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente'));
+        // El enlace del video se firma solo para quien puede ver la clase y vence en unas horas.
+        $urlVideo = $abierta ? VideoStream::urlReproductor($leccion->video_id) : null;
+        $videoPendiente = $abierta && filled($leccion->video_id) && ! $urlVideo;
+
+        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente', 'urlVideo', 'videoPendiente'));
     }
 
     public function completar(Request $request, string $slug, int $leccion): RedirectResponse

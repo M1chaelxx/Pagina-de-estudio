@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Leccions\Schemas;
 
+use App\Support\VideoStream;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -28,8 +29,14 @@ class LeccionForm
                 TextInput::make('duracion_minutos')->label('Duración (minutos)')->numeric()->minValue(1),
                 TextInput::make('video_id')
                     ->label('ID del video (Cloudflare Stream)')
-                    ->helperText('Por ahora déjalo vacío: la subida de videos se conecta en la Etapa 6.')
-                    ->maxLength(255)
+                    ->helperText('Sube el video en Cloudflare → Stream (con "Require signed URLs" activado), copia su ID de 32 caracteres y pégalo aquí. Puedes dejarlo vacío.')
+                    ->placeholder('ej.: 5d5bc37ffcf54c9b82e996823bffbb81')
+                    ->rule(fn () => function (string $attribute, $value, \Closure $fail) {
+                        if (filled($value) && ! VideoStream::idValido($value)) {
+                            $fail('El ID del video debe tener 32 letras y números (cópialo desde Cloudflare Stream).');
+                        }
+                    })
+                    ->maxLength(64)
                     ->columnSpanFull(),
                 Toggle::make('es_gratis')->label('Clase gratuita de muestra')->inline(false),
                 Toggle::make('publicada')->label('Publicada (visible para los alumnos)')->inline(false),

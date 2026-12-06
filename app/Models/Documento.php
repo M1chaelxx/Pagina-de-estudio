@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Archivos;
 
 class Documento extends Model
 {
@@ -19,8 +19,8 @@ class Documento extends Model
     protected static function booted(): void
     {
         static::saving(function (self $documento) {
-            if ($documento->isDirty('archivo') && Storage::disk('local')->exists($documento->archivo)) {
-                $documento->tamano = Storage::disk('local')->size($documento->archivo);
+            if ($documento->isDirty('archivo') && Archivos::almacen()->exists($documento->archivo)) {
+                $documento->tamano = Archivos::almacen()->size($documento->archivo);
             }
         });
     }

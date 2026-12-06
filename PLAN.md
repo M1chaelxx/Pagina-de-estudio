@@ -50,8 +50,13 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Video real en las clases (Etapa 6).
 
 ## Etapa 6 – Videos y archivos protegidos
-- ☐ Cloudflare R2 (documentos) y Cloudflare Stream (videos) con enlaces firmados.
-- ☐ Bloqueo por suscripción (middleware).
+- ☑ Videos con Cloudflare Stream: enlaces firmados que vencen y solo se generan para quien puede ver la clase.
+- ☑ Documentos y archivos de ejercicios con Cloudflare R2 (descarga con enlace temporal de 5 minutos).
+- ☑ Todo configurable desde el `.env`: sin claves el sitio sigue funcionando en local.
+- ☑ Comandos: crear la clave de Stream, comprobar la conexión y copiar los archivos existentes a R2.
+- ☑ Guía paso a paso en `docs/CLOUDFLARE.md`.
+- ☐ Conectar tu cuenta real de Cloudflare (lo haces tú; las claves van solo en tu `.env`).
+- ☐ Subir videos directamente desde el panel (hoy se suben en Cloudflare y se pega el ID).
 
 ## Etapa 7 – Cobros con Mercado Pago
 - ☐ Planes (mensual / anual), prueba gratis de 7 días.

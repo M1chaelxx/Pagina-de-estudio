@@ -11,7 +11,6 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
 
 class DocumentosTable
@@ -37,10 +36,8 @@ class DocumentosTable
                 Action::make('descargar')
                     ->label('Descargar')
                     ->icon('heroicon-o-arrow-down-tray')
-                    ->action(fn (Documento $record) => Storage::disk('local')->download(
-                        $record->archivo,
-                        $record->nombre_original ?? basename($record->archivo),
-                    )),
+                    ->url(fn (Documento $record) => route('documentos.descargar', $record))
+                    ->openUrlInNewTab(),
                 EditAction::make(),
             ])
             ->toolbarActions([

@@ -14,4 +14,15 @@ return [
     ],
 
     'dias_de_prueba' => 7,
+
+    // Dónde se guardan los documentos y archivos de ejercicios: 'local' (tu computadora) o 'r2' (Cloudflare).
+    'disco_archivos' => env('ESTUDIO_DISCO_ARCHIVOS', 'local'),
+
+    // Cloudflare Stream: videos con enlaces firmados (solo ve el video quien tiene acceso).
+    'stream' => [
+        'customer_code' => env('CF_STREAM_CUSTOMER_CODE'),
+        'key_id' => env('CF_STREAM_KEY_ID'),
+        'private_key' => env('CF_STREAM_PRIVATE_KEY'),
+        'minutos_de_validez' => (int) env('CF_STREAM_MINUTOS', 120),
+    ],
 ];

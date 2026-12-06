@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Ejercicios\Schemas;
 
+use App\Support\Archivos;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -62,7 +63,7 @@ class EjercicioForm
                     ->label('Archivos del ejercicio (PDF, Word, imágenes)')
                     ->multiple()
                     ->reorderable()
-                    ->disk('local')
+                    ->disk(Archivos::disco())
                     ->directory('ejercicios')
                     ->visibility('private')
                     ->acceptedFileTypes([

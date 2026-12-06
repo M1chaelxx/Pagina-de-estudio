@@ -57,6 +57,9 @@ En tu archivo `.env` puedes completar:
 - `ESTUDIO_EMAIL_CONTACTO`: correo que recibe los mensajes del formulario de contacto.
 - `ESTUDIO_WHATSAPP`: tu número con código de país y sin signos (ej. `5491112345678`). Si lo dejas vacío, no se muestra el botón de WhatsApp.
 
+## Videos y archivos en Cloudflare
+Mira la guía **`docs/CLOUDFLARE.md`**. Es opcional hasta que publiques el sitio.
+
 ## Para ver el diseño (maqueta)
 Abrir `maqueta\index.html` con doble clic.
 

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Documentos\Schemas;
 
+use App\Support\Archivos;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -28,7 +29,7 @@ class DocumentoForm
                 FileUpload::make('archivo')
                     ->label('Archivo (PDF, Word, Excel o PowerPoint)')
                     ->required()
-                    ->disk('local')
+                    ->disk(Archivos::disco())
                     ->directory('documentos')
                     ->visibility('private')
                     ->acceptedFileTypes([

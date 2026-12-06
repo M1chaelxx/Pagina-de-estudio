@@ -10,12 +10,22 @@
 <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
     <div>
         @if ($abierta)
-            <div class="flex h-80 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-600 text-center text-white shadow-lg">
-                <div>
-                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sky-400 text-2xl text-slate-900">▶</div>
-                    <p class="mt-3 text-sm text-slate-300">El video de esta clase estará disponible muy pronto.</p>
+            @if ($urlVideo)
+                <div class="overflow-hidden rounded-2xl bg-black shadow-lg">
+                    <iframe src="{{ $urlVideo }}" title="{{ $leccion->titulo }}" class="aspect-video w-full" loading="lazy"
+                            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
                 </div>
-            </div>
+            @else
+                <div class="flex h-80 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-600 text-center text-white shadow-lg">
+                    <div class="px-6">
+                        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sky-400 text-2xl text-slate-900">▶</div>
+                        <p class="mt-3 text-sm text-slate-300">El video de esta clase estará disponible muy pronto.</p>
+                        @if ($videoPendiente && auth()->user()?->hasAnyRole(['admin', 'profesor']))
+                            <p class="mx-auto mt-3 max-w-sm rounded-lg bg-amber-100 px-3 py-2 text-xs text-amber-900">Aviso para administración: esta clase ya tiene video cargado, pero falta conectar Cloudflare Stream en el archivo <code>.env</code>. Los alumnos no ven este aviso.</p>
+                        @endif
+                    </div>
+                </div>
+            @endif
             @if ($leccion->descripcion)
                 <div class="rv mt-5 rounded-2xl bg-white p-6 shadow-sm"><h2 class="mb-2 font-semibold">De qué trata esta clase</h2><p class="text-sm leading-relaxed text-slate-600">{{ $leccion->descripcion }}</p></div>
             @endif

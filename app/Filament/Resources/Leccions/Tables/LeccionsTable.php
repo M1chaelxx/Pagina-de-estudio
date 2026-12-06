@@ -23,6 +23,7 @@ class LeccionsTable
                 TextColumn::make('titulo')->label('Título')->searchable(),
                 TextColumn::make('duracion_minutos')->label('Minutos')->placeholder('—'),
                 TextColumn::make('ejercicios_count')->label('Ejercicios')->counts('ejercicios'),
+                IconColumn::make('video_id')->label('Video')->boolean()->state(fn ($record) => filled($record->video_id)),
                 IconColumn::make('es_gratis')->label('Gratis')->boolean(),
                 IconColumn::make('publicada')->label('Publicada')->boolean(),
             ])
