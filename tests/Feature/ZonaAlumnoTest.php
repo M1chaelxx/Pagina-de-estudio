@@ -164,14 +164,4 @@ class ZonaAlumnoTest extends TestCase
         $this->get('/')->assertSee('Cómo funciona')->assertSee('Probar gratis');
         $this->actingAs($this->alumno)->get('/panel')->assertSee(route('documentos.index'), false)->assertDontSee('Cómo funciona');
     }
-
-    public function test_admin_y_profesor_van_directo_a_administracion_desde_mi_panel(): void
-    {
-        foreach (['admin', 'profesor'] as $rol) {
-            $u = User::factory()->create();
-            $u->assignRole($rol);
-            $this->actingAs($u)->get('/panel')->assertRedirect('/admin');
-            $this->get('/documentos')->assertOk()->assertSee('Administración');
-        }
-    }
 }

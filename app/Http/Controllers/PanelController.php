@@ -6,19 +6,13 @@ use App\Models\Documento;
 use App\Models\Leccion;
 use App\Models\Materia;
 use App\Models\Progreso;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class PanelController extends Controller
 {
-    public function __invoke(): View|RedirectResponse
+    public function __invoke(): View
     {
         $usuario = auth()->user();
-
-        // Quien administra el sitio trabaja en el panel de administración, no en la vista de estudio.
-        if ($usuario->hasAnyRole(['admin', 'profesor'])) {
-            return redirect('/admin');
-        }
 
         $materias = Materia::where('publicada', true)
             ->withCount(['lecciones as total_clases' => fn ($q) => $q->where('publicada', true)])
