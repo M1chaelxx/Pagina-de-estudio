@@ -51,9 +51,13 @@ class FormulariosPanelTest extends TestCase
         return Materia::create(['profesor_id' => $profesor->id, 'nombre' => $nombre, 'slug' => str($nombre)->slug().'-'.$profesor->id]);
     }
 
-    private function select($pagina, string $campo, array $parametros = []): Select
+    private function select($pagina, string $campo, array $parametros = [], array $datos = []): Select
     {
         $componente = Livewire::test($pagina, $parametros);
+
+        if ($datos) {
+            $componente->fillForm($datos);
+        }
 
         return collect($componente->instance()->form->getFlatComponents())
             ->first(fn ($c) => $c instanceof Select && $c->getName() === $campo);
@@ -89,11 +93,20 @@ class FormulariosPanelTest extends TestCase
     public function test_el_selector_de_leccion_funciona_al_crear_un_ejercicio(): void
     {
         $prof = $this->usuario('profesor');
-        $leccion = Leccion::create(['materia_id' => $this->materia($prof)->id, 'titulo' => 'Clase 1']);
+        $materia = $this->materia($prof);
+        $otra = $this->materia($prof, 'Otra materia');
+        $leccion = Leccion::create(['materia_id' => $materia->id, 'titulo' => 'Clase 1']);
+        Leccion::create(['materia_id' => $otra->id, 'titulo' => 'Clase de otra materia']);
 
         $this->actingAs($prof);
 
-        $this->assertSame([$leccion->id => 'Clase 1'], $this->select(CreateEjercicio::class, 'leccion_id')->getOptions());
+        // Sin materia elegida no se ofrece ninguna lección.
+        $this->assertSame([], $this->select(CreateEjercicio::class, 'leccion_id')->getOptions());
+        // Con la materia elegida, solo las lecciones de esa materia.
+        $this->assertSame([$leccion->id => 'Clase 1'], $this->select(CreateEjercicio::class, 'leccion_id', [], ['materia_id' => $materia->id])->getOptions());
+        // Un profesor no ve las materias de otros.
+        $ajena = $this->materia($this->usuario('profesor'), 'Ajena');
+        $this->assertArrayNotHasKey($ajena->id, $this->select(CreateEjercicio::class, 'materia_id')->getOptions());
     }
 
     public function test_se_pueden_abrir_las_pantallas_de_edicion_con_materia_elegida(): void
@@ -106,7 +119,7 @@ class FormulariosPanelTest extends TestCase
 
         $this->get("/admin/materias/{$materia->id}/edit")->assertOk();
         $this->get("/admin/lecciones/{$leccion->id}/edit")->assertOk()->assertSee('Matemática');
-        $this->get("/admin/ejercicios/{$ejercicio->id}/edit")->assertOk()->assertSee('Clase 1');
+        $this->get("/admin/ejercicios/{$ejercicio->id}/edit")->assertOk()->assertSee('Clase 1')->assertSee('Matemática');
         $this->get("/admin/documentos/{$documento->id}/edit")->assertOk()->assertSee('Matemática');
     }
 
@@ -152,7 +165,7 @@ class FormulariosPanelTest extends TestCase
         $leccion = Leccion::firstOrFail();
 
         Livewire::test(CreateEjercicio::class)
-            ->fillForm(['leccion_id' => $leccion->id, 'titulo' => 'Práctica 1', 'dificultad' => 'media', 'orden' => 1])
+            ->fillForm(['materia_id' => $materia->id, 'leccion_id' => $leccion->id, 'titulo' => 'Práctica 1', 'dificultad' => 'media', 'orden' => 1])
             ->call('create')
             ->assertHasNoFormErrors()
             ->assertRedirect('/admin/ejercicios');
@@ -198,7 +211,7 @@ class FormulariosPanelTest extends TestCase
 
         $leccion = Leccion::create(['materia_id' => $materia->id, 'titulo' => 'Clase']);
         Livewire::test(CreateEjercicio::class)
-            ->fillForm(['leccion_id' => $leccion->id, 'titulo' => 'X', 'dificultad' => 'media', 'orden' => -5])
+            ->fillForm(['materia_id' => $materia->id, 'leccion_id' => $leccion->id, 'titulo' => 'X', 'dificultad' => 'media', 'orden' => -5])
             ->call('create')
             ->assertHasFormErrors(['orden']);
     }
@@ -227,6 +240,7 @@ class FormulariosPanelTest extends TestCase
 
         Livewire::test(CreateEjercicio::class)
             ->fillForm([
+                'materia_id' => $materia->id,
                 'leccion_id' => $leccion->id,
                 'titulo' => 'Con archivos',
                 'dificultad' => 'facil',

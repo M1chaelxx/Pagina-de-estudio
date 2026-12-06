@@ -30,6 +30,21 @@ class MensajeContactoResource extends Resource
 
     protected static ?string $pluralModelLabel = 'mensajes de contacto';
 
+    public static function getNavigationLabel(): string
+    {
+        return 'Mensajes de contacto';
+    }
+
+    public static function getTitleCasePluralModelLabel(): string
+    {
+        return 'Mensajes de contacto';
+    }
+
+    public static function getTitleCaseModelLabel(): string
+    {
+        return 'Mensaje';
+    }
+
     public static function canViewAny(): bool
     {
         return auth()->user()?->hasRole('admin') ?? false;

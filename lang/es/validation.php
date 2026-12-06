@@ -2,6 +2,18 @@
 
 return [
     'accepted' => 'Debes aceptar :attribute.',
+    'array' => ':attribute debe ser una lista.',
+    'boolean' => ':attribute debe ser verdadero o falso.',
+    'date' => ':attribute no es una fecha válida.',
+    'exists' => 'El valor seleccionado en :attribute no es válido.',
+    'file' => ':attribute debe ser un archivo.',
+    'image' => ':attribute debe ser una imagen.',
+    'in' => 'El valor seleccionado en :attribute no es válido.',
+    'integer' => ':attribute debe ser un número entero.',
+    'mimes' => ':attribute debe ser un archivo de tipo: :values.',
+    'mimetypes' => ':attribute debe ser un archivo de tipo: :values.',
+    'numeric' => ':attribute debe ser un número.',
+    'url' => ':attribute debe ser una dirección web válida.',
     'confirmed' => 'La confirmación de :attribute no coincide.',
     'email' => ':attribute debe ser un correo electrónico válido.',
     'max' => [

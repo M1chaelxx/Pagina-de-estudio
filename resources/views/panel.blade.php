@@ -12,13 +12,6 @@
     <span class="rounded-full bg-sky-100 px-3 py-1 text-sm font-semibold text-sky-700">{{ ucfirst($rol ?? 'sin rol') }}</span>
 </div>
 
-@hasanyrole('admin|profesor')
-    <a href="{{ url('/admin') }}" class="rv elevar mt-6 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm">
-        <span class="text-3xl">⚙️</span>
-        <span><b>Administración</b><span class="block text-sm text-slate-500">Cargar y editar materias, lecciones, ejercicios y documentos.</span></span>
-    </a>
-@endhasanyrole
-
 {{-- Continuar donde dejaste --}}
 @if ($continuar)
     <a href="{{ route('lecciones.show', [$continuar->materia->slug, $continuar->id]) }}" class="rv elevar mt-6 grid items-center gap-5 rounded-2xl bg-gradient-to-r from-sky-50 to-white p-5 shadow-sm sm:grid-cols-[180px_1fr_auto]">

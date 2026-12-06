@@ -9,7 +9,11 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Database\Eloquent\Builder;
+use App\Models\Leccion;
+use App\Models\Materia;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
@@ -19,12 +23,29 @@ class EjercicioForm
     {
         return $schema->components([
             Section::make('Datos del ejercicio')->columns(2)->columnSpanFull()->schema([
+                Select::make('materia_id')
+                    ->label('Materia')
+                    ->helperText('Elige primero la materia; después aparecen sus lecciones.')
+                    ->options(fn () => Materia::gestionablePor(auth()->user())->orderBy('nombre')->pluck('nombre', 'id'))
+                    ->searchable()
+                    ->required()
+                    ->live()
+                    ->afterStateUpdated(fn (Set $set) => $set('leccion_id', null))
+                    ->afterStateHydrated(function (Select $component, ?Model $record) {
+                        if ($record) {
+                            $component->state($record->leccion?->materia_id);
+                        }
+                    })
+                    ->dehydrated(false),
                 Select::make('leccion_id')
                     ->label('Lección')
-                    ->relationship('leccion', 'titulo', fn (Builder $query) => $query->gestionablePor(auth()->user()))
+                    ->options(fn (Get $get) => filled($get('materia_id'))
+                        ? Leccion::where('materia_id', $get('materia_id'))->gestionablePor(auth()->user())->orderBy('orden')->pluck('titulo', 'id')
+                        : [])
+                    ->placeholder(fn (Get $get) => filled($get('materia_id')) ? 'Elige la lección' : 'Primero elige la materia')
                     ->searchable()
-                    ->preload()
-                    ->required(),
+                    ->required()
+                    ->disabled(fn (Get $get) => blank($get('materia_id'))),
                 TextInput::make('titulo')->label('Título')->required()->maxLength(255),
                 Select::make('dificultad')
                     ->label('Dificultad')

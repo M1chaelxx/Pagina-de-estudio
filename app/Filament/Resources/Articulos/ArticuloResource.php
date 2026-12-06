@@ -29,6 +29,21 @@ class ArticuloResource extends Resource
 
     protected static ?string $pluralModelLabel = 'artículos del blog';
 
+    public static function getNavigationLabel(): string
+    {
+        return 'Artículos del blog';
+    }
+
+    public static function getTitleCasePluralModelLabel(): string
+    {
+        return 'Artículos del blog';
+    }
+
+    public static function getTitleCaseModelLabel(): string
+    {
+        return 'Artículo';
+    }
+
     public static function canViewAny(): bool
     {
         return auth()->user()?->hasRole('admin') ?? false;

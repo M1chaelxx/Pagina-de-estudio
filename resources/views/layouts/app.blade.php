@@ -22,7 +22,11 @@
 
             <nav class="hidden items-center gap-6 lg:flex" aria-label="Menú principal">
                 @auth
-                    <a href="{{ route('panel') }}" class="{{ $enlace(request()->routeIs('panel')) }}">Mi panel</a>
+                    @hasanyrole('admin|profesor')
+                        <a href="{{ url('/admin') }}" class="text-sm font-semibold text-amber-600 transition hover:text-amber-700">⚙️ Administración</a>
+                    @else
+                        <a href="{{ route('panel') }}" class="{{ $enlace(request()->routeIs('panel')) }}">Mi panel</a>
+                    @endhasanyrole
                     <a href="{{ route('materias.index') }}" class="{{ $enlace(request()->routeIs('materias.*', 'lecciones.*')) }}">Materias</a>
                     <a href="{{ route('documentos.index') }}" class="{{ $enlace(request()->routeIs('documentos.*')) }}">Documentos</a>
                     <a href="{{ route('blog.index') }}" class="{{ $enlace(request()->routeIs('blog.*')) }}">Blog</a>
@@ -53,7 +57,11 @@
         <div id="menu-movil" class="hidden border-t border-slate-100 px-6 pb-4 lg:hidden">
             <div class="flex flex-col gap-3 pt-3 text-sm">
                 @auth
-                    <a href="{{ route('panel') }}">Mi panel</a>
+                    @hasanyrole('admin|profesor')
+                        <a href="{{ url('/admin') }}" class="font-semibold text-amber-600">⚙️ Administración</a>
+                    @else
+                        <a href="{{ route('panel') }}">Mi panel</a>
+                    @endhasanyrole
                     <a href="{{ route('materias.index') }}">Materias</a>
                     <a href="{{ route('documentos.index') }}">Documentos</a>
                 @else
