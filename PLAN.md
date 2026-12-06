@@ -32,8 +32,14 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Ordenar lecciones arrastrando (mejora opcional).
 
 ## Etapa 4 – Pantallas públicas (diseño de la maqueta)
-- ☐ Portada con todas las secciones y efectos de scroll.
-- ☐ Materias, Clase gratis, Blog, Contacto.
+- ☑ Menú principal, pie de página y menú para celular.
+- ☑ Portada con todas las secciones y efectos de scroll (figura 🎓 solo en la portada).
+- ☑ Materias (listado y detalle), clase gratis y página de cada clase (las de pago aparecen bloqueadas).
+- ☑ Blog (con categorías) administrable desde el panel.
+- ☑ Contacto: guarda el mensaje, lo muestra en el panel y avisa por correo.
+- ☑ Efectos de fondo en todas las pantallas, también en las del alumno.
+- ☐ Testimonios y cifras de alumnos: se agregan cuando haya opiniones y datos reales.
+- ☐ Video real en las clases (Etapa 6).
 
 ## Etapa 5 – Zona del alumno
 - ☐ Inicio del alumno, listado de materias, página de clase.

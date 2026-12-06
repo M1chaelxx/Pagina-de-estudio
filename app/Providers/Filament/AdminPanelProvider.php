@@ -35,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Sky,
             ])
-            ->navigationGroups(['Contenido', 'Usuarios'])
+            ->navigationGroups(['Contenido', 'Sitio', 'Usuarios'])
             ->userMenuItems([
                 Action::make('sitio')
                     ->label('Ver el sitio')

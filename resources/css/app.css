@@ -7,3 +7,33 @@
     --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* ---------- Efectos del sitio ---------- */
+.js .rv { opacity: 0; transform: translateY(44px); transition: opacity .8s ease, transform .8s ease; }
+.js .rv-l { transform: translateX(-80px); }
+.js .rv-r { transform: translateX(80px); }
+.js .rv.visto { opacity: 1; transform: none; }
+.js .rv.visto.elevar:hover { transform: translateY(-5px); }
+.elevar { transition: transform .25s ease, box-shadow .25s ease; }
+.elevar:hover { box-shadow: 0 10px 24px rgb(0 0 0 / .12); }
+
+.deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.di { position: absolute; color: #0ea5e9; will-change: transform; }
+.di > span { display: block; font-weight: 700; animation: flotar 7s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateY(-16px) rotate(9deg); } }
+
+.blob { position: absolute; pointer-events: none; will-change: transform; }
+
+#mascota { position: fixed; top: 45%; left: calc(100% - 90px); z-index: 40; font-size: 44px; pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / .3)); will-change: transform; }
+
+details.faq summary { cursor: pointer; list-style: none; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq[open] summary .mas { transform: rotate(45deg); }
+.mas { transition: transform .25s ease; display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .rv { opacity: 1; transform: none; transition: none; }
+  .di > span { animation: none; }
+  #mascota { display: none; }
+}

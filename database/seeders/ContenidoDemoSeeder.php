@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Articulo;
 use App\Models\Ejercicio;
 use App\Models\Leccion;
 use App\Models\Materia;
@@ -43,6 +44,22 @@ class ContenidoDemoSeeder extends Seeder
                     ['enunciado' => '<p>Resuelve los ejercicios del archivo adjunto y compara con las soluciones.</p>', 'dificultad' => 'media', 'publicado' => $publicada],
                 );
             }
+        }
+
+        $articulos = [
+            ['Cómo entender los límites sin memorizar', 'como-entender-limites', 'Matemática', 'Un enfoque visual para no perderte entre las fórmulas.',
+                '<h2>Empieza por la idea</h2><p>Un límite describe a qué valor <strong>se acerca</strong> una función. Dibujar la gráfica ayuda mucho.</p><ul><li>Acércate por la izquierda.</li><li>Acércate por la derecha.</li><li>Compara los dos resultados.</li></ul>'],
+            ['7 hábitos para estudiar mejor en poco tiempo', 'habitos-para-estudiar', 'Técnicas de estudio', 'Pomodoro, repaso espaciado y más.',
+                '<p>Estudiar más horas no siempre es estudiar mejor. Prueba sesiones cortas con descansos y repasa a los 1, 3 y 7 días.</p>'],
+            ['Cómo organizar tu semana antes de un parcial', 'organizar-semana-parcial', 'Exámenes', 'Un plan de 7 días para llegar tranquilo.',
+                '<p>Reparte los temas por día, deja el último para repasar y duerme bien la noche anterior.</p>'],
+        ];
+
+        foreach ($articulos as $n => [$titulo, $slug, $categoria, $extracto, $contenido]) {
+            Articulo::firstOrCreate(['slug' => $slug], [
+                'titulo' => $titulo, 'categoria' => $categoria, 'extracto' => $extracto, 'contenido' => $contenido,
+                'publicado' => true, 'publicado_en' => now()->subDays(3 + $n * 5),
+            ]);
         }
     }
 }

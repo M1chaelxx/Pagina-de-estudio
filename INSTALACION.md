@@ -52,6 +52,11 @@ Ingresa con el administrador o el profesor y abre **http://pagina-de-estudio.tes
 
 Los archivos que subas (documentos, archivos de ejercicios) se guardan en `storage\app\private`.
 
+## Datos del sitio (opcional)
+En tu archivo `.env` puedes completar:
+- `ESTUDIO_EMAIL_CONTACTO`: correo que recibe los mensajes del formulario de contacto.
+- `ESTUDIO_WHATSAPP`: tu número con código de país y sin signos (ej. `5491112345678`). Si lo dejas vacío, no se muestra el botón de WhatsApp.
+
 ## Para ver el diseño (maqueta)
 Abrir `maqueta\index.html` con doble clic.
 

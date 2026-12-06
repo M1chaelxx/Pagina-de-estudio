@@ -4,31 +4,86 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('titulo', config('app.name'))</title>
+    <meta name="description" content="@yield('descripcion', 'Clases en video, ejercicios y un foro para resolver tus dudas.')">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
-    <nav class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
-        <a href="{{ route('inicio') }}" class="text-xl font-bold">Estudio<span class="text-sky-500">Pro</span></a>
-        <div class="flex items-center gap-4 text-sm">
-            @auth
-                <a href="{{ route('panel') }}" class="text-slate-600 hover:text-sky-500">Mi panel</a>
-                <span class="rounded-full bg-sky-100 px-3 py-1 text-sky-700">👤 {{ auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button class="text-slate-600 hover:text-red-500">Salir</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}" class="text-slate-600 hover:text-sky-500">Ingresar</a>
-                <a href="{{ route('registro') }}" class="rounded-lg bg-sky-500 px-4 py-2 font-semibold text-white hover:bg-sky-600">Crear cuenta</a>
-            @endauth
-        </div>
-    </nav>
+<body class="flex min-h-screen flex-col bg-slate-100 text-slate-800 antialiased">
+    <div id="progreso" class="fixed left-0 top-0 z-50 h-1 w-0 bg-gradient-to-r from-sky-500 to-amber-500"></div>
+    @hasSection('mascota')
+        <div id="mascota" aria-hidden="true">🎓</div>
+    @endif
 
-    <main class="mx-auto max-w-5xl px-6 py-10">
-        @if (session('estado'))
-            <div class="mb-6 rounded-lg bg-green-100 px-4 py-3 text-sm text-green-800">{{ session('estado') }}</div>
-        @endif
-        @yield('contenido')
-    </main>
+    @php
+        $enlace = fn (bool $activo) => 'text-sm transition hover:text-sky-500 '.($activo ? 'font-semibold text-sky-600' : 'text-slate-600');
+    @endphp
+    <header class="relative z-30 border-b border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="{{ route('inicio') }}" class="text-xl font-bold">Estudio<span class="text-sky-500">Pro</span></a>
+
+            <nav class="hidden items-center gap-6 lg:flex" aria-label="Menú principal">
+                <a href="{{ route('materias.index') }}" class="{{ $enlace(request()->routeIs('materias.*', 'lecciones.*')) }}">Materias</a>
+                <a href="{{ route('clase-gratis') }}" class="{{ $enlace(request()->routeIs('clase-gratis')) }}">Clase gratis</a>
+                <a href="{{ route('inicio') }}#como" class="{{ $enlace(false) }}">Cómo funciona</a>
+                <a href="{{ route('inicio') }}#precios" class="{{ $enlace(false) }}">Precios</a>
+                <a href="{{ route('blog.index') }}" class="{{ $enlace(request()->routeIs('blog.*')) }}">Blog</a>
+                <a href="{{ route('contacto') }}" class="{{ $enlace(request()->routeIs('contacto')) }}">Contacto</a>
+            </nav>
+
+            <div class="hidden items-center gap-4 text-sm lg:flex">
+                @auth
+                    <a href="{{ route('panel') }}" class="text-slate-600 hover:text-sky-500">Mi panel</a>
+                    <span class="rounded-full bg-sky-100 px-3 py-1 text-sky-700">👤 {{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="text-slate-600 hover:text-red-500">Salir</button></form>
+                @else
+                    <a href="{{ route('login') }}" class="text-slate-600 hover:text-sky-500">Ingresar</a>
+                    <a href="{{ route('registro') }}" class="rounded-lg bg-sky-500 px-4 py-2 font-semibold text-white hover:bg-sky-600">Probar gratis</a>
+                @endauth
+            </div>
+
+            <button id="menu-boton" class="rounded-lg p-2 text-2xl lg:hidden" aria-label="Abrir menú">☰</button>
+        </div>
+
+        <div id="menu-movil" class="hidden border-t border-slate-100 px-6 pb-4 lg:hidden">
+            <div class="flex flex-col gap-3 pt-3 text-sm">
+                <a href="{{ route('materias.index') }}">Materias</a>
+                <a href="{{ route('clase-gratis') }}">Clase gratis</a>
+                <a href="{{ route('inicio') }}#como">Cómo funciona</a>
+                <a href="{{ route('inicio') }}#precios">Precios</a>
+                <a href="{{ route('blog.index') }}">Blog</a>
+                <a href="{{ route('contacto') }}">Contacto</a>
+                <hr>
+                @auth
+                    <a href="{{ route('panel') }}">Mi panel ({{ auth()->user()->name }})</a>
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="text-red-500">Salir</button></form>
+                @else
+                    <a href="{{ route('login') }}">Ingresar</a>
+                    <a href="{{ route('registro') }}" class="font-semibold text-sky-600">Probar gratis</a>
+                @endauth
+            </div>
+        </div>
+    </header>
+
+    <div class="relative flex-1 overflow-hidden">
+        <div class="deco" data-deco aria-hidden="true"></div>
+        <div class="relative z-10">
+            @if (session('estado'))
+                <div class="mx-auto mt-6 max-w-5xl px-6"><div class="rounded-lg bg-green-100 px-4 py-3 text-sm text-green-800">{{ session('estado') }}</div></div>
+            @endif
+            <main class="@yield('clase_main', 'mx-auto max-w-5xl px-6 py-10')">
+                @yield('contenido')
+            </main>
+        </div>
+    </div>
+
+    <footer class="relative z-10 bg-slate-900 px-6 py-8 text-sm text-slate-400">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 sm:flex-row">
+            <span>© {{ now()->year }} {{ config('app.name') }}</span>
+            <div class="flex gap-5">
+                <a href="{{ route('materias.index') }}" class="hover:text-white">Materias</a>
+                <a href="{{ route('blog.index') }}" class="hover:text-white">Blog</a>
+                <a href="{{ route('contacto') }}" class="hover:text-white">Contacto</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

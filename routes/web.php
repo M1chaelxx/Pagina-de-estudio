@@ -1,12 +1,28 @@
 <?php
 
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ClaseGratisController;
 use App\Http\Controllers\ClaveController;
+use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\LeccionController;
+use App\Http\Controllers\MateriaController;
+use App\Http\Controllers\PortadaController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('inicio');
+// ---------- Sitio público ----------
+Route::get('/', PortadaController::class)->name('inicio');
+Route::get('/materias', [MateriaController::class, 'index'])->name('materias.index');
+Route::get('/materias/{slug}', [MateriaController::class, 'show'])->name('materias.show');
+Route::get('/materias/{slug}/clases/{leccion}', [LeccionController::class, 'show'])->whereNumber('leccion')->name('lecciones.show');
+Route::get('/clase-gratis', ClaseGratisController::class)->name('clase-gratis');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
+Route::post('/contacto', [ContactoController::class, 'store'])->middleware('throttle:5,1')->name('contacto.enviar');
 
+// ---------- Cuentas ----------
 Route::middleware('guest')->group(function () {
     Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
     Route::post('/registro', [RegistroController::class, 'store'])->middleware('throttle:10,1');
@@ -22,6 +38,5 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/salir', [SesionController::class, 'destroy'])->name('logout');
-
     Route::view('/panel', 'panel')->name('panel');
 });
