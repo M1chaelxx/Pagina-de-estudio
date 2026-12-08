@@ -33,7 +33,7 @@
     </a>
 @elseif ($acceso['tipo'] === 'cancelada')
     <a href="{{ route('suscripcion') }}" class="rv mt-6 block rounded-2xl bg-amber-50 px-5 py-3 text-sm text-amber-900 hover:bg-amber-100">
-        Cancelaste tu suscripción: conservas el acceso hasta el <b>{{ $acceso['hasta']->translatedFormat('d \d\e F') }}</b>.
+        Cancelaste tu suscripción: conservas el acceso hasta el <b>{{ $acceso['hasta']->translatedFormat('j \d\e F') }}</b>.
     </a>
 @endif
 
