@@ -92,9 +92,11 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 4. ☐ La armo y la pruebo con datos simulados; después la conectamos a tu cuenta de **prueba**.
 
 ### Después de la Etapa 7, en este orden
-5. ☐ **Videos, versión 1:** MP4 guardado en R2, con enlace temporal (2 horas), reproducido en la clase.
-6. ☐ **Marca de agua en PDFs** (nombre y fecha del alumno), con interruptor por documento. Probar antes con PDFs reales. Y **registro de descargas** como complemento.
-7. ☐ **Videos, versión 2** (solo si hace falta): varias calidades con FFmpeg y listas de reproducción firmadas por el sitio.
+5. ☐ **Videos, versión 1:** MP4 guardado en R2, reproducido en la clase con **enlace temporal** (2 horas) generado por el propio sitio. Sin Workers ni servicios de pago.
+6. ☐ **Marca de agua en PDFs:** nombre y fecha del alumno, en **todos** los PDFs, **siempre** (sin interruptor), estampada por el **propio sitio**. Probar antes con PDFs reales. Pendiente: qué hacer si un PDF no se puede estampar.
+7. ☐ **Subir videos desde el panel** (pendiente de decidir; al principio se suben con una herramienta externa).
+
+Descartado por ahora: varias calidades automáticas (videos versión 2) y registro de descargas.
 
 ### Etapas 8 a 12
 Foro (y chat), correos, pruebas y seguridad, publicación y lo legal.
@@ -104,7 +106,9 @@ Foro (y chat), correos, pruebas y seguridad, publicación y lo legal.
 
 ## Decisiones ya tomadas
 - **Archivos:** en Cloudflare R2, bucket privado, descargas con enlace temporal de 5 minutos. Funcionando.
-- **Videos:** sin contratar servicio por ahora. El código para Cloudflare Stream existe; si hiciera falta, se evalúan Mux o Bunny.
+- **Videos:** sin contratar servicio por ahora. Versión 1 = MP4 en R2 con enlace temporal. Sin calidad automática por ahora. El código para Cloudflare Stream existe; si hiciera falta, se evalúan Mux o Bunny.
+- **PDFs:** marca de agua con nombre y fecha, en todos los PDFs siempre, hecha por el propio sitio. Sin registro de descargas.
+- **Almacenamiento:** se queda en R2 mientras haya pocas horas de video. Al acercarse a unos cientos de horas, se compara con Backblaze B2 u otros compatibles con S3 (migrar es copiar archivos).
 - **OneDrive / Google Drive:** no sirven para entregar videos a alumnos; solo como copia de respaldo de los originales.
 - **Mi panel:** compartido por todos los roles, para que admin y profesor verifiquen lo que ve el alumno.
 - **Cloudflare Workers:** no se usan por ahora (plan gratuito); el propio sitio hace de portero.
