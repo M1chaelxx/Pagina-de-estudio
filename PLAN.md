@@ -81,6 +81,18 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 ## Etapa 12 – Legal y operación (con contador/abogado)
 - ☐ Términos, privacidad, facturación (AFIP).
 
+## Pendientes acordados (fuera de las etapas)
+- ☐ **Marca de agua en PDFs** (después de la Etapa 7): estampar en cada página el nombre del alumno y la fecha al descargar.
+  - Solo PDFs. Interruptor "Marca de agua" por documento en el panel.
+  - Probar antes con PDFs reales: algunos (compresión PDF 1.5+) necesitan un paso previo con qpdf.
+  - Decidir si lleva solo nombre y fecha, o también el correo.
+  - Mencionarlo en la política de privacidad (Etapa 12).
+- ☐ Registro de descargas (quién bajó qué y cuándo), como complemento de la marca de agua.
+- ☐ **Rotar el token de R2**: el actual se vio en una captura de pantalla. Eliminarlo en Cloudflare, crear otro y actualizar el `.env`.
+- ☐ Decidir el servicio de video (Stream, Mux o Bunny) cuando haya videos y fecha de publicación.
+- ☐ Decidir el nombre definitivo del sitio (finalistas: Ágora, Ariadna, Studium, Atlante) y comprobar dominio, marca y redes. Antes de la Etapa 7, porque el nombre aparece en Mercado Pago.
+- ☐ Borrar las copias locales de archivos (`storage/app/private`) una vez confirmado que todo se descarga bien desde R2.
+
 ## Qué necesita el dueño del proyecto
 - Cuenta de vendedor de Mercado Pago (credenciales de prueba y reales).
 - Cuenta de Cloudflare (R2 y Stream).
