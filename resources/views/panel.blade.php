@@ -19,6 +19,24 @@
     </a>
 @endhasanyrole
 
+{{-- Estado de acceso --}}
+@php
+    $dias = ($acceso['hasta'] ?? null) ? max(0, (int) ceil(now()->diffInDays($acceso['hasta'], false))) : 0;
+@endphp
+@if ($acceso['tipo'] === 'prueba')
+    <a href="{{ route('suscripcion') }}" class="rv mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sky-50 px-5 py-3 text-sm text-sky-900 hover:bg-sky-100">
+        <span>🎁 Prueba gratuita: te {{ $dias === 1 ? 'queda' : 'quedan' }} <b>{{ $dias }} {{ $dias === 1 ? 'día' : 'días' }}</b>.</span><span class="font-semibold">Ver planes →</span>
+    </a>
+@elseif (in_array($acceso['tipo'], ['sin_acceso', 'pago_pendiente'], true))
+    <a href="{{ route('suscripcion') }}" class="rv mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-100 px-5 py-3 text-sm text-amber-900 hover:bg-amber-200">
+        <span>{{ $acceso['tipo'] === 'pago_pendiente' ? 'No pudimos confirmar tu último pago.' : 'Tu acceso a las clases de pago terminó.' }}</span><span class="font-semibold">Suscribirme →</span>
+    </a>
+@elseif ($acceso['tipo'] === 'cancelada')
+    <a href="{{ route('suscripcion') }}" class="rv mt-6 block rounded-2xl bg-amber-50 px-5 py-3 text-sm text-amber-900 hover:bg-amber-100">
+        Cancelaste tu suscripción: conservas el acceso hasta el <b>{{ $acceso['hasta']->translatedFormat('d \d\e F') }}</b>.
+    </a>
+@endif
+
 {{-- Continuar donde dejaste --}}
 @if ($continuar)
     <a href="{{ route('lecciones.show', [$continuar->materia->slug, $continuar->id]) }}" class="rv elevar mt-6 grid items-center gap-5 rounded-2xl bg-gradient-to-r from-sky-50 to-white p-5 shadow-sm sm:grid-cols-[180px_1fr_auto]">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Ejercicio;
 use App\Models\Leccion;
 use App\Models\Materia;
+use App\Models\Plan;
 use App\Models\User;
 use Illuminate\View\View;
 
@@ -25,7 +26,7 @@ class PortadaController extends Controller
             'totalEjercicios' => Ejercicio::where('publicado', true)->count(),
             'clasesGratis' => (clone $leccionesPublicadas)->where('es_gratis', true)->with('materia')->orderBy('orden')->get(),
             'profesores' => User::whereHas('roles', fn ($q) => $q->where('name', 'profesor'))->whereHas('materias', fn ($q) => $q->where('publicada', true))->get(),
-            'planes' => config('estudio.planes'),
+            'planes' => Plan::activos()->get(),
             'diasDePrueba' => config('estudio.dias_de_prueba'),
         ]);
     }

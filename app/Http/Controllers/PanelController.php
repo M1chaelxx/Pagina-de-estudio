@@ -33,6 +33,7 @@ class PanelController extends Controller
         });
 
         return view('panel', [
+            'acceso' => $usuario->estadoAcceso(),
             'materias' => $materias,
             'continuar' => $usuario->tieneAcceso() ? $this->claseParaContinuar($usuario->id, $materias) : null,
             'documentos' => $usuario->tieneAcceso()

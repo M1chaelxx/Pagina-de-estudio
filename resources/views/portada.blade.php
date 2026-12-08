@@ -157,15 +157,17 @@
                 <p class="space-y-1 text-sm text-slate-600">{{ $diasDePrueba }} días de acceso<br>1 clase abierta por materia<br>Sin tarjeta</p>
                 <a href="{{ route('registro') }}" class="mt-5 inline-block rounded-lg border border-sky-500 px-5 py-2 font-semibold text-sky-600 hover:bg-sky-50">Probar</a>
             </div>
-            @foreach ($planes as $clave => $plan)
-                <div class="elevar rounded-2xl p-6 text-center {{ $clave === 'mensual' ? 'border-2 border-sky-500 shadow-lg' : 'border border-slate-200' }}">
-                    <h3 class="font-semibold">{{ $plan['nombre'] }} @if ($clave === 'mensual')⭐@endif</h3>
-                    <div class="my-3 text-3xl font-bold">${{ number_format($plan['precio'], 0, ',', '.') }}<small class="text-sm font-normal text-slate-500">/{{ $plan['periodo'] }}</small></div>
+            @php($mensual = $planes->firstWhere('clave', 'mensual'))
+            @foreach ($planes as $plan)
+                @php($gratis = ($mensual && $plan->meses === 12) ? (int) round(12 - $plan->precio / $mensual->precio) : 0)
+                <div class="elevar rounded-2xl p-6 text-center {{ $plan->clave === 'mensual' ? 'border-2 border-sky-500 shadow-lg' : 'border border-slate-200' }}">
+                    <h3 class="font-semibold">{{ $plan->nombre }} @if ($plan->clave === 'mensual')⭐@endif</h3>
+                    <div class="my-3 text-3xl font-bold">{{ $plan->precioFormateado() }}<small class="text-sm font-normal text-slate-500">/{{ $plan->periodo() }}</small></div>
                     <p class="text-sm text-slate-600">
                         Todas las materias<br>Documentos descargables<br>Foro y chat
-                        @if ($clave === 'anual')<br><b class="text-green-600">2 meses gratis</b>@endif
+                        @if ($gratis >= 1)<br><b class="text-green-600">{{ $gratis }} {{ $gratis === 1 ? 'mes gratis' : 'meses gratis' }}</b>@endif
                     </p>
-                    <a href="{{ route('registro') }}" class="mt-5 inline-block rounded-lg px-5 py-2 font-semibold {{ $clave === 'mensual' ? 'bg-sky-500 text-white hover:bg-sky-600' : 'border border-sky-500 text-sky-600 hover:bg-sky-50' }}">Suscribirme</a>
+                    <a href="{{ auth()->check() ? route('suscripcion') : route('registro') }}" class="mt-5 inline-block rounded-lg px-5 py-2 font-semibold {{ $plan->clave === 'mensual' ? 'bg-sky-500 text-white hover:bg-sky-600' : 'border border-sky-500 text-sky-600 hover:bg-sky-50' }}">Suscribirme</a>
                 </div>
             @endforeach
         </div>

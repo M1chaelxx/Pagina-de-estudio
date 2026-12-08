@@ -18,7 +18,9 @@ class LeccionController extends Controller
         $leccion = $materia->lecciones()->where('publicada', true)->where('id', $leccion)->firstOrFail();
 
         $usuario = $request->user();
-        $abierta = $leccion->estaAbiertaPara($usuario);
+        $acceso = $usuario?->estadoAcceso();
+        $tieneAcceso = $acceso['activo'] ?? false;
+        $abierta = $leccion->es_gratis || $tieneAcceso;
 
         $ejercicios = $abierta ? $leccion->ejercicios()->where('publicado', true)->get() : collect();
         $clases = $materia->lecciones()->where('publicada', true)->get();
@@ -45,7 +47,7 @@ class LeccionController extends Controller
         $urlVideo = $abierta ? VideoStream::urlReproductor($leccion->video_id) : null;
         $videoPendiente = $abierta && filled($leccion->video_id) && ! $urlVideo;
 
-        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente', 'urlVideo', 'videoPendiente'));
+        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente', 'urlVideo', 'videoPendiente', 'acceso', 'tieneAcceso'));
     }
 
     public function completar(Request $request, string $slug, int $leccion): RedirectResponse

@@ -30,7 +30,7 @@
                     <span class="rounded-full bg-green-100 px-3 py-1 text-xs text-green-800">✓ Completada</span>
                 @elseif ($leccion->es_gratis)
                     <span class="rounded-full bg-green-100 px-3 py-1 text-xs text-green-800">Gratis</span>
-                @elseif (! auth()->user()?->tieneAcceso())
+                @elseif (! $tieneAcceso)
                     <span class="text-slate-400" title="Con suscripción">🔒</span>
                 @endif
             </a>

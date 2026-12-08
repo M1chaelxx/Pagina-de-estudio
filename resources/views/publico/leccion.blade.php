@@ -76,8 +76,16 @@
             <div class="rv rounded-2xl bg-white p-10 text-center shadow-sm">
                 <div class="text-5xl">🔒</div>
                 <h2 class="mt-3 text-xl font-semibold">Esta clase es para suscriptores</h2>
-                <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">Prueba {{ config('estudio.dias_de_prueba') }} días gratis y accede a todas las clases, ejercicios y documentos.</p>
-                <a href="{{ route('registro') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Desbloquear todo · {{ config('estudio.dias_de_prueba') }} días gratis</a>
+                @auth
+                    <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">
+                        {{ ($acceso['tipo'] ?? null) === 'pago_pendiente' ? 'No pudimos confirmar tu último pago.' : 'Tu prueba gratuita terminó o aún no tienes un plan.' }}
+                        Elige un plan para seguir con todas las clases, ejercicios y documentos.
+                    </p>
+                    <a href="{{ route('suscripcion') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Ver planes y suscribirme</a>
+                @else
+                    <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">Prueba {{ config('estudio.dias_de_prueba') }} días gratis y accede a todas las clases, ejercicios y documentos.</p>
+                    <a href="{{ route('registro') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Desbloquear todo · {{ config('estudio.dias_de_prueba') }} días gratis</a>
+                @endauth
                 <p class="mt-3 text-xs text-slate-500">¿Quieres ver cómo son las clases? <a href="{{ route('clase-gratis') }}" class="text-sky-600 hover:underline">Mira las clases gratuitas</a>.</p>
             </div>
         @endif
@@ -94,7 +102,7 @@
                         <span class="text-green-600" title="Completada">✓</span>
                     @elseif ($otra->es_gratis)
                         <span class="text-xs text-green-600">Gratis</span>
-                    @elseif (! auth()->user()?->tieneAcceso())
+                    @elseif (! $tieneAcceso)
                         <span class="text-slate-300">🔒</span>
                     @endif
                 </a>

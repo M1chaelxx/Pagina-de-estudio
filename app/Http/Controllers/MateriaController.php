@@ -29,6 +29,8 @@ class MateriaController extends Controller
             ? Progreso::where('user_id', $request->user()->id)->where('completada', true)->whereIn('leccion_id', $lecciones->pluck('id'))->pluck('leccion_id')
             : collect();
 
-        return view('publico.materia', compact('materia', 'lecciones', 'completadas'));
+        $tieneAcceso = $request->user()?->tieneAcceso() ?? false;
+
+        return view('publico.materia', compact('materia', 'lecciones', 'completadas', 'tieneAcceso'));
     }
 }

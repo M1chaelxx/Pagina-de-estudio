@@ -25,6 +25,7 @@
                     <a href="{{ route('panel') }}" class="{{ $enlace(request()->routeIs('panel')) }}">Mi panel</a>
                     <a href="{{ route('materias.index') }}" class="{{ $enlace(request()->routeIs('materias.*', 'lecciones.*')) }}">Materias</a>
                     <a href="{{ route('documentos.index') }}" class="{{ $enlace(request()->routeIs('documentos.*')) }}">Documentos</a>
+                    <a href="{{ route('suscripcion') }}" class="{{ $enlace(request()->routeIs('suscripcion*')) }}">Suscripción</a>
                     <a href="{{ route('blog.index') }}" class="{{ $enlace(request()->routeIs('blog.*')) }}">Blog</a>
                     <a href="{{ route('contacto') }}" class="{{ $enlace(request()->routeIs('contacto')) }}">Contacto</a>
                 @else
@@ -56,6 +57,7 @@
                     <a href="{{ route('panel') }}">Mi panel</a>
                     <a href="{{ route('materias.index') }}">Materias</a>
                     <a href="{{ route('documentos.index') }}">Documentos</a>
+                    <a href="{{ route('suscripcion') }}">Suscripción</a>
                 @else
                     <a href="{{ route('materias.index') }}">Materias</a>
                     <a href="{{ route('clase-gratis') }}">Clase gratis</a>
@@ -85,6 +87,12 @@
             @endif
             @if (session('estado'))
                 <div class="mx-auto mt-6 max-w-5xl px-6"><div class="rounded-lg bg-green-100 px-4 py-3 text-sm text-green-800">{{ session('estado') }}</div></div>
+            @endif
+            @if (session('aviso'))
+                <div class="mx-auto mt-6 max-w-5xl px-6"><div class="rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-900">{{ session('aviso') }}</div></div>
+            @endif
+            @if (session('error'))
+                <div class="mx-auto mt-6 max-w-5xl px-6"><div class="rounded-lg bg-red-100 px-4 py-3 text-sm text-red-800">{{ session('error') }}</div></div>
             @endif
             <main class="@yield('clase_main', 'mx-auto max-w-5xl px-6 py-10')">
                 @yield('contenido')

@@ -24,7 +24,9 @@ class RegistroController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
-        $usuario = User::create($datos);
+        $usuario = User::create($datos + [
+            'trial_hasta' => now()->addDays((int) config('estudio.dias_de_prueba', 7)),
+        ]);
         $usuario->assignRole('alumno');
 
         Auth::login($usuario);

@@ -7,13 +7,27 @@ return [
     // Número de WhatsApp con código de país y sin signos (ej. 5491112345678). Vacío = no se muestra el botón.
     'whatsapp' => env('ESTUDIO_WHATSAPP'),
 
-    // Precios provisorios en pesos. En la Etapa 7 pasan a ser editables desde el panel.
+    // Valores iniciales de los planes (en pesos). Después se editan desde el panel de administración.
     'planes' => [
         'mensual' => ['nombre' => 'Mensual', 'precio' => 5990, 'periodo' => 'mes'],
         'anual' => ['nombre' => 'Anual', 'precio' => 59900, 'periodo' => 'año'],
     ],
 
     'dias_de_prueba' => 7,
+
+    // Días extra de acceso después de la fecha pagada, para cubrir demoras en la renovación.
+    'dias_de_gracia' => 2,
+
+    // Mercado Pago (suscripciones). Las claves van solo en el .env. Guía: docs/MERCADOPAGO.md
+    'mercadopago' => [
+        'base_url' => env('MERCADOPAGO_BASE_URL', 'https://api.mercadopago.com'),
+        'access_token' => env('MERCADOPAGO_ACCESS_TOKEN'),
+        'webhook_secret' => env('MERCADOPAGO_WEBHOOK_SECRET'),
+        // Dirección pública que recibe los avisos de Mercado Pago (opcional si ya la configuraste en su panel).
+        'notification_url' => env('MERCADOPAGO_NOTIFICATION_URL'),
+        // Solo para pruebas: correo de la cuenta COMPRADORA de prueba. Reemplaza el correo del alumno al suscribirse.
+        'email_prueba' => env('MERCADOPAGO_EMAIL_PRUEBA'),
+    ],
 
     // Dónde se guardan los documentos y archivos de ejercicios: 'local' (tu computadora) o 'r2' (Cloudflare).
     'disco_archivos' => env('ESTUDIO_DISCO_ARCHIVOS', 'local'),

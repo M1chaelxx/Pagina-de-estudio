@@ -6,6 +6,8 @@ use App\Models\Documento;
 use App\Models\Ejercicio;
 use App\Models\Leccion;
 use App\Models\Materia;
+use App\Models\Pago;
+use App\Models\Suscripcion;
 use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -23,6 +25,19 @@ class Resumen extends StatsOverviewWidget
             $stats[] = Stat::make('Alumnos', User::role('alumno')->count())
                 ->description('Registrados en el sitio')
                 ->icon('heroicon-o-users');
+        }
+
+        if ($usuario->hasRole('admin')) {
+            $cobrado = Pago::where('estado', 'aprobado')->whereBetween('pagado_en', [now()->startOfMonth(), now()->endOfMonth()])->sum('monto');
+            $enPrueba = User::role('alumno')->where('trial_hasta', '>', now())
+                ->whereDoesntHave('suscripciones', fn ($q) => $q->where('estado', 'activa'))->count();
+
+            $stats[] = Stat::make('Suscripciones activas', Suscripcion::where('estado', 'activa')->count())
+                ->description($enPrueba.' alumnos en prueba gratuita')
+                ->icon('heroicon-o-credit-card');
+            $stats[] = Stat::make('Cobrado este mes', '$'.number_format($cobrado, 0, ',', '.'))
+                ->description('Pagos aprobados')
+                ->icon('heroicon-o-banknotes');
         }
 
         return [

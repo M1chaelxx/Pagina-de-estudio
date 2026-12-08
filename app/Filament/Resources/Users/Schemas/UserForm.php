@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -23,6 +24,12 @@ class UserForm
                     ->required(fn (string $operation) => $operation === 'create')
                     ->dehydrated(fn (?string $state) => filled($state))
                     ->helperText(fn (string $operation) => $operation === 'edit' ? 'Déjala vacía para no cambiarla.' : null),
+                DateTimePicker::make('trial_hasta')
+                    ->label('Prueba gratuita hasta')
+                    ->helperText('Se completa sola al registrarse (7 días). Cámbiala para alargar o cortar la prueba.'),
+                DateTimePicker::make('acceso_cortesia_hasta')
+                    ->label('Acceso de cortesía hasta')
+                    ->helperText('Para regalar acceso completo (por ejemplo a un amigo o a un revisor) sin que pague.'),
                 Select::make('roles')
                     ->label('Rol')
                     ->relationship('roles', 'name')

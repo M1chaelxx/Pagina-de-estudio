@@ -59,10 +59,21 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Subir videos directamente desde el panel (hoy se suben en Cloudflare y se pega el ID).
 
 ## Etapa 7 – Cobros con Mercado Pago
-- ☐ Planes (mensual / anual), prueba gratis de 7 días.
-- ☐ Suscripción, cancelación, historial de pagos.
-- ☐ Webhooks: activar o cortar acceso según el pago.
-- ☐ Precios editables desde el panel.
+- ☑ Prueba gratis de 7 días **sin tarjeta**: se activa sola al registrarse.
+- ☑ Planes mensual y anual **editables desde el panel** (el precio nuevo vale solo para suscripciones nuevas).
+- ☑ Suscripción con Mercado Pago: el alumno autoriza el pago en su sitio; nosotros no vemos la tarjeta.
+- ☑ Avisos (webhooks) con firma verificada; el sitio siempre vuelve a consultar a Mercado Pago antes de dar acceso.
+- ☑ Acceso hasta el final del período pagado (más 2 días de gracia); cancelar conserva el acceso ya pagado.
+- ☑ "Mi suscripción": estado, plan, próximo cobro, historial de pagos y cancelar.
+- ☑ Panel: planes, suscripciones, pagos, cifras de cobros, y fechas de prueba/cortesía por usuario.
+- ☑ Contenido de pago bloqueado al terminar la prueba (clases, documentos), con aviso y botón para suscribirse.
+- ☑ Sincronización automática cada hora y comando manual `estudio:sincronizar-suscripciones`.
+- ☑ Guía en `docs/MERCADOPAGO.md`.
+- ☐ **Conectar tu cuenta de prueba de Mercado Pago** y probar un pago real de prueba (lo haces tú; las claves van solo en tu `.env`).
+- ☐ Revisar la primera prueba real: la lectura de los cobros se basa en la documentación y falta confirmarla con respuestas reales.
+- ☐ Configurar los webhooks cuando el sitio tenga dirección pública (Etapa 11).
+- ☐ Cambio de plan (mensual ↔ anual) desde "Mi suscripción": por ahora se cancela y se vuelve a suscribir.
+- ☐ Facturación (AFIP): Etapa 12.
 
 ## Etapa 8 – Foro (y chat opcional)
 - ☐ Preguntas, respuestas, "marcar como resuelta", moderación.

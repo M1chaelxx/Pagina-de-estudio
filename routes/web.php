@@ -8,10 +8,12 @@ use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\LeccionController;
 use App\Http\Controllers\MateriaController;
+use App\Http\Controllers\MercadoPagoWebhookController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PortadaController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\SesionController;
+use App\Http\Controllers\SuscripcionController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Sitio público ----------
@@ -24,6 +26,8 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
 Route::post('/contacto', [ContactoController::class, 'store'])->middleware('throttle:5,1')->name('contacto.enviar');
+
+Route::post('/webhooks/mercadopago', MercadoPagoWebhookController::class)->name('webhooks.mercadopago');
 
 // ---------- Cuentas ----------
 Route::middleware('guest')->group(function () {
@@ -46,6 +50,14 @@ Route::middleware('auth')->group(function () {
     // ---------- Zona del alumno ----------
     Route::post('/materias/{slug}/clases/{leccion}/completar', [LeccionController::class, 'completar'])->whereNumber('leccion')->name('lecciones.completar');
     Route::get('/ejercicios/{ejercicio}/archivos/{indice}', ArchivoEjercicioController::class)->whereNumber('indice')->name('ejercicios.archivo');
-    Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos.index');
-    Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->name('documentos.descargar');
+    Route::middleware('acceso')->group(function () {
+        Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos.index');
+        Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->name('documentos.descargar');
+    });
+
+    // ---------- Suscripción ----------
+    Route::get('/suscripcion', [SuscripcionController::class, 'index'])->name('suscripcion');
+    Route::post('/suscripcion/cancelar', [SuscripcionController::class, 'cancelar'])->name('suscripcion.cancelar');
+    Route::get('/suscripcion/retorno', [SuscripcionController::class, 'retorno'])->name('suscripcion.retorno');
+    Route::post('/suscripcion/{plan:clave}', [SuscripcionController::class, 'suscribir'])->middleware('throttle:10,1')->name('suscripcion.suscribir');
 });

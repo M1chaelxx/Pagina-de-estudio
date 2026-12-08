@@ -30,6 +30,8 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            // Igual que un registro real: nace con su período de prueba gratis.
+            'trial_hasta' => now()->addDays((int) config('estudio.dias_de_prueba', 7)),
         ];
     }
 

@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+/** Deja pasar solo a quien tiene acceso al contenido completo; al resto lo lleva a "Mi suscripción". */
+class ExigirAcceso
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $usuario = $request->user();
+
+        if ($usuario && $usuario->tieneAcceso()) {
+            return $next($request);
+        }
+
+        $aviso = $usuario && $usuario->estadoAcceso()['tipo'] === 'pago_pendiente'
+            ? 'No pudimos confirmar tu último pago. Revisa tu suscripción para recuperar el acceso.'
+            : 'Esta sección es para suscriptores. Tu prueba gratuita terminó o aún no tienes un plan.';
+
+        return redirect()->route('suscripcion')->with('aviso', $aviso);
+    }
+}

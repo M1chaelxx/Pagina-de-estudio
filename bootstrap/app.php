@@ -15,7 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('panel'));
 
+        // Los avisos de Mercado Pago no llevan token CSRF: se validan con su firma.
+        $middleware->preventRequestForgery(except: ['webhooks/*']);
+
         $middleware->alias([
+            'acceso' => \App\Http\Middleware\ExigirAcceso::class,
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
