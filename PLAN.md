@@ -81,17 +81,33 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 ## Etapa 12 – Legal y operación (con contador/abogado)
 - ☐ Términos, privacidad, facturación (AFIP).
 
-## Pendientes acordados (fuera de las etapas)
-- ☐ **Marca de agua en PDFs** (después de la Etapa 7): estampar en cada página el nombre del alumno y la fecha al descargar.
-  - Solo PDFs. Interruptor "Marca de agua" por documento en el panel.
-  - Probar antes con PDFs reales: algunos (compresión PDF 1.5+) necesitan un paso previo con qpdf.
-  - Decidir si lleva solo nombre y fecha, o también el correo.
-  - Mencionarlo en la política de privacidad (Etapa 12).
-- ☐ Registro de descargas (quién bajó qué y cuándo), como complemento de la marca de agua.
-- ☐ **Rotar el token de R2**: el actual se vio en una captura de pantalla. Eliminarlo en Cloudflare, crear otro y actualizar el `.env`.
-- ☐ Decidir el servicio de video (Stream, Mux o Bunny) cuando haya videos y fecha de publicación.
-- ☐ Decidir el nombre definitivo del sitio (finalistas: Ágora, Ariadna, Studium, Atlante) y comprobar dominio, marca y redes. Antes de la Etapa 7, porque el nombre aparece en Mercado Pago.
+## Hoja de ruta ordenada (lo que sigue)
+
+### Ahora, antes de la Etapa 7
+1. ☐ **Elegir el nombre del sitio** (finalistas: Ágora, Ariadna, Studium, Atlante) y comprobar el dominio `.com.ar`, la marca en el INPI y las redes. *Tú.* Va antes de los cobros porque el nombre aparece en Mercado Pago.
+2. ☐ **Rotar el token de R2** (el actual se vio en una captura): eliminarlo en Cloudflare, crear otro y actualizar el `.env`. *Tú, unos 5 minutos.*
+3. ☐ **Decidir los 4 puntos de la Etapa 7:** prueba gratis sin tarjeta, planes y precios, qué pasa si un pago falla o se cancela, y tu cuenta de vendedor de Mercado Pago. *Tú y yo.*
+
+### Etapa 7 · Cobros con Mercado Pago
+4. ☐ La armo y la pruebo con datos simulados; después la conectamos a tu cuenta de **prueba**.
+
+### Después de la Etapa 7, en este orden
+5. ☐ **Videos, versión 1:** MP4 guardado en R2, con enlace temporal (2 horas), reproducido en la clase.
+6. ☐ **Marca de agua en PDFs** (nombre y fecha del alumno), con interruptor por documento. Probar antes con PDFs reales. Y **registro de descargas** como complemento.
+7. ☐ **Videos, versión 2** (solo si hace falta): varias calidades con FFmpeg y listas de reproducción firmadas por el sitio.
+
+### Etapas 8 a 12
+Foro (y chat), correos, pruebas y seguridad, publicación y lo legal.
+
+### Cuando quieras
 - ☐ Borrar las copias locales de archivos (`storage/app/private`) una vez confirmado que todo se descarga bien desde R2.
+
+## Decisiones ya tomadas
+- **Archivos:** en Cloudflare R2, bucket privado, descargas con enlace temporal de 5 minutos. Funcionando.
+- **Videos:** sin contratar servicio por ahora. El código para Cloudflare Stream existe; si hiciera falta, se evalúan Mux o Bunny.
+- **OneDrive / Google Drive:** no sirven para entregar videos a alumnos; solo como copia de respaldo de los originales.
+- **Mi panel:** compartido por todos los roles, para que admin y profesor verifiquen lo que ve el alumno.
+- **Cloudflare Workers:** no se usan por ahora (plan gratuito); el propio sitio hace de portero.
 
 ## Qué necesita el dueño del proyecto
 - Cuenta de vendedor de Mercado Pago (credenciales de prueba y reales).
