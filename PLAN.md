@@ -92,11 +92,14 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 4. ☐ La armo y la pruebo con datos simulados; después la conectamos a tu cuenta de **prueba**.
 
 ### Después de la Etapa 7, en este orden
-5. ☐ **Videos, versión 1:** MP4 guardado en R2, reproducido en la clase con **enlace temporal** (2 horas) generado por el propio sitio. Sin Workers ni servicios de pago.
-6. ☐ **Marca de agua en PDFs:** nombre y fecha del alumno, en **todos** los PDFs, **siempre** (sin interruptor), estampada por el **propio sitio**. Probar antes con PDFs reales. Pendiente: qué hacer si un PDF no se puede estampar.
-7. ☐ **Subir videos desde el panel** (pendiente de decidir; al principio se suben con una herramienta externa).
+5. ☐ **Videos, versión 1: servicio propio.** Los videos (MP4) se guardan en R2, que solo funciona como almacenamiento. El propio sitio decide quién puede verlos, genera el enlace temporal (2 horas) y muestra el reproductor en la clase. Sin Workers ni plataformas de video de terceros.
+   - Subida: comando propio `php artisan estudio:subir-video "ruta\clase.mp4"` (pendiente de confirmar; alternativa: botón en el panel).
+6. ☐ **Marca de agua en PDFs:** nombre y fecha del alumno, estampada por el propio sitio.
+   - Interruptor **"Con marca de agua"** por documento, **activado por defecto**.
+   - Si no se puede estampar un PDF, se entrega el original y el panel lo marca como "No se pudo estampar".
+   - Probar antes con PDFs reales.
 
-Descartado por ahora: varias calidades automáticas (videos versión 2) y registro de descargas.
+Descartado por ahora: varias calidades automáticas y registro de descargas.
 
 ### Etapas 8 a 12
 Foro (y chat), correos, pruebas y seguridad, publicación y lo legal.
@@ -106,8 +109,8 @@ Foro (y chat), correos, pruebas y seguridad, publicación y lo legal.
 
 ## Decisiones ya tomadas
 - **Archivos:** en Cloudflare R2, bucket privado, descargas con enlace temporal de 5 minutos. Funcionando.
-- **Videos:** sin contratar servicio por ahora. Versión 1 = MP4 en R2 con enlace temporal. Sin calidad automática por ahora. El código para Cloudflare Stream existe; si hiciera falta, se evalúan Mux o Bunny.
-- **PDFs:** marca de agua con nombre y fecha, en todos los PDFs siempre, hecha por el propio sitio. Sin registro de descargas.
+- **Videos:** sin contratar servicio por ahora. Versión 1 = servicio propio: MP4 en R2 (solo almacenamiento), con permisos, enlace temporal y reproductor hechos por el propio sitio. Sin calidad automática por ahora. El código para Cloudflare Stream existe; si hiciera falta, se evalúan Mux o Bunny.
+- **PDFs:** marca de agua con nombre y fecha, con interruptor por documento (activado por defecto), hecha por el propio sitio. Sin registro de descargas.
 - **Almacenamiento:** se queda en R2 mientras haya pocas horas de video. Al acercarse a unos cientos de horas, se compara con Backblaze B2 u otros compatibles con S3 (migrar es copiar archivos).
 - **OneDrive / Google Drive:** no sirven para entregar videos a alumnos; solo como copia de respaldo de los originales.
 - **Mi panel:** compartido por todos los roles, para que admin y profesor verifiquen lo que ve el alumno.
