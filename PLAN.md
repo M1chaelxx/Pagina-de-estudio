@@ -71,7 +71,8 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☑ Guía en `docs/MERCADOPAGO.md`.
 - ☑ **Cuenta de prueba de Mercado Pago conectada** y primer pago de prueba aprobado de punta a punta (suscripción activa, cobro leído y acceso concedido).
 - ☑ La lectura del cobro quedó confirmada con una respuesta real de Mercado Pago.
-- ☐ Probar: cancelar una suscripción, un pago rechazado y el acceso con suscripción activa después de terminar la prueba.
+- ☑ Probado por ti: panel de cobros, sincronizar, acceso con suscripción activa tras terminar la prueba, cancelar conservando el acceso hasta la fecha pagada.
+- ☐ Probar un pago rechazado con una tarjeta de prueba (opcional).
 - ☐ Configurar los webhooks cuando el sitio tenga dirección pública (Etapa 11).
 - ☐ Cambio de plan (mensual ↔ anual) desde "Mi suscripción": por ahora se cancela y se vuelve a suscribir.
 - ☐ Facturación (AFIP): Etapa 12.
