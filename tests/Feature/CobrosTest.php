@@ -534,6 +534,39 @@ class CobrosTest extends TestCase
         Http::assertNothingSent();
     }
 
+    // ---------- Comprobación de credenciales ----------
+
+    public function test_el_comando_comprueba_el_token_sin_mostrarlo(): void
+    {
+        Http::fake(['api.mercadopago.com/users/me' => Http::response(['id' => 3918020988, 'nickname' => 'TESTUSER123', 'site_id' => 'MLA'])]);
+
+        $this->artisan('estudio:comprobar-mercadopago')
+            ->expectsOutputToContain('Token válido. Cuenta 3918020988')
+            ->expectsOutputToContain('cuenta de PRUEBA')
+            ->expectsOutputToContain('Falta MERCADOPAGO_EMAIL_PRUEBA')
+            ->doesntExpectOutputToContain('TEST-token-123')
+            ->assertSuccessful();
+
+        Http::assertSent(fn ($r) => str_ends_with($r->url(), '/users/me') && $r->hasHeader('Authorization', 'Bearer TEST-token-123'));
+    }
+
+    public function test_el_comando_avisa_si_el_token_no_sirve_o_falta(): void
+    {
+        Http::fake(['api.mercadopago.com/*' => Http::response(['message' => 'invalid_token'], 401)]);
+        $this->artisan('estudio:comprobar-mercadopago')->expectsOutputToContain('no aceptó el token')->assertFailed();
+
+        config(['estudio.mercadopago.access_token' => null]);
+        $this->artisan('estudio:comprobar-mercadopago')->expectsOutputToContain('Falta MERCADOPAGO_ACCESS_TOKEN')->assertFailed();
+    }
+
+    public function test_el_comando_avisa_si_hay_correo_de_prueba_con_una_cuenta_real(): void
+    {
+        config(['estudio.mercadopago.email_prueba' => 'test_user_1@testuser.com']);
+        Http::fake(['api.mercadopago.com/users/me' => Http::response(['id' => 1, 'nickname' => 'MITIENDA', 'site_id' => 'MLA'])]);
+
+        $this->artisan('estudio:comprobar-mercadopago')->expectsOutputToContain('cuenta REAL')->expectsOutputToContain('bórralo')->assertSuccessful();
+    }
+
     // ---------- Pantallas ----------
 
     public function test_la_portada_muestra_los_planes_de_la_base_de_datos(): void

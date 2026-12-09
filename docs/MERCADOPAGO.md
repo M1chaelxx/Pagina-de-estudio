@@ -31,7 +31,11 @@ MERCADOPAGO_EMAIL_PRUEBA=correo-de-la-cuenta-compradora-de-prueba
 ```
 
    `MERCADOPAGO_EMAIL_PRUEBA` reemplaza el correo del alumno solo mientras pruebas. **Bórralo cuando pases a producción.**
-3. Ejecuta `php artisan config:clear`.
+3. Ejecuta `php artisan config:clear` y comprueba que las claves sirvan (no hace ningún cobro):
+
+```
+php artisan estudio:comprobar-mercadopago
+```
 4. Para pagar usa la **tarjeta de prueba** que figura en la guía oficial de tarjetas de prueba.
 
 ## 3. Los avisos (webhooks)

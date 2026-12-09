@@ -22,6 +22,12 @@ class MercadoPago
         return $this->ejecutar(fn (PendingRequest $c) => $c->withHeaders(['X-Idempotency-Key' => $claveIdempotencia])->post('/preapproval', $datos));
     }
 
+    /** Datos de la cuenta dueña del token. Sirve para comprobar que las credenciales son válidas. */
+    public function cuenta(): array
+    {
+        return $this->ejecutar(fn (PendingRequest $c) => $c->get('/users/me'));
+    }
+
     public function obtenerSuscripcion(string $id): array
     {
         return $this->ejecutar(fn (PendingRequest $c) => $c->get('/preapproval/'.urlencode($id)));
