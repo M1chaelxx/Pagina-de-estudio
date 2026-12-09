@@ -30,7 +30,29 @@ class SesionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('panel'));
+        return redirect()->to($this->destino($request));
+    }
+
+    /**
+     * A dónde ir después de ingresar: a la página que se había pedido, salvo que sea la administración
+     * y la cuenta no sea del equipo (un enlace guardado de otra sesión no debe llevar a un error de acceso).
+     */
+    private function destino(Request $request): string
+    {
+        $panel = route('panel');
+        $pedido = $request->session()->pull('url.intended');
+
+        if (! $pedido) {
+            return $panel;
+        }
+
+        $ruta = parse_url($pedido, PHP_URL_PATH) ?? '';
+
+        if (str_starts_with($ruta, '/admin') && ! $request->user()->hasAnyRole(['admin', 'profesor'])) {
+            return $panel;
+        }
+
+        return $pedido;
     }
 
     public function destroy(Request $request): RedirectResponse

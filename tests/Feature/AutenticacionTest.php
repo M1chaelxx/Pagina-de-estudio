@@ -142,6 +142,39 @@ class AutenticacionTest extends TestCase
         $this->get('/no-existe')->assertNotFound()->assertSee('No encontramos esa página');
     }
 
+    public function test_un_alumno_no_termina_en_administracion_por_un_enlace_guardado(): void
+    {
+        $alumno = $this->usuarioConRol('alumno');
+        $alumno->update(['password' => 'clave-segura-123']);
+
+        // Alguien pidió /admin sin sesión (por ejemplo, justo después de salir): el sitio recuerda ese destino.
+        $this->get('/admin')->assertRedirect('/ingresar');
+
+        $this->post('/ingresar', ['email' => $alumno->email, 'password' => 'clave-segura-123'])->assertRedirect('/panel');
+    }
+
+    public function test_el_admin_si_vuelve_a_administracion_cuando_la_habia_pedido(): void
+    {
+        $admin = $this->usuarioConRol('admin');
+        $admin->update(['password' => 'clave-segura-123']);
+
+        $this->get('/admin')->assertRedirect('/ingresar');
+
+        $this->post('/ingresar', ['email' => $admin->email, 'password' => 'clave-segura-123'])->assertRedirectContains('/admin');
+    }
+
+    public function test_el_destino_guardado_se_usa_una_sola_vez(): void
+    {
+        $alumno = $this->usuarioConRol('alumno');
+        $alumno->update(['password' => 'clave-segura-123']);
+
+        $this->get('/documentos')->assertRedirect('/ingresar');
+        $this->post('/ingresar', ['email' => $alumno->email, 'password' => 'clave-segura-123'])->assertRedirectContains('/documentos');
+
+        $this->post('/salir');
+        $this->post('/ingresar', ['email' => $alumno->email, 'password' => 'clave-segura-123'])->assertRedirect('/panel');
+    }
+
     public function test_existen_los_tres_roles(): void
     {
         foreach (['admin', 'profesor', 'alumno'] as $rol) {
