@@ -69,8 +69,9 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☑ Contenido de pago bloqueado al terminar la prueba (clases, documentos), con aviso y botón para suscribirse.
 - ☑ Sincronización automática cada hora y comando manual `estudio:sincronizar-suscripciones`.
 - ☑ Guía en `docs/MERCADOPAGO.md`.
-- ☐ **Conectar tu cuenta de prueba de Mercado Pago** y probar un pago real de prueba (lo haces tú; las claves van solo en tu `.env`).
-- ☐ Revisar la primera prueba real: la lectura de los cobros se basa en la documentación y falta confirmarla con respuestas reales.
+- ☑ **Cuenta de prueba de Mercado Pago conectada** y primer pago de prueba aprobado de punta a punta (suscripción activa, cobro leído y acceso concedido).
+- ☑ La lectura del cobro quedó confirmada con una respuesta real de Mercado Pago.
+- ☐ Probar: cancelar una suscripción, un pago rechazado y el acceso con suscripción activa después de terminar la prueba.
 - ☐ Configurar los webhooks cuando el sitio tenga dirección pública (Etapa 11).
 - ☐ Cambio de plan (mensual ↔ anual) desde "Mi suscripción": por ahora se cancela y se vuelve a suscribir.
 - ☐ Facturación (AFIP): Etapa 12.
