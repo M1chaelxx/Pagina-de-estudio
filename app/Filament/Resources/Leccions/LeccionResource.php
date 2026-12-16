@@ -9,16 +9,18 @@ use App\Filament\Resources\Leccions\Schemas\LeccionForm;
 use App\Filament\Resources\Leccions\Tables\LeccionsTable;
 use App\Models\Leccion;
 use BackedEnum;
-use Illuminate\Database\Eloquent\Builder;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class LeccionResource extends Resource
 {
     protected static ?string $model = Leccion::class;
+
+    protected static ?string $recordTitleAttribute = 'titulo';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPlayCircle;
 

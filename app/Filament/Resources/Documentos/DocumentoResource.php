@@ -9,16 +9,18 @@ use App\Filament\Resources\Documentos\Schemas\DocumentoForm;
 use App\Filament\Resources\Documentos\Tables\DocumentosTable;
 use App\Models\Documento;
 use BackedEnum;
-use Illuminate\Database\Eloquent\Builder;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class DocumentoResource extends Resource
 {
     protected static ?string $model = Documento::class;
+
+    protected static ?string $recordTitleAttribute = 'titulo';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 

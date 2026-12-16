@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Documento;
+use App\Models\Hilo;
 use App\Models\Leccion;
 use App\Models\Materia;
 use App\Models\Progreso;
+use App\Models\Respuesta;
 use Illuminate\View\View;
 
 class PanelController extends Controller
@@ -32,7 +34,17 @@ class PanelController extends Controller
             $m->porcentaje = $m->total_clases ? (int) round($m->clases_completadas / $m->total_clases * 100) : 0;
         });
 
+        $pendientes = null;
+
+        if ($usuario->hasAnyRole(['admin', 'profesor'])) {
+            $pendientes = [
+                'sin_responder' => Hilo::gestionablePor($usuario)->where('oculto', false)->whereDoesntHave('respuestas')->count(),
+                'reportes' => Hilo::gestionablePor($usuario)->where('reportes', '>', 0)->count() + Respuesta::gestionablePor($usuario)->where('reportes', '>', 0)->count(),
+            ];
+        }
+
         return view('panel', [
+            'pendientes' => $pendientes,
             'acceso' => $usuario->estadoAcceso(),
             'materias' => $materias,
             'continuar' => $usuario->tieneAcceso() ? $this->claseParaContinuar($usuario->id, $materias) : null,

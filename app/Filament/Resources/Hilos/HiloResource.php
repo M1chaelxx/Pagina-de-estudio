@@ -26,6 +26,8 @@ class HiloResource extends Resource
 {
     protected static ?string $model = Hilo::class;
 
+    protected static ?string $recordTitleAttribute = 'titulo';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
     protected static string|UnitEnum|null $navigationGroup = 'Foro';
@@ -85,6 +87,7 @@ class HiloResource extends Resource
             ->filters([
                 SelectFilter::make('materia_id')->label('Materia')->relationship('materia', 'nombre', fn (Builder $query) => $query->gestionablePor(auth()->user())),
                 Filter::make('reportadas')->label('Solo reportadas')->query(fn (Builder $query) => $query->where('reportes', '>', 0)),
+                Filter::make('sin_respuestas')->label('Sin responder')->query(fn (Builder $query) => $query->whereDoesntHave('respuestas')),
                 TernaryFilter::make('oculto')->label('Ocultas'),
                 TernaryFilter::make('cerrado')->label('Cerradas'),
             ])

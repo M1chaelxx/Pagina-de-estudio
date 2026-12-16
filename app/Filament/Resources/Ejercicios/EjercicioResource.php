@@ -9,16 +9,18 @@ use App\Filament\Resources\Ejercicios\Schemas\EjercicioForm;
 use App\Filament\Resources\Ejercicios\Tables\EjerciciosTable;
 use App\Models\Ejercicio;
 use BackedEnum;
-use Illuminate\Database\Eloquent\Builder;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class EjercicioResource extends Resource
 {
     protected static ?string $model = Ejercicio::class;
+
+    protected static ?string $recordTitleAttribute = 'titulo';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPencilSquare;
 

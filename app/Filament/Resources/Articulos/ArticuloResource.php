@@ -9,15 +9,17 @@ use App\Filament\Resources\Articulos\Schemas\ArticuloForm;
 use App\Filament\Resources\Articulos\Tables\ArticulosTable;
 use App\Models\Articulo;
 use BackedEnum;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ArticuloResource extends Resource
 {
     protected static ?string $model = Articulo::class;
+
+    protected static ?string $recordTitleAttribute = 'titulo';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
 

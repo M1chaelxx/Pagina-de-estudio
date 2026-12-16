@@ -15,7 +15,9 @@
 @hasanyrole('admin|profesor')
     <a href="{{ url('/admin') }}" class="rv elevar mt-6 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm">
         <span class="text-3xl">⚙️</span>
-        <span><b>Administración</b><span class="block text-sm text-slate-500">Cargar y editar materias, lecciones, ejercicios y documentos.</span></span>
+        <span class="flex-1"><b>Administración</b><span class="block text-sm text-slate-500">Cargar y editar materias, lecciones, ejercicios y documentos.</span></span>
+        @if (($pendientes['sin_responder'] ?? 0) > 0)<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">💬 {{ $pendientes['sin_responder'] }} {{ $pendientes['sin_responder'] === 1 ? 'pregunta' : 'preguntas' }} sin responder</span>@endif
+        @if (($pendientes['reportes'] ?? 0) > 0)<span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-800">🚩 {{ $pendientes['reportes'] }} {{ $pendientes['reportes'] === 1 ? 'reporte' : 'reportes' }}</span>@endif
     </a>
 @endhasanyrole
 

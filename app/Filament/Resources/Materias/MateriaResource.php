@@ -9,16 +9,18 @@ use App\Filament\Resources\Materias\Schemas\MateriaForm;
 use App\Filament\Resources\Materias\Tables\MateriasTable;
 use App\Models\Materia;
 use BackedEnum;
-use Illuminate\Database\Eloquent\Builder;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class MateriaResource extends Resource
 {
     protected static ?string $model = Materia::class;
+
+    protected static ?string $recordTitleAttribute = 'nombre';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
 

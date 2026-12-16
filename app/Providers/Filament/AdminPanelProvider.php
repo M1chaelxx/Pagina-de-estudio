@@ -3,18 +3,26 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Support\AvatarIniciales;
+use App\Filament\Widgets\Atencion;
+use App\Filament\Widgets\Bienvenida;
+use App\Filament\Widgets\CobradoPorMes;
+use App\Filament\Widgets\Contenido;
+use App\Filament\Widgets\NuevosAlumnos;
+use App\Filament\Widgets\PreguntasPendientes;
+use App\Filament\Widgets\Resumen;
+use App\Filament\Widgets\UltimosPagos;
 use Filament\Actions\Action;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -30,13 +38,30 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->brandName('EstudioPro')
+            ->brandLogo(fn () => view('filament.marca'))
+            ->brandLogoHeight('1.9rem')
             ->defaultAvatarProvider(AvatarIniciales::class)
             ->font('ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif', provider: LocalFontProvider::class)
             ->path('admin')
             ->colors([
                 'primary' => Color::Sky,
+                'gray' => Color::Slate,
+                'success' => Color::Emerald,
+                'warning' => Color::Amber,
+                'danger' => Color::Rose,
+                'info' => Color::Blue,
             ])
-            ->navigationGroups(['Contenido', 'Foro', 'Cobros', 'Sitio', 'Usuarios'])
+            ->sidebarCollapsibleOnDesktop()
+            ->unsavedChangesAlerts()
+            ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
+            ->globalSearchDebounce('400ms')
+            ->navigationGroups([
+                NavigationGroup::make('Contenido'),
+                NavigationGroup::make('Foro'),
+                NavigationGroup::make('Cobros')->collapsed(),
+                NavigationGroup::make('Sitio')->collapsed(),
+                NavigationGroup::make('Usuarios')->collapsed(),
+            ])
             ->userMenuItems([
                 Action::make('sitio')
                     ->label('Ver el sitio')
@@ -53,9 +78,15 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
+                Bienvenida::class,
+                Atencion::class,
+                Resumen::class,
+                NuevosAlumnos::class,
+                CobradoPorMes::class,
+                Contenido::class,
+                PreguntasPendientes::class,
+                UltimosPagos::class,
             ])
             ->middleware([
                 EncryptCookies::class,

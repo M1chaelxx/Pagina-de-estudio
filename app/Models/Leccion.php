@@ -60,6 +60,13 @@ class Leccion extends Model
         return $this->hasMany(Ejercicio::class)->orderBy('orden');
     }
 
+    /** Clases sin video propio ni de Cloudflare Stream. */
+    public function scopeSinVideo(Builder $consulta): Builder
+    {
+        return $consulta->where(fn (Builder $q) => $q->whereNull('video_archivo')->orWhere('video_archivo', ''))
+            ->where(fn (Builder $q) => $q->whereNull('video_id')->orWhere('video_id', ''));
+    }
+
     public function scopeGestionablePor(Builder $consulta, User $usuario): Builder
     {
         return $usuario->hasRole('admin')

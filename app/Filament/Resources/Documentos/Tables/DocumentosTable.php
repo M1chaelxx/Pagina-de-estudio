@@ -9,8 +9,10 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Number;
 
 class DocumentosTable
@@ -45,6 +47,7 @@ class DocumentosTable
             ])
             ->filters([
                 SelectFilter::make('materia_id')->label('Materia')->relationship('materia', 'nombre'),
+                Filter::make('sin_estampar')->label('PDF que no se pudo estampar')->query(fn (Builder $query) => $query->where('con_marca_agua', true)->where('marca_agua_ok', false)),
             ])
             ->recordActions([
                 Action::make('descargar')

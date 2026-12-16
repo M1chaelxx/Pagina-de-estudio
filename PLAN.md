@@ -82,6 +82,12 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Pendiente del foro: avisos por correo cuando te responden (Etapa 9), editar publicaciones propias, fórmulas matemáticas.
 - ☐ Chat en tiempo real (Laravel Reverb) solo si hace falta.
 
+## Mejora de diseño del panel (hecha después de la Etapa 8)
+- ☑ Escritorio nuevo: saludo con accesos rápidos, «Requiere tu atención» (reportes del foro, preguntas sin responder, pagos vencidos, mensajes sin leer, clases sin video, PDF sin estampar), cifras del negocio con tendencia, gráficos (altas y cobros) y tablas (preguntas sin responder, últimos pagos). El profesor ve solo lo suyo.
+- ☑ Marca con logo, colores de la plataforma, búsqueda global (Ctrl + K), menú lateral con grupos plegados, aviso al salir con cambios sin guardar, botones Guardar siempre visibles, tablas con filtros recordados.
+- ☑ Listas más claras (video / gratis / estado con íconos y etiquetas) y filtros «Sin video», «Sin responder», «PDF que no se pudo estampar».
+- ☑ «Mi panel» del equipo muestra preguntas sin responder y reportes.
+
 ## Etapa 9 – Emails y avisos
 - ☐ Bienvenida, pago fallido, fin de prueba, nueva clase.
 

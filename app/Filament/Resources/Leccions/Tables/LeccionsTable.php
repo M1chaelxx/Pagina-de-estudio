@@ -7,9 +7,11 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class LeccionsTable
 {
@@ -23,13 +25,19 @@ class LeccionsTable
                 TextColumn::make('titulo')->label('Título')->searchable(),
                 TextColumn::make('duracion_minutos')->label('Minutos')->placeholder('—'),
                 TextColumn::make('ejercicios_count')->label('Ejercicios')->counts('ejercicios'),
-                IconColumn::make('video_id')->label('Video')->boolean()->state(fn ($record) => filled($record->video_id)),
-                IconColumn::make('es_gratis')->label('Gratis')->boolean(),
-                IconColumn::make('publicada')->label('Publicada')->boolean(),
+                IconColumn::make('video')->label('Video')->boolean()
+                    ->state(fn ($record) => filled($record->video_archivo) || filled($record->video_id))
+                    ->trueIcon('heroicon-o-video-camera')->falseIcon('heroicon-o-minus')->falseColor('gray'),
+                IconColumn::make('es_gratis')->label('Gratis')->boolean()
+                    ->trueIcon('heroicon-o-gift')->falseIcon('heroicon-o-minus')->falseColor('gray'),
+                TextColumn::make('publicada')->label('Estado')->badge()
+                    ->formatStateUsing(fn ($state) => $state ? 'Publicada' : 'Borrador')
+                    ->color(fn ($state) => $state ? 'success' : 'gray'),
             ])
             ->filters([
                 SelectFilter::make('materia_id')->label('Materia')->relationship('materia', 'nombre'),
                 TernaryFilter::make('publicada')->label('Publicada'),
+                Filter::make('sin_video')->label('Sin video')->query(fn (Builder $query) => $query->sinVideo()),
             ])
             ->recordActions([
                 EditAction::make(),
