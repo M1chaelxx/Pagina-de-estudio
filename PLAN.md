@@ -107,10 +107,11 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 ### Después de la Etapa 7, en este orden (acá estamos: paso 6)
 5. ☑ **Videos, versión 1: servicio propio** (construido; falta probarlo en tu PC con R2 real, ver `docs/VIDEOS.md`). Los videos (MP4) se guardan en R2, que solo funciona como almacenamiento. El propio sitio decide quién puede verlos, genera el enlace temporal (2 horas) y muestra el reproductor en la clase. Sin Workers ni plataformas de video de terceros.
    - Subida: **botón en el panel** (decidido). El navegador sube el video directo a R2 con un permiso temporal que genera el sitio, con barra de progreso. Requiere configurar CORS en el bucket. Videos grandes se suben "por partes" (con reintentos). Comando `php artisan estudio:limpiar-videos` para borrar subidas abandonadas.
-6. ☐ **Marca de agua en PDFs:** nombre y fecha del alumno, estampada por el propio sitio.
+6. ☑ **Marca de agua en PDFs** (construida; falta probarla con tus PDFs reales, ver `docs/MARCA_DE_AGUA.md`): nombre y fecha del alumno, estampada por el propio sitio.
    - Interruptor **"Con marca de agua"** por documento, **activado por defecto**.
    - Si no se puede estampar un PDF, se entrega el original y el panel lo marca como "No se pudo estampar".
    - Probar antes con PDFs reales.
+   - **Nombre del alumno flotando sobre el video** (agregado): visible también en pantalla completa mediante el botón ⛶.
 
 Descartado por ahora: varias calidades automáticas y registro de descargas.
 

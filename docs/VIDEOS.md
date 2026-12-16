@@ -61,6 +61,13 @@ El navegador sube el video directo a R2, así que el bucket debe permitirlo:
   php artisan estudio:limpiar-videos --borrar
   ```
 
+## Nombre del alumno sobre el video
+Cuando el alumno ha iniciado sesión, su nombre aparece semitransparente sobre el video y cambia de lugar cada 9 segundos.
+Si alguien comparte una grabación de pantalla, se sabe de quién es la cuenta. Los visitantes sin sesión (clase gratuita) no ven nombre.
+- La pantalla completa se hace con el botón **⛶** de la esquina superior derecha, para que el nombre siga visible.
+  En navegadores que ignoran la opción (Firefox, Safari), si se usa el botón nativo, el sitio cierra esa pantalla completa y avisa que use el ⛶.
+- Solo aplica al video propio, no al de Cloudflare Stream.
+
 ## Lo que NO impide
 El enlace temporal vence, pero mientras está vigente un alumno técnico podría copiarlo. Es el límite de cualquier video sin protección DRM.
 El botón de descarga del reproductor está oculto, pero no es una barrera real.

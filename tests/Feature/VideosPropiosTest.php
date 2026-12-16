@@ -304,6 +304,24 @@ class VideosPropiosTest extends TestCase
             ->assertDontSee('<iframe', false);
     }
 
+    public function test_el_alumno_ve_su_nombre_flotando_sobre_el_video_y_el_visitante_no(): void
+    {
+        Storage::fake('local');
+        Storage::disk('local')->put(self::CLAVE, 'x');
+        $leccion = $this->leccion(['video_archivo' => self::CLAVE]);
+        $url = route('lecciones.show', ['slug' => 'mate', 'leccion' => $leccion->id]);
+
+        $this->get($url)->assertOk()->assertDontSee('id="marca-video"', false);
+
+        $alumno = User::factory()->create(['name' => 'Ana <b>Gómez</b>']);
+        $alumno->assignRole('alumno');
+
+        $this->actingAs($alumno)->get($url)
+            ->assertOk()
+            ->assertSee('id="marca-video"', false)
+            ->assertSee('Ana &lt;b&gt;Gómez&lt;/b&gt;', false); // el nombre se escapa: no se puede inyectar HTML
+    }
+
     // ---------- Panel ----------
 
     public function test_el_panel_guarda_un_video_subido_y_rechaza_claves_inventadas(): void

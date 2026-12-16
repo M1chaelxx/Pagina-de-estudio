@@ -11,12 +11,60 @@
     <div>
         @if ($abierta)
             @if ($urlVideoPropio)
-                <div class="overflow-hidden rounded-2xl bg-black shadow-lg">
-                    <video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture
+                <div id="reproductor" class="relative overflow-hidden rounded-2xl bg-black shadow-lg">
+                    <video controls playsinline preload="metadata" controlsList="nodownload nofullscreen" disablePictureInPicture
                            class="aspect-video w-full" src="{{ $urlVideoPropio }}" oncontextmenu="return false">
                         Tu navegador no puede reproducir este video.
                     </video>
+                    @auth
+                        {{-- Marca con el nombre del alumno: disuade de compartir grabaciones. Cambia de lugar cada pocos segundos. --}}
+                        <div id="marca-video" aria-hidden="true"
+                             style="position:absolute;left:8%;top:12%;max-width:60%;pointer-events:none;user-select:none;z-index:5;color:rgba(255,255,255,.38);text-shadow:0 1px 3px rgba(0,0,0,.6);font:600 14px/1.2 system-ui,sans-serif;transition:left 1.2s ease,top 1.2s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ auth()->user()->name }}</div>
+                        <button type="button" id="pantalla-completa" title="Pantalla completa" aria-label="Pantalla completa"
+                                style="display:none;position:absolute;right:10px;top:10px;z-index:6;width:34px;height:34px;border:0;border-radius:8px;background:rgba(0,0,0,.45);color:#fff;font-size:18px;line-height:34px;cursor:pointer;">⛶</button>
+                        <div id="aviso-pantalla" style="display:none;position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:7;background:rgba(0,0,0,.75);color:#fff;font:500 13px system-ui,sans-serif;padding:8px 12px;border-radius:8px;">Para ver en pantalla completa usa el botón ⛶ de la esquina superior derecha.</div>
+                    @endauth
                 </div>
+                <script>
+                    (function () {
+                        const caja = document.getElementById('reproductor');
+                        const video = caja.querySelector('video');
+                        const marca = document.getElementById('marca-video');
+
+                        if (marca) {
+                            const mover = () => {
+                                marca.style.left = (4 + Math.random() * 50) + '%';
+                                marca.style.top = (8 + Math.random() * 58) + '%'; // lejos de la barra de controles
+                            };
+                            setInterval(mover, 9000);
+                        }
+
+                        // La pantalla completa se hace sobre la caja (no sobre el video) para que la marca siga visible.
+                        const boton = document.getElementById('pantalla-completa');
+                        const elementoCompleto = () => document.fullscreenElement || document.webkitFullscreenElement;
+                        const salir = () => (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                        const entrar = () => (caja.requestFullscreen || caja.webkitRequestFullscreen).call(caja);
+                        const aviso = document.getElementById('aviso-pantalla');
+                        let avisoTimer;
+
+                        if (boton && (caja.requestFullscreen || caja.webkitRequestFullscreen)) {
+                            boton.style.display = 'block';
+                            boton.addEventListener('click', () => { elementoCompleto() ? salir() : entrar(); });
+                        }
+
+                        // Si el navegador abre la pantalla completa nativa del video (Firefox, Safari), se cierra y se avisa.
+                        const alCambiar = () => {
+                            if (boton && elementoCompleto() === video) {
+                                Promise.resolve(salir()).catch(() => {});
+                                aviso.style.display = 'block';
+                                clearTimeout(avisoTimer);
+                                avisoTimer = setTimeout(() => { aviso.style.display = 'none'; }, 5000);
+                            }
+                        };
+                        document.addEventListener('fullscreenchange', alCambiar);
+                        document.addEventListener('webkitfullscreenchange', alCambiar);
+                    })();
+                </script>
             @elseif ($urlVideo)
                 <div class="overflow-hidden rounded-2xl bg-black shadow-lg">
                     <iframe src="{{ $urlVideo }}" title="{{ $leccion->titulo }}" class="aspect-video w-full" loading="lazy"
