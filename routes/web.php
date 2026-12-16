@@ -23,34 +23,34 @@ use App\Http\Controllers\VideoLeccionController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Sitio público ----------
-Route::get('/salud', SaludController::class)->middleware('throttle:60,1')->name('salud');
+Route::get('/salud', SaludController::class)->middleware('throttle:salud')->name('salud');
 Route::get('/', PortadaController::class)->name('inicio');
 Route::get('/materias', [MateriaController::class, 'index'])->name('materias.index');
 Route::get('/materias/{slug}', [MateriaController::class, 'show'])->name('materias.show');
-Route::get('/materias/{slug}/clases/{leccion}', [LeccionController::class, 'show'])->whereNumber('leccion')->name('lecciones.show');
-Route::get('/clases/{leccion}/video', VideoLeccionController::class)->whereNumber('leccion')->middleware('throttle:240,1')->name('lecciones.video');
+Route::get('/materias/{slug}/clases/{leccion}', [LeccionController::class, 'show'])->name('lecciones.show');
+Route::get('/clases/{leccion}/video', VideoLeccionController::class)->middleware('throttle:video')->name('lecciones.video');
 Route::get('/clase-gratis', ClaseGratisController::class)->name('clase-gratis');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
-Route::post('/contacto', [ContactoController::class, 'store'])->middleware('throttle:5,1')->name('contacto.enviar');
+Route::post('/contacto', [ContactoController::class, 'store'])->middleware('throttle:contacto')->name('contacto.enviar');
 
 // Enlaces de los correos (firmados; no necesitan sesión).
-Route::get('/verificar-correo/{id}/{hash}', [VerificacionCorreoController::class, 'verificar'])->whereNumber('id')->middleware(['signed:relative', 'throttle:20,1'])->name('verification.verify');
-Route::get('/avisos/baja/{usuario}', [AvisosController::class, 'baja'])->whereNumber('usuario')->middleware(['signed:relative', 'throttle:20,1'])->name('avisos.baja');
+Route::get('/verificar-correo/{id}/{hash}', [VerificacionCorreoController::class, 'verificar'])->middleware(['signed:relative', 'throttle:verificar'])->name('verification.verify');
+Route::get('/avisos/baja/{usuario}', [AvisosController::class, 'baja'])->middleware(['signed:relative', 'throttle:baja-avisos'])->name('avisos.baja');
 
 Route::post('/webhooks/mercadopago', MercadoPagoWebhookController::class)->name('webhooks.mercadopago');
 
 // ---------- Cuentas ----------
 Route::middleware('guest')->group(function () {
     Route::get('/registro', [RegistroController::class, 'create'])->name('registro');
-    Route::post('/registro', [RegistroController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/registro', [RegistroController::class, 'store'])->middleware('throttle:registro');
 
     Route::get('/ingresar', [SesionController::class, 'create'])->name('login');
-    Route::post('/ingresar', [SesionController::class, 'store'])->middleware('throttle:6,1');
+    Route::post('/ingresar', [SesionController::class, 'store'])->middleware('throttle:ingreso');
 
     Route::get('/olvide-mi-clave', [ClaveController::class, 'solicitar'])->name('password.request');
-    Route::post('/olvide-mi-clave', [ClaveController::class, 'enviarEnlace'])->middleware('throttle:6,1')->name('password.email');
+    Route::post('/olvide-mi-clave', [ClaveController::class, 'enviarEnlace'])->middleware('throttle:olvido')->name('password.email');
     Route::get('/restablecer-clave/{token}', [ClaveController::class, 'formulario'])->name('password.reset');
     Route::post('/restablecer-clave', [ClaveController::class, 'restablecer'])->name('password.update');
 });
@@ -62,25 +62,25 @@ Route::middleware('auth')->group(function () {
 
     // ---------- Confirmación del correo ----------
     Route::get('/verificar-correo', [VerificacionCorreoController::class, 'aviso'])->name('verification.notice');
-    Route::post('/verificar-correo/reenviar', [VerificacionCorreoController::class, 'reenviar'])->middleware('throttle:3,1')->name('verification.send');
+    Route::post('/verificar-correo/reenviar', [VerificacionCorreoController::class, 'reenviar'])->middleware('throttle:reenviar-correo')->name('verification.send');
 
     // ---------- Zona del alumno ----------
-    Route::post('/materias/{slug}/clases/{leccion}/completar', [LeccionController::class, 'completar'])->whereNumber('leccion')->name('lecciones.completar');
-    Route::get('/ejercicios/{ejercicio}/archivos/{indice}', ArchivoEjercicioController::class)->whereNumber('indice')->middleware('throttle:60,1')->name('ejercicios.archivo');
+    Route::post('/materias/{slug}/clases/{leccion}/completar', [LeccionController::class, 'completar'])->name('lecciones.completar');
+    Route::get('/ejercicios/{ejercicio}/archivos/{indice}', ArchivoEjercicioController::class)->middleware('throttle:archivos-ejercicio')->name('ejercicios.archivo');
     Route::middleware('acceso')->group(function () {
         Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos.index');
-        Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->middleware('throttle:60,1')->name('documentos.descargar');
+        Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->middleware('throttle:descargas')->name('documentos.descargar');
     });
 
     // ---------- Foro (con acceso a la plataforma) ----------
     Route::middleware('acceso')->group(function () {
         Route::get('/materias/{slug}/foro', [ForoController::class, 'index'])->name('foro.index');
         Route::get('/materias/{slug}/foro/nueva', [ForoController::class, 'create'])->name('foro.crear');
-        Route::post('/materias/{slug}/foro', [ForoController::class, 'store'])->middleware('throttle:6,10')->name('foro.guardar');
-        Route::get('/materias/{slug}/foro/{hilo}', [ForoController::class, 'show'])->whereNumber('hilo')->name('foro.hilo');
-        Route::post('/materias/{slug}/foro/{hilo}/respuestas', [ForoController::class, 'responder'])->whereNumber('hilo')->middleware('throttle:20,10')->name('foro.responder');
+        Route::post('/materias/{slug}/foro', [ForoController::class, 'store'])->middleware('throttle:foro-pregunta')->name('foro.guardar');
+        Route::get('/materias/{slug}/foro/{hilo}', [ForoController::class, 'show'])->name('foro.hilo');
+        Route::post('/materias/{slug}/foro/{hilo}/respuestas', [ForoController::class, 'responder'])->middleware('throttle:foro-respuesta')->name('foro.responder');
 
-        Route::prefix('/foro')->name('foro.')->middleware('throttle:60,1')->group(function () {
+        Route::prefix('/foro')->name('foro.')->middleware('throttle:foro-acciones')->group(function () {
             Route::post('/respuestas/{respuesta}/solucion', [ForoController::class, 'solucion'])->name('solucion');
             Route::post('/respuestas/{respuesta}/ocultar', [ForoController::class, 'ocultarRespuesta'])->name('respuesta.ocultar');
             Route::post('/respuestas/{respuesta}/reportar', [ForoController::class, 'reportarRespuesta'])->name('respuesta.reportar');
@@ -94,7 +94,7 @@ Route::middleware('auth')->group(function () {
     });
 
     // ---------- Subida de videos (solo equipo) ----------
-    Route::middleware(['role:admin|profesor', 'throttle:120,1'])->prefix('/videos/subida')->name('videos.subida.')->group(function () {
+    Route::middleware(['role:admin|profesor', 'throttle:subida-video'])->prefix('/videos/subida')->name('videos.subida.')->group(function () {
         Route::post('/', [SubidaVideoController::class, 'iniciar'])->name('iniciar');
         Route::post('/parte', [SubidaVideoController::class, 'parte'])->name('parte');
         Route::post('/completar', [SubidaVideoController::class, 'completar'])->name('completar');
@@ -106,5 +106,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/suscripcion', [SuscripcionController::class, 'index'])->name('suscripcion');
     Route::post('/suscripcion/cancelar', [SuscripcionController::class, 'cancelar'])->name('suscripcion.cancelar');
     Route::get('/suscripcion/retorno', [SuscripcionController::class, 'retorno'])->name('suscripcion.retorno');
-    Route::post('/suscripcion/{plan:clave}', [SuscripcionController::class, 'suscribir'])->middleware(['verified', 'throttle:10,1'])->name('suscripcion.suscribir');
+    Route::post('/suscripcion/{plan:clave}', [SuscripcionController::class, 'suscribir'])->middleware(['verified', 'throttle:suscribir'])->name('suscripcion.suscribir');
 });

@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Notifications\Concerns\ConBajaDeAvisos;
+use App\Support\Correo;
 use App\Support\EnlacesCorreo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -24,7 +25,7 @@ class FinDePrueba extends Notification implements ShouldQueue
 
         return $this->cerrar((new MailMessage)
             ->subject('Tu prueba gratis termina pronto')
-            ->greeting('Hola, '.$notifiable->name)
+            ->greeting('Hola, '.Correo::texto($notifiable->name))
             ->line('Tu prueba gratuita termina el **'.$hasta->translatedFormat('j \d\e F').'**.')
             ->line('Para seguir con todas las clases, ejercicios, documentos y el foro, elige un plan. Puedes cancelar cuando quieras.')
             ->action('Ver planes', EnlacesCorreo::url('suscripcion')), $notifiable);

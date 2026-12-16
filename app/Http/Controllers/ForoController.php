@@ -39,9 +39,9 @@ class ForoController extends Controller
         $materia = $this->materia($slug);
         $usuario = $request->user();
         $moderador = $usuario->puedeModerarForo($materia);
-        $buscar = trim((string) $request->query('q'));
-        $estado = (string) $request->query('estado');
-        $leccionId = $request->integer('leccion') ?: null;
+        $buscar = $this->texto($request, 'q');
+        $estado = $this->texto($request, 'estado', 20);
+        $leccionId = is_string($request->query('leccion')) ? ((int) $request->query('leccion') ?: null) : null;
 
         $hilos = Hilo::where('materia_id', $materia->id)
             ->visiblesPara($usuario, $materia)

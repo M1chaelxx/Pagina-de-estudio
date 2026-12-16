@@ -7,7 +7,7 @@
         @csrf
         @include('auth._campo', ['nombre' => 'name', 'etiqueta' => 'Nombre completo', 'auto' => 'name', 'autofocus' => true])
         @include('auth._campo', ['nombre' => 'email', 'etiqueta' => 'Correo electrónico', 'tipo' => 'email', 'auto' => 'email'])
-        @include('auth._campo', ['nombre' => 'password', 'etiqueta' => 'Contraseña (mínimo 8 caracteres)', 'tipo' => 'password', 'auto' => 'new-password'])
+        @include('auth._campo', ['nombre' => 'password', 'etiqueta' => 'Contraseña (mínimo 8, con letras y números)', 'tipo' => 'password', 'auto' => 'new-password'])
         @include('auth._campo', ['nombre' => 'password_confirmation', 'etiqueta' => 'Repetir contraseña', 'tipo' => 'password', 'auto' => 'new-password'])
         @include('auth._captcha')
         <button class="w-full rounded-lg bg-sky-500 py-2.5 font-semibold text-white hover:bg-sky-600">Crear mi cuenta</button>

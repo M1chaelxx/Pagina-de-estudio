@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Support\Correo;
 use App\Support\EnlacesCorreo;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -25,7 +26,7 @@ class VerificarCorreo extends Notification
 
         return (new MailMessage)
             ->subject('Confirma tu correo y empieza tu prueba gratis')
-            ->greeting('¡Hola, '.$notifiable->name.'!')
+            ->greeting('¡Hola, '.Correo::texto($notifiable->name).'!')
             ->line('Gracias por crear tu cuenta en '.config('app.name').'.')
             ->line("Confirma tu correo para activar tus **{$dias} días de prueba gratis** con todas las clases, ejercicios y documentos.")
             ->action('Confirmar mi correo', $enlace)

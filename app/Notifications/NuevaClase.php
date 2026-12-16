@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Leccion;
 use App\Notifications\Concerns\ConBajaDeAvisos;
+use App\Support\Correo;
 use App\Support\EnlacesCorreo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -28,10 +29,10 @@ class NuevaClase extends Notification implements ShouldQueue
 
         return $this->cerrar((new MailMessage)
             ->subject('Nueva clase en '.$materia->nombre.': '.$this->leccion->titulo)
-            ->greeting('Hola, '.$notifiable->name)
-            ->line('Se publicó una clase nueva en **'.$materia->nombre.'**:')
-            ->line('**'.$this->leccion->titulo.'**')
-            ->when(filled($this->leccion->descripcion), fn (MailMessage $m) => $m->line(Str::limit($this->leccion->descripcion, 200)))
+            ->greeting('Hola, '.Correo::texto($notifiable->name))
+            ->line('Se publicó una clase nueva en **'.Correo::texto($materia->nombre).'**:')
+            ->line('**'.Correo::texto($this->leccion->titulo).'**')
+            ->when(filled($this->leccion->descripcion), fn (MailMessage $m) => $m->line(Correo::texto(Str::limit($this->leccion->descripcion, 200))))
             ->action('Ver la clase', EnlacesCorreo::url('lecciones.show', ['slug' => $materia->slug, 'leccion' => $this->leccion->id])), $notifiable);
     }
 }

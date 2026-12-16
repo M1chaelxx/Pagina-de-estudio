@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\CabecerasDeSeguridad;
 use App\Http\Middleware\ExigirAcceso;
+use App\Http\Middleware\LimpiarEntrada;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,7 +15,6 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
-        health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(fn () => route('login'));
@@ -29,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ...array_map('trim', explode(',', (string) config('estudio.hosts_extra'))),
         ])), subdomains: false);
 
+        $middleware->append(LimpiarEntrada::class);
         $middleware->append(CabecerasDeSeguridad::class); // global: también cubre el panel, Livewire y las páginas de error
 
         $middleware->alias([

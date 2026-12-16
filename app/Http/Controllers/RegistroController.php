@@ -22,7 +22,7 @@ class RegistroController extends Controller
         $datos = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', 'confirmed', Password::defaults()],
             'cf-turnstile-response' => Turnstile::reglas(),
         ], Turnstile::mensajes());
 

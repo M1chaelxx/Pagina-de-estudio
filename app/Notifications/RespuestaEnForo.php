@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Respuesta;
 use App\Notifications\Concerns\ConBajaDeAvisos;
+use App\Support\Correo;
 use App\Support\EnlacesCorreo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -29,9 +30,9 @@ class RespuestaEnForo extends Notification implements ShouldQueue
 
         return $this->cerrar((new MailMessage)
             ->subject('Te respondieron en el foro: '.Str::limit($hilo->titulo, 60))
-            ->greeting('Hola, '.$notifiable->name)
-            ->line('**'.$this->respuesta->autor->name.'** respondió tu pregunta «'.Str::limit($hilo->titulo, 80).'»:')
-            ->line('> '.Str::limit(str_replace(["\r", "\n"], ' ', $this->respuesta->cuerpo), 240))
+            ->greeting('Hola, '.Correo::texto($notifiable->name))
+            ->line('**'.Correo::texto($this->respuesta->autor->name).'** respondió tu pregunta «'.Correo::texto(Str::limit($hilo->titulo, 80)).'»:')
+            ->line('> '.Correo::texto(Str::limit(str_replace(["\r", "\n"], ' ', $this->respuesta->cuerpo), 240)))
             ->action('Ver la respuesta', $enlace), $notifiable);
     }
 }

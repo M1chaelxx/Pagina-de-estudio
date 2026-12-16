@@ -17,7 +17,7 @@ class DocumentoController extends Controller
     {
         abort_unless($request->user()->tieneAcceso(), 403);
 
-        $buscar = trim((string) $request->query('q'));
+        $buscar = $this->texto($request, 'q');
 
         $documentos = Documento::where('publicado', true)
             ->whereHas('materia', fn ($q) => $q->where('publicada', true))

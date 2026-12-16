@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\Suscripcion;
+use App\Support\Correo;
 use App\Support\EnlacesCorreo;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -23,7 +24,7 @@ class SuscripcionCancelada extends Notification
 
         return (new MailMessage)
             ->subject('Cancelaste tu suscripción')
-            ->greeting('Hola, '.$notifiable->name)
+            ->greeting('Hola, '.Correo::texto($notifiable->name))
             ->line('Tu suscripción quedó cancelada y no se te volverá a cobrar.')
             ->line($conAcceso
                 ? '**Mantienes el acceso completo hasta el '.$hasta->translatedFormat('j \d\e F \d\e Y').'.**'

@@ -7,7 +7,7 @@
         @csrf
         <input type="hidden" name="token" value="{{ $token }}">
         @include('auth._campo', ['nombre' => 'email', 'etiqueta' => 'Correo electrónico', 'tipo' => 'email', 'auto' => 'email', 'valor' => $email])
-        @include('auth._campo', ['nombre' => 'password', 'etiqueta' => 'Contraseña nueva (mínimo 8 caracteres)', 'tipo' => 'password', 'auto' => 'new-password', 'autofocus' => true])
+        @include('auth._campo', ['nombre' => 'password', 'etiqueta' => 'Contraseña nueva (mínimo 8, con letras y números)', 'tipo' => 'password', 'auto' => 'new-password', 'autofocus' => true])
         @include('auth._campo', ['nombre' => 'password_confirmation', 'etiqueta' => 'Repetir contraseña', 'tipo' => 'password', 'auto' => 'new-password'])
         <button class="w-full rounded-lg bg-sky-500 py-2.5 font-semibold text-white hover:bg-sky-600">Guardar contraseña</button>
     </form>
