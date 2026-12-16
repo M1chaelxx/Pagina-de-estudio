@@ -26,6 +26,20 @@ class DocumentosTable
                 TextColumn::make('tamano')
                     ->label('Tamaño')
                     ->formatStateUsing(fn ($state) => $state ? Number::fileSize($state) : '—'),
+                TextColumn::make('marca_agua')
+                    ->label('Marca de agua')
+                    ->state(fn (Documento $r) => match (true) {
+                        ! $r->esPdf() => 'No aplica',
+                        ! $r->con_marca_agua => 'Sin marca',
+                        $r->marca_agua_ok === false => 'No se pudo estampar',
+                        default => 'Con marca',
+                    })
+                    ->badge()
+                    ->color(fn (string $state) => match ($state) {
+                        'Con marca' => 'success',
+                        'No se pudo estampar' => 'danger',
+                        default => 'gray',
+                    }),
                 IconColumn::make('publicado')->label('Publicado')->boolean(),
                 TextColumn::make('created_at')->label('Subido')->dateTime('d/m/Y')->sortable(),
             ])

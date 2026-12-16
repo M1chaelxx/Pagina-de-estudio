@@ -40,6 +40,9 @@ return [
         'minutos_de_validez' => (int) env('CF_STREAM_MINUTOS', 120),
     ],
 
+    // Programa qpdf (opcional): permite estampar PDF con compresión moderna. Vacío = no se usa. En Linux: "qpdf".
+    'qpdf' => env('ESTUDIO_QPDF'),
+
     // Videos propios: se guardan en el disco de archivos y se muestran con enlaces temporales. Guía: docs/VIDEOS.md
     'video' => [
         'tipos' => ['video/mp4' => 'mp4', 'video/webm' => 'webm'],

@@ -45,6 +45,11 @@ class DocumentoForm
                     ->storeFileNamesIn('nombre_original')
                     ->downloadable()
                     ->columnSpanFull(),
+                Toggle::make('con_marca_agua')
+                    ->label('Con marca de agua')
+                    ->helperText('Solo PDF: al descargarlo, cada página lleva el nombre del alumno y la fecha. Si no se puede estampar, se entrega el original.')
+                    ->default(true)
+                    ->inline(false),
                 Toggle::make('publicado')->label('Publicado (visible para los alumnos)')->default(true)->inline(false),
             ]),
         ]);

@@ -184,7 +184,7 @@ class CloudflareTest extends TestCase
     {
         $alumno = $this->usuario('alumno');
         $materia = Materia::create(['nombre' => 'Mate', 'slug' => 'mate', 'icono' => '📐', 'publicada' => true]);
-        $doc = Documento::create(['materia_id' => $materia->id, 'titulo' => 'Guía', 'archivo' => 'documentos/a.pdf', 'nombre_original' => 'guía.pdf', 'publicado' => true, 'tamano' => 1]);
+        $doc = Documento::create(['materia_id' => $materia->id, 'titulo' => 'Guía', 'archivo' => 'documentos/a.pdf', 'nombre_original' => 'guía.pdf', 'publicado' => true, 'tamano' => 1, 'con_marca_agua' => false]);
 
         config(['estudio.disco_archivos' => 'r2']);
         $this->assertTrue(Archivos::esRemoto());
