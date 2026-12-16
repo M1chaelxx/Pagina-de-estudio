@@ -99,12 +99,12 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 ### Ahora, antes de la Etapa 7
 1. ☐ **Elegir el nombre del sitio** (finalistas: Ágora, Ariadna, Studium, Atlante) y comprobar el dominio `.com.ar`, la marca en el INPI y las redes. *Tú.* Va antes de los cobros porque el nombre aparece en Mercado Pago.
 2. ☐ **Rotar el token de R2** (el actual se vio en una captura): eliminarlo en Cloudflare, crear otro y actualizar el `.env`. *Tú, unos 5 minutos.*
-3. ☐ **Decidir los 4 puntos de la Etapa 7:** prueba gratis sin tarjeta, planes y precios, qué pasa si un pago falla o se cancela, y tu cuenta de vendedor de Mercado Pago. *Tú y yo.*
+3. ☑ **Decidir los 4 puntos de la Etapa 7:** prueba gratis sin tarjeta, planes y precios, qué pasa si un pago falla o se cancela, y tu cuenta de vendedor de Mercado Pago. *Tú y yo.*
 
 ### Etapa 7 · Cobros con Mercado Pago
-4. ☐ La armo y la pruebo con datos simulados; después la conectamos a tu cuenta de **prueba**.
+4. ☑ Armada, probada con datos simulados y conectada a tu cuenta de **prueba** de Mercado Pago. Funcionando.
 
-### Después de la Etapa 7, en este orden
+### Después de la Etapa 7, en este orden (acá estamos)
 5. ☐ **Videos, versión 1: servicio propio.** Los videos (MP4) se guardan en R2, que solo funciona como almacenamiento. El propio sitio decide quién puede verlos, genera el enlace temporal (2 horas) y muestra el reproductor en la clase. Sin Workers ni plataformas de video de terceros.
    - Subida: **botón en el panel** (decidido). El navegador sube el video directo a R2 con un permiso temporal que genera el sitio, con barra de progreso. Requiere configurar CORS en el bucket.
 6. ☐ **Marca de agua en PDFs:** nombre y fecha del alumno, estampada por el propio sitio.
