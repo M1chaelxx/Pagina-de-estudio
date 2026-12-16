@@ -69,7 +69,12 @@
             <div class="rv elevar rounded-2xl bg-white p-6 text-center shadow-sm {{ $plan->clave === 'mensual' ? 'border-2 border-sky-500' : '' }}" data-retardo="{{ $i * 100 }}">
                 <h3 class="font-semibold">{{ $plan->nombre }}</h3>
                 <div class="my-3 text-3xl font-bold">{{ $plan->precioFormateado() }}<small class="text-sm font-normal text-slate-500">/{{ $plan->periodo() }}</small></div>
-                <p class="text-sm text-slate-600">Todas las materias<br>Documentos descargables<br>Cancelas cuando quieras</p>
+                @php($mensualRef = $planes->firstWhere('clave', 'mensual'))
+                @php($mesesGratis = ($mensualRef && $plan->meses === 12) ? (int) round(12 - $plan->precio / $mensualRef->precio) : 0)
+                <p class="text-sm text-slate-600">
+                    Todas las materias<br>Documentos descargables<br>Cancelas cuando quieras
+                    @if ($mesesGratis >= 1)<br><b class="text-green-600">{{ $mesesGratis }} {{ $mesesGratis === 1 ? 'mes gratis' : 'meses gratis' }}</b>@endif
+                </p>
                 @if ($pagosHabilitados)
                     <form method="POST" action="{{ route('suscripcion.suscribir', $plan->clave) }}" class="mt-5">
                         @csrf
@@ -82,6 +87,16 @@
         @endforeach
     </div>
     <p class="mt-4 text-center text-xs text-slate-500">💳 El pago se hace en Mercado Pago. No guardamos los datos de tu tarjeta.</p>
+
+    <div class="rv mt-8 rounded-2xl bg-white p-6 text-sm text-slate-600 shadow-sm">
+        <h3 class="mb-2 font-semibold text-slate-800">¿Cómo funciona?</h3>
+        <ul class="list-disc space-y-1.5 pl-5">
+            <li>Tu prueba gratuita no pide tarjeta: cuando termina, <b>no se cobra nada</b> hasta que tú elijas un plan.</li>
+            <li>Al suscribirte, Mercado Pago cobra automáticamente cada {{ $planes->contains('meses', 12) ? 'mes o año, según el plan' : 'mes' }}.</li>
+            <li>Puedes cancelar cuando quieras desde esta misma página: conservas el acceso hasta el final del período ya pagado y no se te vuelve a cobrar.</li>
+            <li>Si un cobro falla, te avisamos por correo y tienes unos días para regularizarlo antes de perder el acceso.</li>
+        </ul>
+    </div>
 @endif
 
 {{-- ===== Historial de pagos ===== --}}

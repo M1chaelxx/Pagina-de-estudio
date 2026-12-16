@@ -52,7 +52,7 @@
         </div>
 
         <div id="menu-movil" class="hidden border-t border-slate-100 px-6 pb-4 lg:hidden">
-            <div class="flex flex-col gap-3 pt-3 text-sm">
+            <div class="flex flex-col pt-2 text-sm [&_a]:block [&_a]:py-3 [&_button]:py-3">
                 @auth
                     <a href="{{ route('panel') }}">Mi panel</a>
                     <a href="{{ route('materias.index') }}">Materias</a>

@@ -17,9 +17,9 @@
         @if ($hilo->oculto)<span class="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-800">🙈 Oculta (solo la ve el equipo)</span>@endif
         @if ($moderador && $hilo->reportes > 0)<span class="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-800">🚩 {{ $hilo->reportes }} {{ $hilo->reportes === 1 ? 'reporte' : 'reportes' }}</span>@endif
     </div>
-    <h1 class="mt-2 text-2xl font-bold">{{ $hilo->titulo }}</h1>
+    <h1 class="mt-2 text-balance text-2xl font-bold">{{ $hilo->titulo }}</h1>
     <p class="mt-1 text-xs text-slate-400">
-        {{ $hilo->autor->name }} · {{ $hilo->created_at->diffForHumans() }}
+        {{ $hilo->autor->name }} · {{ \App\Support\Tiempo::hace($hilo->created_at) }}
         @if ($hilo->leccion) · 🎬 <a class="text-sky-600 hover:underline" href="{{ route('lecciones.show', [$materia->slug, $hilo->leccion->id]) }}">{{ $hilo->leccion->titulo }}</a>@endif
     </p>
     <div class="mt-4 whitespace-pre-line break-words text-slate-700">{{ $hilo->cuerpo }}</div>
@@ -51,7 +51,7 @@
             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                 <b class="text-sm text-slate-700">{{ $r->autor->name }}</b>
                 @if ($esEquipo($r->autor))<span class="rounded-full bg-sky-100 px-2 py-0.5 text-sky-700">Equipo docente</span>@endif
-                · {{ $r->created_at->diffForHumans() }}
+                · {{ \App\Support\Tiempo::hace($r->created_at) }}
                 @if ($esSolucion)<span class="rounded-full bg-green-200 px-2 py-0.5 text-green-900">✅ Solución</span>@endif
                 @if ($r->oculta)<span class="rounded-full bg-red-100 px-2 py-0.5 text-red-800">🙈 Oculta</span>@endif
                 @if ($moderador && $r->reportes > 0)<span class="rounded-full bg-red-100 px-2 py-0.5 text-red-800">🚩 {{ $r->reportes }}</span>@endif

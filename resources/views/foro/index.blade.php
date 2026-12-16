@@ -4,7 +4,7 @@
 <a href="{{ route('materias.show', $materia->slug) }}" class="text-sm text-sky-600 hover:underline">← {{ $materia->icono }} {{ $materia->nombre }}</a>
 <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
     <div>
-        <h1 class="text-3xl font-bold">💬 Foro de {{ $materia->nombre }}</h1>
+        <h1 class="text-balance text-3xl font-bold">💬 Foro de {{ $materia->nombre }}</h1>
         <p class="mt-1 text-sm text-slate-500">Haz tus preguntas y ayuda a tus compañeros. El equipo docente responde y modera.</p>
     </div>
     <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccionId]) }}" class="rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600">+ Hacer una pregunta</a>
@@ -38,7 +38,7 @@
             </div>
             <p class="mt-1 line-clamp-2 text-sm text-slate-500">{{ \Illuminate\Support\Str::limit($hilo->cuerpo, 160) }}</p>
             <p class="mt-2 text-xs text-slate-400">
-                {{ $hilo->autor->name }} · {{ $hilo->ultima_actividad_en->diffForHumans() }} ·
+                {{ $hilo->autor->name }} · {{ \App\Support\Tiempo::hace($hilo->ultima_actividad_en) }} ·
                 {{ $hilo->respuestas_visibles_count }} {{ $hilo->respuestas_visibles_count === 1 ? 'respuesta' : 'respuestas' }}
                 @if ($hilo->leccion) · 🎬 {{ \Illuminate\Support\Str::limit($hilo->leccion->titulo, 40) }}@endif
             </p>

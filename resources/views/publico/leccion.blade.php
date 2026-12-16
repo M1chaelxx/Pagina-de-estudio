@@ -124,19 +124,28 @@
                 </div>
             @else
                 <div class="rv mt-6 rounded-2xl bg-sky-50 p-5 text-sm text-slate-700">
-                    ¿Te gustó la clase? <a href="{{ route('registro') }}" class="font-semibold text-sky-600 hover:underline">Crea tu cuenta gratis</a> para guardar tu progreso y descargar los archivos.
+                    ¿Te gustó la clase? <a href="{{ route('registro') }}" class="font-semibold text-sky-600 hover:underline">Crea tu cuenta gratis</a> para guardar tu progreso y acceder a todas las clases.
                 </div>
             @endauth
         @else
             <div class="rv rounded-2xl bg-white p-10 text-center shadow-sm">
                 <div class="text-5xl">🔒</div>
-                <h2 class="mt-3 text-xl font-semibold">Esta clase es para suscriptores</h2>
+                @if (($acceso['tipo'] ?? null) === 'sin_verificar')
+                    <h2 class="mt-3 text-xl font-semibold">Confirma tu correo para ver esta clase</h2>
+                @else
+                    <h2 class="mt-3 text-xl font-semibold">Esta clase es para suscriptores</h2>
+                @endif
                 @auth
-                    <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">
-                        {{ match ($acceso['tipo'] ?? null) { 'pago_pendiente' => 'No pudimos confirmar tu último pago.', 'sin_verificar' => 'Falta confirmar tu correo para activar tu prueba gratuita.', default => 'Tu prueba gratuita terminó o aún no tienes un plan.' } }}
-                        Elige un plan para seguir con todas las clases, ejercicios y documentos.
-                    </p>
-                    <a href="{{ route('suscripcion') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Ver planes y suscribirme</a>
+                    @if (($acceso['tipo'] ?? null) === 'sin_verificar')
+                        <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">Te enviamos un enlace a <b>{{ auth()->user()->email }}</b>. Al confirmarlo se activa tu prueba gratuita con todas las clases.</p>
+                        <a href="{{ route('verification.notice') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Confirmar mi correo</a>
+                    @else
+                        <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">
+                            {{ ($acceso['tipo'] ?? null) === 'pago_pendiente' ? 'No pudimos confirmar tu último pago.' : 'Tu prueba gratuita terminó o aún no tienes un plan.' }}
+                            Elige un plan para seguir con todas las clases, ejercicios y documentos.
+                        </p>
+                        <a href="{{ route('suscripcion') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Ver planes y suscribirme</a>
+                    @endif
                 @else
                     <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">Prueba {{ config('estudio.dias_de_prueba') }} días gratis y accede a todas las clases, ejercicios y documentos.</p>
                     <a href="{{ route('registro') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Desbloquear todo · {{ config('estudio.dias_de_prueba') }} días gratis</a>

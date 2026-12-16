@@ -31,6 +31,11 @@ class CabecerasDeSeguridad
             $respuesta->headers->set($nombre, $valor, false);
         }
 
+        // Las páginas de quien inició sesión no se guardan en el caché del navegador: al cerrar sesión y volver atrás no se ven.
+        if ($request->user() && str_contains((string) $respuesta->headers->get('Content-Type'), 'text/html')) {
+            $respuesta->headers->set('Cache-Control', 'no-store, private');
+        }
+
         header_remove('X-Powered-By');
         $respuesta->headers->remove('X-Powered-By');
 

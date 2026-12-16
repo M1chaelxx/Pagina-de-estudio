@@ -112,7 +112,7 @@ class CorreosTest extends TestCase
         $this->actingAs($usuario);
         $this->get('/materias/matematica/foro')->assertRedirect('/verificar-correo');
         $this->get('/documentos')->assertRedirect('/verificar-correo');
-        $this->get('/materias/matematica/clases/'.$leccion->id)->assertOk()->assertSee('confirmar tu correo');
+        $this->get('/materias/matematica/clases/'.$leccion->id)->assertOk()->assertSee('Confirma tu correo para ver esta clase');
         $this->get('/panel')->assertOk()->assertSee('Confirma tu correo');
         $this->get('/suscripcion')->assertOk()->assertSee('Falta confirmar tu correo');
         $this->post('/suscripcion/mensual')->assertRedirect('/verificar-correo');
