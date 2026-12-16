@@ -75,7 +75,7 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Probar un pago rechazado con una tarjeta de prueba (opcional).
 - ☐ Configurar los webhooks cuando el sitio tenga dirección pública (Etapa 11).
 - ☐ Cambio de plan (mensual ↔ anual) desde "Mi suscripción": por ahora se cancela y se vuelve a suscribir.
-- ☐ Facturación (AFIP): Etapa 12.
+- ⏸ Facturación (AFIP): pospuesta por decisión del dueño (ver Etapa 12).
 
 ## Etapa 8 – Foro (y chat opcional)
 - ☑ Foro por materia: preguntas (opcionalmente ligadas a una clase), respuestas, «marcar como solución», fijar / cerrar / ocultar, reportes de alumnos, silenciar usuarios, moderación en el panel (grupo «Foro»). Solo con acceso a la plataforma. Ver `docs/FORO.md`.
@@ -99,7 +99,8 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Servidor, dominio, Cloudflare, HTTPS, copias de seguridad.
 
 ## Etapa 12 – Legal y operación (con contador/abogado)
-- ☐ Términos, privacidad, facturación (AFIP).
+- ☐ Términos y condiciones, política de privacidad.
+- ⏸ Facturación (AFIP): **pospuesta por decisión del dueño**. Por ahora no se emite factura ni se construye nada para eso. Se retoma cuando el negocio esté más establecido.
 
 ## Hoja de ruta ordenada (lo que sigue)
 
