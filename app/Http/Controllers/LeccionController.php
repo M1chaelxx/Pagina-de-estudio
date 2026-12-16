@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Leccion;
 use App\Models\Materia;
 use App\Models\Progreso;
+use App\Services\SubidaDeVideos;
+use App\Support\Archivos;
 use App\Support\VideoStream;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,10 +45,21 @@ class LeccionController extends Controller
         $siguiente = $clases->get($posicion + 1);
 
         // El enlace del video se firma solo para quien puede ver la clase y vence en unas horas.
-        $urlVideo = $abierta ? VideoStream::urlReproductor($leccion->video_id) : null;
-        $videoPendiente = $abierta && filled($leccion->video_id) && ! $urlVideo;
+        // Si la clase tiene video propio se usa ese; si no, el de Cloudflare Stream (opcional).
+        $urlVideoPropio = null;
 
-        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente', 'urlVideo', 'videoPendiente', 'acceso', 'tieneAcceso'));
+        if ($abierta && $leccion->tieneVideoPropio()) {
+            $subidas = app(SubidaDeVideos::class);
+
+            if ($subidas->existe($leccion->video_archivo)) {
+                $urlVideoPropio = Archivos::esRemoto() ? $subidas->urlReproduccion($leccion->video_archivo) : route('lecciones.video', $leccion);
+            }
+        }
+
+        $urlVideo = $abierta && ! $leccion->tieneVideoPropio() ? VideoStream::urlReproductor($leccion->video_id) : null;
+        $videoPendiente = $abierta && ! $leccion->tieneVideoPropio() && filled($leccion->video_id) && ! $urlVideo;
+
+        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente', 'urlVideo', 'urlVideoPropio', 'videoPendiente', 'acceso', 'tieneAcceso'));
     }
 
     public function completar(Request $request, string $slug, int $leccion): RedirectResponse

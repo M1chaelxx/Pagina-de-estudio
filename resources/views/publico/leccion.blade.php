@@ -10,7 +10,14 @@
 <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
     <div>
         @if ($abierta)
-            @if ($urlVideo)
+            @if ($urlVideoPropio)
+                <div class="overflow-hidden rounded-2xl bg-black shadow-lg">
+                    <video controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture
+                           class="aspect-video w-full" src="{{ $urlVideoPropio }}" oncontextmenu="return false">
+                        Tu navegador no puede reproducir este video.
+                    </video>
+                </div>
+            @elseif ($urlVideo)
                 <div class="overflow-hidden rounded-2xl bg-black shadow-lg">
                     <iframe src="{{ $urlVideo }}" title="{{ $leccion->titulo }}" class="aspect-video w-full" loading="lazy"
                             allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>

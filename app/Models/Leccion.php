@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\SubidaDeVideos;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,19 @@ class Leccion extends Model
 
     protected $table = 'lecciones';
 
-    protected $fillable = ['materia_id', 'titulo', 'descripcion', 'orden', 'video_id', 'duracion_minutos', 'es_gratis', 'publicada'];
+    protected $fillable = ['materia_id', 'titulo', 'descripcion', 'orden', 'video_id', 'video_archivo', 'video_nombre', 'video_tamano', 'duracion_minutos', 'es_gratis', 'publicada'];
+
+    protected static function booted(): void
+    {
+        // Al cambiar, quitar o eliminar el video propio se borra el archivo viejo para no acumular basura (y costo).
+        static::updated(function (Leccion $leccion) {
+            if ($leccion->wasChanged('video_archivo')) {
+                app(SubidaDeVideos::class)->borrar($leccion->getOriginal('video_archivo'));
+            }
+        });
+
+        static::deleted(fn (Leccion $leccion) => app(SubidaDeVideos::class)->borrar($leccion->video_archivo));
+    }
 
     protected function casts(): array
     {
@@ -29,6 +42,11 @@ class Leccion extends Model
     public function progresos(): HasMany
     {
         return $this->hasMany(Progreso::class);
+    }
+
+    public function tieneVideoPropio(): bool
+    {
+        return filled($this->video_archivo);
     }
 
     /** Una clase se ve completa si es gratuita o si el usuario tiene acceso. */

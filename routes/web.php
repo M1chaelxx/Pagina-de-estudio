@@ -13,7 +13,9 @@ use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PortadaController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\SesionController;
+use App\Http\Controllers\SubidaVideoController;
 use App\Http\Controllers\SuscripcionController;
+use App\Http\Controllers\VideoLeccionController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Sitio público ----------
@@ -21,6 +23,7 @@ Route::get('/', PortadaController::class)->name('inicio');
 Route::get('/materias', [MateriaController::class, 'index'])->name('materias.index');
 Route::get('/materias/{slug}', [MateriaController::class, 'show'])->name('materias.show');
 Route::get('/materias/{slug}/clases/{leccion}', [LeccionController::class, 'show'])->whereNumber('leccion')->name('lecciones.show');
+Route::get('/clases/{leccion}/video', VideoLeccionController::class)->whereNumber('leccion')->middleware('throttle:240,1')->name('lecciones.video');
 Route::get('/clase-gratis', ClaseGratisController::class)->name('clase-gratis');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
@@ -53,6 +56,15 @@ Route::middleware('auth')->group(function () {
     Route::middleware('acceso')->group(function () {
         Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos.index');
         Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->name('documentos.descargar');
+    });
+
+    // ---------- Subida de videos (solo equipo) ----------
+    Route::middleware(['role:admin|profesor', 'throttle:120,1'])->prefix('/videos/subida')->name('videos.subida.')->group(function () {
+        Route::post('/', [SubidaVideoController::class, 'iniciar'])->name('iniciar');
+        Route::post('/parte', [SubidaVideoController::class, 'parte'])->name('parte');
+        Route::post('/completar', [SubidaVideoController::class, 'completar'])->name('completar');
+        Route::post('/abortar', [SubidaVideoController::class, 'abortar'])->name('abortar');
+        Route::post('/servidor', [SubidaVideoController::class, 'servidor'])->name('servidor');
     });
 
     // ---------- Suscripción ----------

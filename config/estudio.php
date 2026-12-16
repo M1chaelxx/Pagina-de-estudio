@@ -39,4 +39,13 @@ return [
         'private_key' => env('CF_STREAM_PRIVATE_KEY'),
         'minutos_de_validez' => (int) env('CF_STREAM_MINUTOS', 120),
     ],
+
+    // Videos propios: se guardan en el disco de archivos y se muestran con enlaces temporales. Guía: docs/VIDEOS.md
+    'video' => [
+        'tipos' => ['video/mp4' => 'mp4', 'video/webm' => 'webm'],
+        'tamano_maximo' => 3 * 1024 * 1024 * 1024,      // 3 GB
+        'umbral_partes' => 100 * 1024 * 1024,            // más de 100 MB se sube "por partes"
+        'tamano_parte' => 16 * 1024 * 1024,              // cada parte pesa 16 MB
+        'minutos_de_validez' => (int) env('ESTUDIO_VIDEO_MINUTOS', 120),
+    ],
 ];

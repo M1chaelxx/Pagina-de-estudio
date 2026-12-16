@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Leccions\Schemas;
 
+use App\Filament\Forms\Components\SubidaDeVideo;
 use App\Support\VideoStream;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -27,6 +29,13 @@ class LeccionForm
                 Textarea::make('descripcion')->label('Descripción')->rows(3)->columnSpanFull(),
                 TextInput::make('orden')->label('Número de orden en la materia')->numeric()->integer()->minValue(0)->default(0)->required(),
                 TextInput::make('duracion_minutos')->label('Duración (minutos)')->numeric()->minValue(1),
+                SubidaDeVideo::make('video_archivo')->label('Video de la clase')->columnSpanFull(),
+                Hidden::make('video_nombre'),
+                Hidden::make('video_tamano'),
+                Toggle::make('es_gratis')->label('Clase gratuita de muestra')->inline(false),
+                Toggle::make('publicada')->label('Publicada (visible para los alumnos)')->inline(false),
+            ]),
+            Section::make('Cloudflare Stream (opcional)')->columnSpanFull()->collapsed()->schema([
                 TextInput::make('video_id')
                     ->label('ID del video (Cloudflare Stream)')
                     ->helperText('Sube el video en Cloudflare → Stream (con "Require signed URLs" activado), copia su ID de 32 caracteres y pégalo aquí. Puedes dejarlo vacío.')
@@ -38,8 +47,6 @@ class LeccionForm
                     })
                     ->maxLength(64)
                     ->columnSpanFull(),
-                Toggle::make('es_gratis')->label('Clase gratuita de muestra')->inline(false),
-                Toggle::make('publicada')->label('Publicada (visible para los alumnos)')->inline(false),
             ]),
         ]);
     }

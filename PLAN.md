@@ -56,7 +56,7 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☑ Comandos: crear la clave de Stream, comprobar la conexión y copiar los archivos existentes a R2.
 - ☑ Guía paso a paso en `docs/CLOUDFLARE.md`.
 - ☐ Conectar tu cuenta real de Cloudflare (lo haces tú; las claves van solo en tu `.env`).
-- ☐ Subir videos directamente desde el panel (hoy se suben en Cloudflare y se pega el ID).
+- ☑ Subir videos directamente desde el panel (video propio; el ID de Stream queda como opción).
 
 ## Etapa 7 – Cobros con Mercado Pago
 - ☑ Prueba gratis de 7 días **sin tarjeta**: se activa sola al registrarse.
@@ -104,9 +104,9 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 ### Etapa 7 · Cobros con Mercado Pago
 4. ☑ Armada, probada con datos simulados y conectada a tu cuenta de **prueba** de Mercado Pago. Funcionando.
 
-### Después de la Etapa 7, en este orden (acá estamos)
-5. ☐ **Videos, versión 1: servicio propio.** Los videos (MP4) se guardan en R2, que solo funciona como almacenamiento. El propio sitio decide quién puede verlos, genera el enlace temporal (2 horas) y muestra el reproductor en la clase. Sin Workers ni plataformas de video de terceros.
-   - Subida: **botón en el panel** (decidido). El navegador sube el video directo a R2 con un permiso temporal que genera el sitio, con barra de progreso. Requiere configurar CORS en el bucket.
+### Después de la Etapa 7, en este orden (acá estamos: paso 6)
+5. ☑ **Videos, versión 1: servicio propio** (construido; falta probarlo en tu PC con R2 real, ver `docs/VIDEOS.md`). Los videos (MP4) se guardan en R2, que solo funciona como almacenamiento. El propio sitio decide quién puede verlos, genera el enlace temporal (2 horas) y muestra el reproductor en la clase. Sin Workers ni plataformas de video de terceros.
+   - Subida: **botón en el panel** (decidido). El navegador sube el video directo a R2 con un permiso temporal que genera el sitio, con barra de progreso. Requiere configurar CORS en el bucket. Videos grandes se suben "por partes" (con reintentos). Comando `php artisan estudio:limpiar-videos` para borrar subidas abandonadas.
 6. ☐ **Marca de agua en PDFs:** nombre y fecha del alumno, estampada por el propio sitio.
    - Interruptor **"Con marca de agua"** por documento, **activado por defecto**.
    - Si no se puede estampar un PDF, se entrega el original y el panel lo marca como "No se pudo estampar".
