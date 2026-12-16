@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\Turnstile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,9 +23,10 @@ class RegistroController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
-        ]);
+            'cf-turnstile-response' => Turnstile::reglas(),
+        ], Turnstile::mensajes());
 
-        $usuario = User::create($datos + [
+        $usuario = User::create(collect($datos)->except('cf-turnstile-response')->all() + [
             'trial_hasta' => now()->addDays((int) config('estudio.dias_de_prueba', 7)),
         ]);
         $usuario->assignRole('alumno');

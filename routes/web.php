@@ -64,10 +64,10 @@ Route::middleware('auth')->group(function () {
 
     // ---------- Zona del alumno ----------
     Route::post('/materias/{slug}/clases/{leccion}/completar', [LeccionController::class, 'completar'])->whereNumber('leccion')->name('lecciones.completar');
-    Route::get('/ejercicios/{ejercicio}/archivos/{indice}', ArchivoEjercicioController::class)->whereNumber('indice')->name('ejercicios.archivo');
+    Route::get('/ejercicios/{ejercicio}/archivos/{indice}', ArchivoEjercicioController::class)->whereNumber('indice')->middleware('throttle:60,1')->name('ejercicios.archivo');
     Route::middleware('acceso')->group(function () {
         Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos.index');
-        Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->name('documentos.descargar');
+        Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->middleware('throttle:60,1')->name('documentos.descargar');
     });
 
     // ---------- Foro (con acceso a la plataforma) ----------

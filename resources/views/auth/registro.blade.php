@@ -9,6 +9,7 @@
         @include('auth._campo', ['nombre' => 'email', 'etiqueta' => 'Correo electrónico', 'tipo' => 'email', 'auto' => 'email'])
         @include('auth._campo', ['nombre' => 'password', 'etiqueta' => 'Contraseña (mínimo 8 caracteres)', 'tipo' => 'password', 'auto' => 'new-password'])
         @include('auth._campo', ['nombre' => 'password_confirmation', 'etiqueta' => 'Repetir contraseña', 'tipo' => 'password', 'auto' => 'new-password'])
+        @include('auth._captcha')
         <button class="w-full rounded-lg bg-sky-500 py-2.5 font-semibold text-white hover:bg-sky-600">Crear mi cuenta</button>
     </form>
     <p class="mt-6 text-center text-sm text-slate-500">¿Ya tienes cuenta? <a href="{{ route('login') }}" class="text-sky-600 hover:underline">Ingresar</a></p>

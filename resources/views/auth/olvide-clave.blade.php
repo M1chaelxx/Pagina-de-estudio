@@ -7,6 +7,7 @@
     <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
         @csrf
         @include('auth._campo', ['nombre' => 'email', 'etiqueta' => 'Correo electrónico', 'tipo' => 'email', 'auto' => 'email', 'autofocus' => true])
+        @include('auth._captcha')
         <button class="w-full rounded-lg bg-sky-500 py-2.5 font-semibold text-white hover:bg-sky-600">Enviar enlace</button>
     </form>
     <p class="mt-6 text-center text-sm"><a href="{{ route('login') }}" class="text-sky-600 hover:underline">Volver a ingresar</a></p>

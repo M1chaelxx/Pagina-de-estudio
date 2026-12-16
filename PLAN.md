@@ -97,8 +97,12 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Pendiente para el servidor (Etapa 11): servicio SMTP con SPF/DKIM/DMARC, trabajador de cola y programador. Guía: `docs/CORREOS.md`.
 
 ## Etapa 10 – Pruebas y seguridad
-- ☐ Pruebas automáticas de permisos y de cobro (modo sandbox).
-- ☐ Revisión de que nadie accede a contenido sin suscripción.
+- ☑ Revisión de permisos: matriz de 11 tipos de usuario contra todo el contenido de pago, con pruebas automáticas (no se encontraron fugas).
+- ☑ Librerías actualizadas (`composer audit` y `npm audit` sin avisos).
+- ☑ Cabeceras de seguridad, dirección de confianza (solo `APP_URL` en producción), límite de intentos de ingreso por correo, respuestas neutras al recuperar contraseña, límite de descargas.
+- ☑ Captcha de Cloudflare (Turnstile) listo: se activa poniendo las claves en el `.env`.
+- ☑ Comando `php artisan estudio:comprobar-seguridad` para revisar el servidor antes de abrir el sitio. Detalle: `docs/SEGURIDAD.md`.
+- ☐ Pruebas de cobro con tarjeta rechazada en Mercado Pago de prueba (hacer tú en el navegador).
 
 ## Etapa 11 – Publicación
 - ☐ Servidor, dominio, Cloudflare, HTTPS, copias de seguridad.

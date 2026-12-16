@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ContactoRecibido;
 use App\Models\MensajeContacto;
+use App\Support\Turnstile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -23,7 +24,8 @@ class ContactoController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'mensaje' => ['required', 'string', 'min:10', 'max:3000'],
             'sitio_web' => ['nullable', 'max:0'], // trampa para robots: una persona no lo completa
-        ]);
+            'cf-turnstile-response' => Turnstile::reglas(),
+        ], Turnstile::mensajes());
 
         $mensaje = MensajeContacto::create(collect($datos)->only(['nombre', 'email', 'mensaje'])->all());
 

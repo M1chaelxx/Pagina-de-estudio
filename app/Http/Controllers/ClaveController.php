@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Turnstile;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,13 +21,12 @@ class ClaveController extends Controller
 
     public function enviarEnlace(Request $request): RedirectResponse
     {
-        $request->validate(['email' => ['required', 'email']]);
+        $request->validate(['email' => ['required', 'email'], 'cf-turnstile-response' => Turnstile::reglas()], Turnstile::mensajes());
 
-        $estado = Password::sendResetLink($request->only('email'));
+        Password::sendResetLink($request->only('email'));
 
-        return $estado === Password::RESET_LINK_SENT
-            ? back()->with('estado', __($estado))
-            : back()->withErrors(['email' => __($estado)]);
+        // Siempre la misma respuesta: no se revela si el correo está registrado o no.
+        return back()->with('estado', 'Si ese correo está registrado, te enviamos un enlace para elegir una contraseña nueva. Revisa también el spam.');
     }
 
     public function formulario(Request $request, string $token): View

@@ -40,6 +40,15 @@ return [
         'minutos_de_validez' => (int) env('CF_STREAM_MINUTOS', 120),
     ],
 
+    // Captcha de Cloudflare (Turnstile) en registro, contacto y recuperar contraseña. Sin claves queda apagado.
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
+    // Dominios extra (separados por coma) con los que se puede entrar al sitio, además del de APP_URL. Solo se aplica en producción.
+    'hosts_extra' => env('ESTUDIO_HOSTS_EXTRA'),
+
     // Programa qpdf (opcional): permite estampar PDF con compresión moderna. Vacío = no se usa. En Linux: "qpdf".
     'qpdf' => env('ESTUDIO_QPDF'),
 
