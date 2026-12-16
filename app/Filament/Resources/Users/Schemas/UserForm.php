@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Users\Schemas;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -30,6 +31,10 @@ class UserForm
                 DateTimePicker::make('acceso_cortesia_hasta')
                     ->label('Acceso de cortesía hasta')
                     ->helperText('Para regalar acceso completo (por ejemplo a un amigo o a un revisor) sin que pague.'),
+                Toggle::make('foro_silenciado')
+                    ->label('Silenciado en el foro')
+                    ->helperText('Si lo activas, esta persona puede leer el foro pero no publicar preguntas ni respuestas.')
+                    ->inline(false),
                 Select::make('roles')
                     ->label('Rol')
                     ->relationship('roles', 'name')

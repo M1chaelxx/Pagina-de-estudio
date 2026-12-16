@@ -10,6 +10,15 @@
         @if ($materia->profesor)<p class="text-sm text-slate-500">Profesor: {{ $materia->profesor->name }}</p>@endif
     </div>
 </div>
+<div class="mt-5">
+    @auth
+        @if ($tieneAcceso)
+            <a href="{{ route('foro.index', $materia->slug) }}" class="inline-block rounded-lg bg-white px-4 py-2 text-sm font-semibold text-sky-700 shadow-sm hover:bg-sky-50">💬 Foro de la materia</a>
+        @else
+            <span class="inline-block rounded-lg bg-white px-4 py-2 text-sm text-slate-500 shadow-sm">💬 Foro de la materia · con suscripción</span>
+        @endif
+    @endauth
+</div>
 @if ($materia->descripcion)<p class="mt-5 max-w-2xl text-slate-600">{{ $materia->descripcion }}</p>@endif
 
 <h2 class="mb-4 mt-10 text-xl font-semibold">Clases</h2>

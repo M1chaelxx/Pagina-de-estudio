@@ -4,17 +4,18 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'password', 'trial_hasta', 'acceso_cortesia_hasta'])]
+#[Fillable(['name', 'email', 'password', 'trial_hasta', 'acceso_cortesia_hasta', 'foro_silenciado'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser
 {
@@ -37,7 +38,7 @@ class User extends Authenticatable implements FilamentUser
      * tipo: equipo (admin/profesor), suscripcion, cancelada (pagada hasta una fecha), cortesia,
      *       prueba, pago_pendiente (suscripción sin pago vigente) o sin_acceso.
      *
-     * @return array{tipo: string, activo: bool, hasta: ?\Illuminate\Support\Carbon, suscripcion: ?Suscripcion}
+     * @return array{tipo: string, activo: bool, hasta: ?Carbon, suscripcion: ?Suscripcion}
      */
     public function estadoAcceso(): array
     {
@@ -84,6 +85,12 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Materia::class, 'profesor_id');
     }
 
+    /** El admin modera todo el foro; el profesor, el de sus materias. */
+    public function puedeModerarForo(Materia $materia): bool
+    {
+        return $this->hasRole('admin') || ($this->hasRole('profesor') && $materia->profesor_id === $this->id);
+    }
+
     /** Solo admin y profesor entran al panel de administración. */
     public function canAccessPanel(Panel $panel): bool
     {
@@ -102,6 +109,7 @@ class User extends Authenticatable implements FilamentUser
             'trial_hasta' => 'datetime',
             'acceso_cortesia_hasta' => 'datetime',
             'password' => 'hashed',
+            'foro_silenciado' => 'boolean',
         ];
     }
 }

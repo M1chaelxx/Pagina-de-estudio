@@ -78,7 +78,8 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Facturación (AFIP): Etapa 12.
 
 ## Etapa 8 – Foro (y chat opcional)
-- ☐ Preguntas, respuestas, "marcar como resuelta", moderación.
+- ☑ Foro por materia: preguntas (opcionalmente ligadas a una clase), respuestas, «marcar como solución», fijar / cerrar / ocultar, reportes de alumnos, silenciar usuarios, moderación en el panel (grupo «Foro»). Solo con acceso a la plataforma. Ver `docs/FORO.md`.
+- ☐ Pendiente del foro: avisos por correo cuando te responden (Etapa 9), editar publicaciones propias, fórmulas matemáticas.
 - ☐ Chat en tiempo real (Laravel Reverb) solo si hace falta.
 
 ## Etapa 9 – Emails y avisos

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Hilo;
 use App\Models\Materia;
 use App\Models\Progreso;
 use App\Services\SubidaDeVideos;
@@ -59,7 +60,9 @@ class LeccionController extends Controller
         $urlVideo = $abierta && ! $leccion->tieneVideoPropio() ? VideoStream::urlReproductor($leccion->video_id) : null;
         $videoPendiente = $abierta && ! $leccion->tieneVideoPropio() && filled($leccion->video_id) && ! $urlVideo;
 
-        return view('publico.leccion', compact('materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente', 'urlVideo', 'urlVideoPropio', 'videoPendiente', 'acceso', 'tieneAcceso'));
+        $dudas = $tieneAcceso ? Hilo::where('leccion_id', $leccion->id)->where('oculto', false)->count() : 0;
+
+        return view('publico.leccion', compact('dudas', 'materia', 'leccion', 'abierta', 'ejercicios', 'clases', 'completadas', 'completada', 'siguiente', 'urlVideo', 'urlVideoPropio', 'videoPendiente', 'acceso', 'tieneAcceso'));
     }
 
     public function completar(Request $request, string $slug, int $leccion): RedirectResponse

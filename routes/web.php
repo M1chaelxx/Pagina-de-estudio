@@ -6,6 +6,7 @@ use App\Http\Controllers\ClaseGratisController;
 use App\Http\Controllers\ClaveController;
 use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\DocumentoController;
+use App\Http\Controllers\ForoController;
 use App\Http\Controllers\LeccionController;
 use App\Http\Controllers\MateriaController;
 use App\Http\Controllers\MercadoPagoWebhookController;
@@ -56,6 +57,27 @@ Route::middleware('auth')->group(function () {
     Route::middleware('acceso')->group(function () {
         Route::get('/documentos', [DocumentoController::class, 'index'])->name('documentos.index');
         Route::get('/documentos/{documento}/descargar', [DocumentoController::class, 'descargar'])->name('documentos.descargar');
+    });
+
+    // ---------- Foro (con acceso a la plataforma) ----------
+    Route::middleware('acceso')->group(function () {
+        Route::get('/materias/{slug}/foro', [ForoController::class, 'index'])->name('foro.index');
+        Route::get('/materias/{slug}/foro/nueva', [ForoController::class, 'create'])->name('foro.crear');
+        Route::post('/materias/{slug}/foro', [ForoController::class, 'store'])->middleware('throttle:6,10')->name('foro.guardar');
+        Route::get('/materias/{slug}/foro/{hilo}', [ForoController::class, 'show'])->whereNumber('hilo')->name('foro.hilo');
+        Route::post('/materias/{slug}/foro/{hilo}/respuestas', [ForoController::class, 'responder'])->whereNumber('hilo')->middleware('throttle:20,10')->name('foro.responder');
+
+        Route::prefix('/foro')->name('foro.')->middleware('throttle:60,1')->group(function () {
+            Route::post('/respuestas/{respuesta}/solucion', [ForoController::class, 'solucion'])->name('solucion');
+            Route::post('/respuestas/{respuesta}/ocultar', [ForoController::class, 'ocultarRespuesta'])->name('respuesta.ocultar');
+            Route::post('/respuestas/{respuesta}/reportar', [ForoController::class, 'reportarRespuesta'])->name('respuesta.reportar');
+            Route::delete('/respuestas/{respuesta}', [ForoController::class, 'eliminarRespuesta'])->name('respuesta.eliminar');
+            Route::post('/hilos/{hilo}/fijar', [ForoController::class, 'fijar'])->name('fijar');
+            Route::post('/hilos/{hilo}/cerrar', [ForoController::class, 'cerrar'])->name('cerrar');
+            Route::post('/hilos/{hilo}/ocultar', [ForoController::class, 'ocultar'])->name('ocultar');
+            Route::post('/hilos/{hilo}/reportar', [ForoController::class, 'reportarHilo'])->name('reportar');
+            Route::delete('/hilos/{hilo}', [ForoController::class, 'eliminar'])->name('eliminar');
+        });
     });
 
     // ---------- Subida de videos (solo equipo) ----------
