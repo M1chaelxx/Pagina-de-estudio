@@ -85,6 +85,7 @@ class HiloResource extends Resource
                 TextColumn::make('respuestas_count')->label('Resp.')->sortable(),
                 TextColumn::make('estado')->label('Estado')->badge()
                     ->state(fn (Hilo $record) => array_values(array_filter([
+                        ! $record->oculto && ! $record->fijado && ! $record->cerrado && ! $record->estaResuelto() ? 'Abierta' : null,
                         $record->oculto ? 'Oculta' : null,
                         $record->fijado ? 'Fijada' : null,
                         $record->cerrado ? 'Cerrada' : null,

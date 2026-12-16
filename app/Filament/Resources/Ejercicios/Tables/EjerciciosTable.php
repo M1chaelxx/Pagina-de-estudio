@@ -37,7 +37,10 @@ class EjerciciosTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->modalHeading('¿Borrar los ejercicios seleccionados?')
+                        ->modalDescription('También se borrarán sus archivos adjuntos. No se puede deshacer.')
+                        ->modalSubmitActionLabel('Sí, borrar'),
                 ]),
             ]);
     }

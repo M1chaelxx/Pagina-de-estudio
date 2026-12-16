@@ -44,7 +44,10 @@ class LeccionsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->modalHeading('¿Borrar las lecciones seleccionadas?')
+                        ->modalDescription('Se borrarán también sus ejercicios y sus videos. No se puede deshacer.')
+                        ->modalSubmitActionLabel('Sí, borrar todo'),
                 ]),
             ]);
     }

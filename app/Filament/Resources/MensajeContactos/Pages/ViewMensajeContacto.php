@@ -23,7 +23,7 @@ class ViewMensajeContacto extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make()->successRedirectUrl(static::getResource()::getUrl('index')),
+            DeleteAction::make()->modalHeading('¿Borrar este mensaje?')->modalSubmitActionLabel('Sí, borrar')->successRedirectUrl(static::getResource()::getUrl('index')),
         ];
     }
 }

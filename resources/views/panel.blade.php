@@ -35,11 +35,11 @@
     </a>
 @elseif (in_array($acceso['tipo'], ['sin_acceso', 'pago_pendiente'], true))
     <a href="{{ route('suscripcion') }}" class="rv mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-100 px-5 py-3 text-sm text-amber-900 hover:bg-amber-200">
-        <span>{{ $acceso['tipo'] === 'pago_pendiente' ? 'No pudimos confirmar tu último pago.' : 'Tu acceso a las clases de pago terminó.' }}</span><span class="font-semibold">Suscribirme →</span>
+        <span>{{ $acceso['tipo'] === 'pago_pendiente' ? 'No pudimos confirmar tu último pago.' : (($acceso['hasta'] ?? null) ? 'Tu acceso a las clases de pago terminó.' : 'Aún no tienes un plan.') }}</span><span class="font-semibold">Suscribirme →</span>
     </a>
 @elseif ($acceso['tipo'] === 'cancelada')
     <a href="{{ route('suscripcion') }}" class="rv mt-6 block rounded-2xl bg-amber-50 px-5 py-3 text-sm text-amber-900 hover:bg-amber-100">
-        Cancelaste tu suscripción: conservas el acceso hasta el <b>{{ $acceso['hasta']->translatedFormat('j \d\e F') }}</b>.
+        Cancelaste tu suscripción: conservas el acceso hasta el <b>{{ $acceso['hasta']->translatedFormat('j \d\e F') }}</b>. <span class="font-semibold underline">Volver a suscribirme →</span>
     </a>
 @endif
 

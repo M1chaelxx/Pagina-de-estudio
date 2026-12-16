@@ -46,7 +46,7 @@ class Atencion extends Widget
         $agregar(Hilo::gestionablePor($u)->where('oculto', false)->whereDoesntHave('respuestas')->count(), 'pregunta sin responder', 'preguntas sin responder', 'heroicon-o-chat-bubble-left-right', 'warning', HiloResource::getUrl('index', self::filtro('sin_respuestas')));
 
         if ($admin) {
-            $agregar(Suscripcion::where('estado', 'activa')->where('acceso_hasta', '<', now())->count(), 'suscripción con el pago vencido', 'suscripciones con el pago vencido', 'heroicon-o-exclamation-triangle', 'danger', SuscripcionResource::getUrl('index'));
+            $agregar(Suscripcion::where('estado', 'activa')->where('acceso_hasta', '<', now()->subDays((int) config('estudio.dias_de_gracia', 2)))->count(), 'suscripción con el pago vencido', 'suscripciones con el pago vencido', 'heroicon-o-exclamation-triangle', 'danger', SuscripcionResource::getUrl('index', self::filtro('vencidas')));
             $agregar(MensajeContacto::where('leido', false)->count(), 'mensaje de contacto sin leer', 'mensajes de contacto sin leer', 'heroicon-o-envelope', 'warning', MensajeContactoResource::getUrl('index'));
         }
 

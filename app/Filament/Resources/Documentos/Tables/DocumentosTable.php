@@ -65,7 +65,10 @@ class DocumentosTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->modalHeading('¿Borrar los documentos seleccionados?')
+                        ->modalDescription('Los alumnos dejarán de poder descargarlos. No se puede deshacer.')
+                        ->modalSubmitActionLabel('Sí, borrar'),
                 ]),
             ]);
     }

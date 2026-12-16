@@ -23,7 +23,7 @@ class ExigirAcceso
 
         $aviso = $usuario && $usuario->estadoAcceso()['tipo'] === 'pago_pendiente'
             ? 'No pudimos confirmar tu último pago. Revisa tu suscripción para recuperar el acceso.'
-            : 'Esta sección es para suscriptores. Tu prueba gratuita terminó o aún no tienes un plan.';
+            : ($request->routeIs('documentos.*') ? 'Los documentos son para suscriptores.' : ($request->routeIs('foro.*') ? 'El foro es para suscriptores.' : 'Esta sección es para suscriptores.')).' Tu prueba gratuita terminó o aún no tienes un plan.';
 
         return redirect()->route('suscripcion')->with('aviso', $aviso);
     }

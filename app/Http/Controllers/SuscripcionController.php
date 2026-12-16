@@ -101,7 +101,7 @@ class SuscripcionController extends Controller
         } catch (MercadoPagoException $e) {
             Log::error('No se pudo cancelar la suscripción: '.$e->getMessage(), ['suscripcion_id' => $suscripcion->id]);
 
-            return back()->with('error', 'No pudimos cancelar la suscripción en este momento. Inténtalo de nuevo en unos minutos.');
+            return back()->with('error', 'No pudimos cancelar la suscripción en este momento. Inténtalo de nuevo en unos minutos; si sigue fallando, escríbenos desde Contacto y lo resolvemos.');
         }
 
         $hasta = $suscripcion->acceso_hasta?->translatedFormat('j \d\e F \d\e Y');

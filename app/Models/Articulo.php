@@ -15,6 +15,16 @@ class Articulo extends Model
 
     protected $fillable = ['titulo', 'slug', 'extracto', 'contenido', 'categoria', 'publicado', 'publicado_en'];
 
+    protected static function booted(): void
+    {
+        // Un artículo publicado sin fecha toma la de hoy: así se ordena bien en el blog.
+        static::saving(function (Articulo $articulo) {
+            if ($articulo->publicado && $articulo->publicado_en === null) {
+                $articulo->publicado_en = now();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return ['publicado' => 'boolean', 'publicado_en' => 'datetime'];

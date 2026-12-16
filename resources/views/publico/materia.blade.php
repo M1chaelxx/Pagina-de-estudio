@@ -15,7 +15,7 @@
         @if ($tieneAcceso)
             <a href="{{ route('foro.index', $materia->slug) }}" class="inline-block rounded-lg bg-white px-4 py-2 text-sm font-semibold text-sky-700 shadow-sm hover:bg-sky-50">💬 Foro de la materia</a>
         @else
-            <span class="inline-block rounded-lg bg-white px-4 py-2 text-sm text-slate-500 shadow-sm">💬 Foro de la materia · con suscripción</span>
+            <span class="inline-block rounded-lg bg-white px-4 py-2 text-sm text-slate-500 shadow-sm">💬 Foro de la materia · {{ auth()->user()->estadoAcceso()['tipo'] === 'sin_verificar' ? 'confirma tu correo para entrar' : 'con suscripción' }}</span>
         @endif
     @endauth
 </div>

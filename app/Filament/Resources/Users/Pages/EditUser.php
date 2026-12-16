@@ -14,7 +14,12 @@ class EditUser extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->hidden(fn ($record) => $record->is(auth()->user())),
+                ->hidden(fn ($record) => $record->is(auth()->user()))
+                ->disabled(fn ($record) => $record->suscripciones()->exists())
+                ->tooltip(fn ($record) => $record->suscripciones()->exists() ? 'No se puede borrar: tiene suscripciones y pagos registrados. Quítale el acceso en lugar de borrarla.' : null)
+                ->modalHeading('¿Borrar esta cuenta?')
+                ->modalDescription(fn ($record) => 'Se borrarán también sus avances, sus preguntas y respuestas del foro y sus preferencias. No se puede deshacer.')
+                ->modalSubmitActionLabel('Sí, borrar la cuenta'),
         ];
     }
 

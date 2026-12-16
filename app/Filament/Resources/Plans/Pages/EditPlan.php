@@ -13,7 +13,12 @@ class EditPlan extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->disabled(fn ($record) => $record->suscripciones()->exists())
+                ->tooltip(fn ($record) => $record->suscripciones()->exists() ? 'No se puede borrar: hay suscripciones con este plan. Desactívalo para que no se ofrezca más.' : null)
+                ->modalHeading('¿Borrar este plan?')
+                ->modalDescription('Dejará de ofrecerse. No se puede deshacer.')
+                ->modalSubmitActionLabel('Sí, borrar'),
         ];
     }
 

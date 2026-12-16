@@ -18,6 +18,12 @@ class CreateLeccion extends CreateRecord
 
             if ($enviados > 0) {
                 Notification::make()->title("Aviso enviado a {$enviados} alumnos")->success()->send();
+            } elseif ($this->record->aviso_enviado_en === null) {
+                Notification::make()->title('No se envió el aviso por correo')
+                    ->body($this->record->publicada && $this->record->materia?->publicada
+                        ? 'No hay alumnos con acceso que acepten avisos.'
+                        : 'La clase o su materia todavía no están publicadas. Publícalas y guarda de nuevo para avisar.')
+                    ->warning()->send();
             }
         }
     }

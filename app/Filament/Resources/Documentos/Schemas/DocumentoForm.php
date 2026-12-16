@@ -42,6 +42,8 @@ class DocumentoForm
                         'application/vnd.openxmlformats-officedocument.presentationml.presentation',
                     ])
                     ->maxSize(51200)
+                    ->helperText('PDF, Word, Excel o PowerPoint, hasta 50 MB.')
+                    ->validationMessages(['mimetypes' => 'Solo se aceptan archivos PDF, Word, Excel o PowerPoint.'])
                     ->storeFileNamesIn('nombre_original')
                     ->downloadable()
                     ->columnSpanFull(),

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -41,6 +42,12 @@ class Suscripcion extends Model
     }
 
     /** ¿Sigue dando acceso? Si está pagada hasta una fecha futura (más los días de gracia). */
+    /** Suscripciones activas cuyo pago está al día (con los días de gracia). */
+    public function scopeAlDia(Builder $consulta): Builder
+    {
+        return $consulta->where('estado', 'activa')->where('acceso_hasta', '>=', now()->subDays((int) config('estudio.dias_de_gracia', 2)));
+    }
+
     public function daAcceso(): bool
     {
         return $this->acceso_hasta !== null

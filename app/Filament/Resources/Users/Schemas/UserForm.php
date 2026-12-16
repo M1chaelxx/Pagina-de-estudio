@@ -40,6 +40,8 @@ class UserForm
                     ->relationship('roles', 'name')
                     ->getOptionLabelFromRecordUsing(fn ($record) => ['admin' => 'Administración', 'profesor' => 'Profesor', 'alumno' => 'Alumno'][$record->name] ?? $record->name)
                     ->multiple()
+                    ->maxItems(1)
+                    ->helperText('Una sola función por persona: para cambiarla, quita la actual y elige otra.')
                     ->preload()
                     ->required(),
             ]),

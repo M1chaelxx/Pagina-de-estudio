@@ -18,12 +18,12 @@ class ArticulosTable
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('titulo')->label('Título')->searchable(),
-                TextColumn::make('categoria')->label('Categoría')->placeholder('—'),
+                TextColumn::make('categoria')->label('Categoría')->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 IconColumn::make('publicado')->label('Publicado')->boolean(),
                 TextColumn::make('publicado_en')->label('Fecha')->dateTime('d/m/Y')->placeholder('—')->sortable(),
             ])
             ->filters([TernaryFilter::make('publicado')->label('Publicado')])
-            ->recordActions([EditAction::make()])
-            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
+            ->recordActions([EditAction::make()->iconButton()])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()->modalHeading('¿Borrar los artículos seleccionados?')->modalSubmitActionLabel('Sí, borrar')])]);
     }
 }

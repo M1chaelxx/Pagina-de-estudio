@@ -21,7 +21,10 @@ class UsersTable
                     ->formatStateUsing(fn (string $state) => ['admin' => 'Administración', 'profesor' => 'Profesor', 'alumno' => 'Alumno'][$state] ?? $state)
                     ->color(fn (string $state) => ['admin' => 'danger', 'profesor' => 'warning', 'alumno' => 'info'][$state] ?? 'gray'),
                 IconColumn::make('foro_silenciado')->label('Silenciado en el foro')->boolean()->trueIcon('heroicon-o-speaker-x-mark')->falseIcon('heroicon-o-minus')->trueColor('danger')->falseColor('gray'),
-                TextColumn::make('created_at')->label('Registro')->dateTime('d/m/Y')->sortable(),
+                TextColumn::make('acceso')->label('Acceso')->badge()
+                    ->state(fn ($record) => ['equipo' => 'Equipo', 'sin_verificar' => 'Sin confirmar el correo', 'suscripcion' => 'Suscripta', 'cancelada' => 'Cancelada (con acceso)', 'cortesia' => 'Cortesía', 'prueba' => 'En prueba', 'pago_pendiente' => 'Pago vencido', 'sin_acceso' => 'Sin acceso'][$record->estadoAcceso()['tipo']] ?? '—')
+                    ->color(fn (string $state) => ['Equipo' => 'info', 'Suscripta' => 'success', 'Cancelada (con acceso)' => 'warning', 'Cortesía' => 'info', 'En prueba' => 'primary', 'Pago vencido' => 'danger', 'Sin confirmar el correo' => 'warning'][$state] ?? 'gray'),
+                TextColumn::make('created_at')->label('Registro')->dateTime('d/m/Y')->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('roles')->label('Rol')->relationship('roles', 'name'),

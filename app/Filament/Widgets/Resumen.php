@@ -51,8 +51,8 @@ class Resumen extends StatsOverviewWidget
         return [
             Stat::make('Cobrado este mes', '$'.number_format($cobrado, 0, ',', '.'))
                 ->description($descripcion)->descriptionIcon($icono)->color($color)->chart($serie),
-            Stat::make('Suscripciones activas', Suscripcion::where('estado', 'activa')->count())
-                ->description('Pagando hoy')->icon('heroicon-o-credit-card')->color('primary'),
+            Stat::make('Suscripciones activas', Suscripcion::alDia()->count())
+                ->description('Con el pago al día')->icon('heroicon-o-credit-card')->color('primary'),
             Stat::make('En prueba gratuita', $enPrueba)
                 ->description('Posibles suscriptores')->icon('heroicon-o-clock')->color('warning'),
             Stat::make('Alumnos', User::role('alumno')->count())

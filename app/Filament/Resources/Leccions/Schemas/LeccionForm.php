@@ -47,7 +47,7 @@ class LeccionForm
                     ->columnSpanFull()
                     ->inline(false),
             ]),
-            Section::make('Cloudflare Stream (opcional)')->columnSpanFull()->collapsed()->schema([
+            Section::make('Video de Cloudflare Stream (avanzado, opcional)')->columnSpanFull()->collapsed()->visible(fn () => auth()->user()?->hasRole('admin'))->schema([
                 TextInput::make('video_id')
                     ->label('ID del video (Cloudflare Stream)')
                     ->helperText('Sube el video en Cloudflare → Stream (con "Require signed URLs" activado), copia su ID de 32 caracteres y pégalo aquí. Puedes dejarlo vacío.')

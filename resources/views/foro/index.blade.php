@@ -5,7 +5,11 @@
 <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
     <div>
         <h1 class="text-balance text-3xl font-bold">💬 Foro de {{ $materia->nombre }}</h1>
-        <p class="mt-1 text-sm text-slate-500">Haz tus preguntas y ayuda a tus compañeros. El equipo docente responde y modera.</p>
+        @if (auth()->user()->foro_silenciado)
+            <p class="mt-1 text-sm text-slate-500">Puedes leer las preguntas y respuestas. Si crees que tu cuenta fue silenciada por error, <a href="{{ route('contacto') }}" class="text-sky-700 underline">escríbenos desde Contacto</a>.</p>
+        @else
+            <p class="mt-1 text-sm text-slate-500">Haz tus preguntas y ayuda a tus compañeros. El equipo docente responde y modera.</p>
+        @endif
     </div>
     @if (auth()->user()->foro_silenciado)
         <span class="rounded-lg bg-amber-100 px-4 py-2 text-sm text-amber-900">Tu cuenta solo puede leer el foro.</span>
