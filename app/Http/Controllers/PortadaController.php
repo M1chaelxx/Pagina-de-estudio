@@ -22,7 +22,7 @@ class PortadaController extends Controller
 
         return view('portada', [
             'materias' => $materias,
-            'totalClases' => (clone $leccionesPublicadas)->count(),
+            'totalClases' => (clone $leccionesPublicadas)->where(fn ($q) => $q->where(fn ($v) => $v->whereNotNull('video_archivo')->where('video_archivo', '!=', ''))->orWhere(fn ($v) => $v->whereNotNull('video_id')->where('video_id', '!=', '')))->count(),
             'totalEjercicios' => Ejercicio::where('publicado', true)->count(),
             'clasesGratis' => (clone $leccionesPublicadas)->where('es_gratis', true)->with('materia')->orderBy('orden')->get(),
             'profesores' => User::whereHas('roles', fn ($q) => $q->where('name', 'profesor'))->whereHas('materias', fn ($q) => $q->where('publicada', true))->get(),

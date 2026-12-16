@@ -17,8 +17,8 @@
     $pasos = [['Crea tu cuenta', 'Gratis y en un minuto'], ['Prueba '.$diasDePrueba.' días gratis', 'Sin tarjeta'], ['Estudia y practica', 'Clases, guías y ejercicios'], ['Consulta tus dudas', 'En el foro de cada materia']];
     $apoyo = [
         ['🙋', 'Respuesta de los profesores', 'Las dudas del foro las responden los profesores de cada materia.'],
-        ['🗓️', 'Plan de estudio', 'Un cronograma sugerido para organizar tu semana por materia.'],
-        ['🔁', 'Repaso antes del examen', 'Resúmenes y ejercicios de repaso para las semanas de parciales.'],
+        ['📄', 'Material para descargar', 'Apuntes, fórmulas y resúmenes en PDF, con tu nombre para que sea solo tuyo.'],
+        ['📈', 'Tu avance, a la vista', 'Marca las clases que terminaste y retoma justo donde dejaste.'],
     ];
     $preguntas = [
         ['¿Puedo cancelar cuando quiera?', 'Sí, desde la sección "Suscripción". No hay permanencia.'],
@@ -42,8 +42,8 @@
             <h1 class="text-4xl font-bold leading-tight lg:text-5xl">Aprende a tu ritmo,<br>con clases y ejercicios</h1>
             <p class="mt-4 text-lg text-slate-600">Videos explicados paso a paso, guías en PDF, práctica con ejercicios y un foro donde se resuelven tus dudas.</p>
             <div class="mt-6 flex flex-wrap gap-3">
-                <a href="{{ auth()->check() ? route('panel') : route('registro') }}" class="rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white shadow hover:bg-sky-600">{{ auth()->check() ? 'Ir a mi panel' : 'Empezar '.$diasDePrueba.' días gratis' }}</a>
-                <a href="{{ $primeraGratis ? route('lecciones.show', [$primeraGratis->materia->slug, $primeraGratis->id]) : route('clase-gratis') }}" class="rounded-lg border border-sky-500 bg-white px-6 py-3 font-semibold text-sky-600 hover:bg-sky-50">▶ Ver una clase de muestra</a>
+                <a href="{{ auth()->check() ? route('panel') : route('registro') }}" class="rounded-lg bg-sky-700 px-6 py-3 font-semibold text-white shadow hover:bg-sky-800">{{ auth()->check() ? 'Ir a mi panel' : 'Empezar '.$diasDePrueba.' días gratis' }}</a>
+                <a href="{{ $primeraGratis ? route('lecciones.show', [$primeraGratis->materia->slug, $primeraGratis->id]) : route('clase-gratis') }}" class="rounded-lg border border-sky-500 bg-white px-6 py-3 font-semibold text-sky-700 hover:bg-sky-50">▶ Ver una clase de muestra</a>
             </div>
             <p class="mt-3 text-xs text-slate-500">Sin tarjeta · Cancelas cuando quieras</p>
         </div>
@@ -59,7 +59,7 @@
 <section class="mx-auto max-w-5xl px-6 pb-8 pt-10">
     <div class="grid grid-cols-3 gap-4 text-center">
         @foreach ([[$materias->count(), 'materias'], [$totalClases, 'clases en video'], [$totalEjercicios, 'ejercicios']] as [$n, $t])
-            <div class="rv elevar rounded-2xl bg-white p-5 shadow-sm"><b class="text-3xl text-sky-500">{{ $n }}</b><br><span class="text-sm text-slate-600">{{ $t }}</span></div>
+            <div class="rv elevar rounded-2xl bg-white p-5 shadow-sm"><b class="text-3xl text-sky-700">{{ $n }}</b><br><span class="text-sm text-slate-600">{{ $t }}</span></div>
         @endforeach
     </div>
 </section>
@@ -108,7 +108,7 @@
     <div class="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
         @foreach ($pasos as $i => [$titulo, $texto])
             <div class="rv" data-retardo="{{ $i * 120 }}">
-                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-sky-500 text-lg font-bold text-white">{{ $i + 1 }}</div>
+                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-sky-700 text-lg font-bold text-white">{{ $i + 1 }}</div>
                 <b>{{ $titulo }}</b>
                 <p class="mt-1 text-sm text-slate-600">{{ $texto }}</p>
             </div>
@@ -120,7 +120,7 @@
 <section class="rv rv-r bg-slate-900 py-14 text-white">
     <div class="mx-auto max-w-6xl px-6">
         <h2 class="text-center text-3xl font-bold">Plan de apoyo</h2>
-        <p class="mb-8 mt-2 text-center text-slate-400">No estás solo: te acompañamos en todo el proceso</p>
+        <p class="mb-8 mt-2 text-center text-slate-500">No estás solo: te acompañamos en todo el proceso</p>
         <div class="grid gap-5 md:grid-cols-3">
             @foreach ($apoyo as [$icono, $titulo, $texto])
                 <div class="elevar rounded-2xl bg-slate-800 p-6"><div class="text-3xl">{{ $icono }}</div><h3 class="mt-3 font-semibold">{{ $titulo }}</h3><p class="mt-1 text-sm text-slate-400">{{ $texto }}</p></div>
@@ -136,7 +136,7 @@
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($profesores as $profe)
             <div class="elevar rounded-2xl bg-white p-6 text-center shadow-sm">
-                <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-sky-100 text-2xl font-bold text-sky-600">{{ mb_strtoupper(mb_substr($profe->name, 0, 1)) }}</div>
+                <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-sky-100 text-2xl font-bold text-sky-700">{{ mb_strtoupper(mb_substr($profe->name, 0, 1)) }}</div>
                 <b>{{ $profe->name }}</b>
                 <p class="mt-1 text-sm text-slate-500">{{ $profe->materias->where('publicada', true)->pluck('nombre')->join(' · ') }}</p>
             </div>
@@ -155,7 +155,7 @@
                 <h3 class="font-semibold">Prueba</h3>
                 <div class="my-3 text-3xl font-bold">Gratis</div>
                 <p class="space-y-1 text-sm text-slate-600">{{ $diasDePrueba }} días de acceso<br>Acceso a todo el contenido<br>Sin tarjeta</p>
-                <a href="{{ auth()->check() ? route('panel') : route('registro') }}" class="mt-5 inline-block rounded-lg border border-sky-500 px-5 py-2 font-semibold text-sky-600 hover:bg-sky-50">{{ auth()->check() ? 'Ir a mi panel' : 'Probar' }}</a>
+                <a href="{{ auth()->check() ? route('panel') : route('registro') }}" class="mt-5 inline-block rounded-lg border border-sky-500 px-5 py-2 font-semibold text-sky-700 hover:bg-sky-50">{{ auth()->check() ? 'Ir a mi panel' : 'Probar' }}</a>
             </div>
             @php($mensual = $planes->firstWhere('clave', 'mensual'))
             @foreach ($planes as $plan)
@@ -165,9 +165,9 @@
                     <div class="my-3 text-3xl font-bold">{{ $plan->precioFormateado() }}<small class="text-sm font-normal text-slate-500">/{{ $plan->periodo() }}</small></div>
                     <p class="text-sm text-slate-600">
                         Todas las materias<br>Documentos descargables<br>Foro de dudas
-                        @if ($gratis >= 1)<br><b class="text-green-600">{{ $gratis }} {{ $gratis === 1 ? 'mes gratis' : 'meses gratis' }}</b>@endif
+                        @if ($gratis >= 1)<br><b class="text-green-700">{{ $gratis }} {{ $gratis === 1 ? 'mes gratis' : 'meses gratis' }}</b>@endif
                     </p>
-                    <a href="{{ auth()->check() ? route('suscripcion') : route('registro') }}" class="mt-5 inline-block rounded-lg px-5 py-2 font-semibold {{ $plan->clave === 'mensual' ? 'bg-sky-500 text-white hover:bg-sky-600' : 'border border-sky-500 text-sky-600 hover:bg-sky-50' }}">Suscribirme</a>
+                    <a href="{{ auth()->check() ? route('suscripcion') : route('registro') }}" class="mt-5 inline-block rounded-lg px-5 py-2 font-semibold {{ $plan->clave === 'mensual' ? 'bg-sky-700 text-white hover:bg-sky-800' : 'border border-sky-500 text-sky-700 hover:bg-sky-50' }}">Suscribirme</a>
                 </div>
             @endforeach
         </div>
@@ -189,8 +189,8 @@
 </section>
 
 {{-- ===== Cierre ===== --}}
-<section class="bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-14 text-center text-white">
+<section class="bg-gradient-to-r from-sky-700 to-indigo-700 px-6 py-14 text-center text-white">
     <h2 class="text-3xl font-bold">Empieza hoy: tus primeros {{ $diasDePrueba }} días son gratis</h2>
-    <a href="{{ auth()->check() ? route('panel') : route('registro') }}" class="mt-6 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-sky-600 hover:bg-sky-50">{{ auth()->check() ? 'Ir a mi panel' : 'Crear mi cuenta' }}</a>
+    <a href="{{ auth()->check() ? route('panel') : route('registro') }}" class="mt-6 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-sky-700 hover:bg-sky-50">{{ auth()->check() ? 'Ir a mi panel' : 'Crear mi cuenta' }}</a>
 </section>
 @endsection

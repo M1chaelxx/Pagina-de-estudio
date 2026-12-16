@@ -88,6 +88,11 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☑ Listas más claras (video / gratis / estado con íconos y etiquetas) y filtros «Sin video», «Sin responder», «PDF que no se pudo estampar».
 - ☑ «Mi panel» del equipo muestra preguntas sin responder y reportes.
 
+## Auditoría completa con usuarios simulados (después de la Etapa 11 preparatoria)
+- ☑ 6 auditores independientes (visitante/alumna nueva, alumnos en cada estado de acceso, profesores, administración, diseño/accesibilidad/rendimiento/SEO, seguridad) con copias aisladas del sitio.
+- ☑ Corregido: límites de pedidos por ruta, enlaces inyectados en correos, contraseñas débiles, errores 500 con parámetros raros, contraste de colores, menú móvil, favicon, vista previa al compartir, sitemap, páginas privadas sin indexar, adornos que tapaban texto, panel (cobros protegidos, escritorio fiel, acceso visible en Usuarios, mensajes con «Responder», avisos de borrado), textos y etiquetas.
+- ⏳ Decisiones tuyas pendientes: tuteo o voseo; nombre definitivo; si un PDF que no se puede estampar debe quedar en borrador automáticamente; si «Documentos» nace publicado o en borrador; editor con fórmulas matemáticas; páginas legales (Etapa 12).
+
 ## Etapa 9 – Emails y avisos
 - ☑ Confirmación del correo (hace de bienvenida) y la prueba gratis empieza al confirmar.
 - ☑ Correos de pagos: suscripción activa / pago recibido, pago rechazado y suscripción cancelada.

@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('sin_decoracion', true)
+@section('noindex', true)
 @section('titulo', 'Mi panel')
 @section('contenido')
 @php
@@ -52,7 +54,7 @@
             <h2 class="mt-1 text-lg font-semibold">{{ $continuar->titulo }}</h2>
             <p class="text-sm text-slate-500">{{ $continuar->materia->icono }} {{ $continuar->materia->nombre }}</p>
         </div>
-        <span class="rounded-lg bg-sky-500 px-5 py-2.5 text-center font-semibold text-white">Continuar ▶</span>
+        <span class="rounded-lg bg-sky-700 px-5 py-2.5 text-center font-semibold text-white">Continuar ▶</span>
     </a>
 @endif
 
@@ -78,13 +80,13 @@
 
 {{-- Documentos recientes --}}
 @if ($documentos->isNotEmpty())
-    <div class="mb-4 mt-10 flex items-center justify-between"><h2 class="text-xl font-semibold">Documentos recientes</h2><a href="{{ route('documentos.index') }}" class="text-sm text-sky-600 hover:underline">Ver todos →</a></div>
+    <div class="mb-4 mt-10 flex items-center justify-between"><h2 class="text-xl font-semibold">Documentos recientes</h2><a href="{{ route('documentos.index') }}" class="text-sm text-sky-700 hover:underline">Ver todos →</a></div>
     <div class="rv rounded-2xl bg-white p-2 shadow-sm">
         @foreach ($documentos as $doc)
             <a href="{{ route('documentos.descargar', $doc) }}" class="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-slate-50">
                 <span class="text-2xl">{{ $iconos[strtolower(pathinfo($doc->nombre_original ?? $doc->archivo, PATHINFO_EXTENSION))] ?? '📄' }}</span>
                 <span class="flex-1"><b class="text-sm">{{ $doc->titulo }}</b><span class="block text-xs text-slate-500">{{ $doc->materia->nombre }}</span></span>
-                <span class="text-sm text-sky-600">Descargar</span>
+                <span class="text-sm text-sky-700">Descargar</span>
             </a>
         @endforeach
     </div>

@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('descripcion', 'Elige una materia y empieza a estudiar con clases en video, ejercicios y documentos.')
 @section('titulo', 'Materias · '.config('app.name'))
 @section('contenido')
 @php($degradados = ['from-sky-400 to-indigo-500', 'from-emerald-400 to-sky-500', 'from-pink-400 to-amber-500', 'from-violet-400 to-slate-700'])

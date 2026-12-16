@@ -75,6 +75,6 @@ class SesionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/')->with('estado', 'Cerraste sesión. ¡Hasta pronto!');
     }
 }

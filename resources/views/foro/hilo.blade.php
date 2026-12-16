@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('sin_decoracion', true)
+@section('noindex', true)
 @section('titulo', $hilo->titulo.' · Foro de '.$materia->nombre)
 @section('contenido')
 @php
@@ -7,7 +9,7 @@
     $yaReporto = fn (string $tipo, int $id) => ($reportadas[$tipo] ?? collect())->contains($id);
     $boton = 'text-xs text-slate-400 hover:text-sky-600';
 @endphp
-<a href="{{ route('foro.index', $materia->slug) }}" class="text-sm text-sky-600 hover:underline">← Foro de {{ $materia->nombre }}</a>
+<a href="{{ route('foro.index', $materia->slug) }}" class="text-sm text-sky-700 hover:underline">← Foro de {{ $materia->nombre }}</a>
 
 <article class="mt-4 rounded-2xl bg-white p-6 shadow-sm {{ $hilo->oculto ? 'opacity-60' : '' }}">
     <div class="flex flex-wrap items-center gap-2">
@@ -18,16 +20,16 @@
         @if ($moderador && $hilo->reportes > 0)<span class="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-800">🚩 {{ $hilo->reportes }} {{ $hilo->reportes === 1 ? 'reporte' : 'reportes' }}</span>@endif
     </div>
     <h1 class="mt-2 text-balance text-2xl font-bold">{{ $hilo->titulo }}</h1>
-    <p class="mt-1 text-xs text-slate-400">
+    <p class="mt-1 text-xs text-slate-500">
         {{ $hilo->autor->name }} · {{ \App\Support\Tiempo::hace($hilo->created_at) }}
-        @if ($hilo->leccion) · 🎬 <a class="text-sky-600 hover:underline" href="{{ route('lecciones.show', [$materia->slug, $hilo->leccion->id]) }}">{{ $hilo->leccion->titulo }}</a>@endif
+        @if ($hilo->leccion) · 🎬 <a class="text-sky-700 hover:underline" href="{{ route('lecciones.show', [$materia->slug, $hilo->leccion->id]) }}">{{ $hilo->leccion->titulo }}</a>@endif
     </p>
     <div class="mt-4 whitespace-pre-line break-words text-slate-700">{{ $hilo->cuerpo }}</div>
 
     <div class="mt-5 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-3">
         @if ($hilo->user_id !== $yo->id)
             @if ($yaReporto('hilo', $hilo->id))
-                <span class="text-xs text-slate-400">🚩 Ya reportaste esta pregunta</span>
+                <span class="text-xs text-slate-500">🚩 Ya reportaste esta pregunta</span>
             @else
                 <form method="POST" action="{{ route('foro.reportar', $hilo) }}" onsubmit="return confirm('¿Reportar esta pregunta al equipo?')">@csrf<button class="{{ $boton }}">🚩 Reportar</button></form>
             @endif
@@ -48,7 +50,7 @@
     @foreach ($respuestas as $r)
         @php $esSolucion = $hilo->solucion_id === $r->id; @endphp
         <article id="respuesta-{{ $r->id }}" class="rounded-xl p-5 shadow-sm {{ $esSolucion ? 'border-2 border-green-400 bg-green-50' : 'bg-white' }} {{ $r->oculta ? 'opacity-60' : '' }}">
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <b class="text-sm text-slate-700">{{ $r->autor->name }}</b>
                 @if ($esEquipo($r->autor))<span class="rounded-full bg-sky-100 px-2 py-0.5 text-sky-700">Equipo docente</span>@endif
                 · {{ \App\Support\Tiempo::hace($r->created_at) }}
@@ -63,7 +65,7 @@
                 @endif
                 @if ($r->user_id !== $yo->id && ! $r->oculta)
                     @if ($yaReporto('respuesta', $r->id))
-                        <span class="text-xs text-slate-400">🚩 Ya reportaste esta respuesta</span>
+                        <span class="text-xs text-slate-500">🚩 Ya reportaste esta respuesta</span>
                     @else
                         <form method="POST" action="{{ route('foro.respuesta.reportar', $r) }}" onsubmit="return confirm('¿Reportar esta respuesta al equipo?')">@csrf<button class="{{ $boton }}">🚩 Reportar</button></form>
                     @endif
@@ -90,7 +92,7 @@
             <label class="mb-1 block text-sm font-semibold" for="cuerpo">Tu respuesta</label>
             <textarea id="cuerpo" name="cuerpo" rows="5" maxlength="5000" required class="w-full rounded-lg border border-slate-300 px-3 py-2">{{ old('cuerpo') }}</textarea>
             @error('cuerpo')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
-            <button class="mt-3 rounded-lg bg-sky-500 px-5 py-2.5 font-semibold text-white hover:bg-sky-600">Responder</button>
+            <button class="mt-3 rounded-lg bg-sky-700 px-5 py-2.5 font-semibold text-white hover:bg-sky-800">Responder</button>
         </form>
     @endif
 </div>

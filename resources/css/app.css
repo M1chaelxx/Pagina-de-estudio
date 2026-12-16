@@ -39,3 +39,21 @@ details.faq[open] summary .mas { transform: rotate(45deg); }
   .di > span { animation: none; }
   #mascota { display: none; }
 }
+
+
+/* ---------- Accesibilidad y pantallas chicas ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #0369a1; outline-offset: 2px; border-radius: 4px;
+}
+main:focus { outline: none; }
+
+/* En el celular se quitan los adornos flotantes: tapan el texto. */
+@media (max-width: 767px) { .deco, #mascota { display: none !important; } }
+
+/* Áreas táctiles de al menos 44 px en pantallas táctiles. */
+@media (pointer: coarse) {
+  footer a, a.miga { display: inline-block; padding-block: .75rem; }
+  input[type=checkbox] { width: 1.4rem; height: 1.4rem; }
+  label:has(input[type=checkbox]) { padding-block: .5rem; }
+  #menu-movil a, #menu-movil button { display: block; padding-block: .8rem; }
+}

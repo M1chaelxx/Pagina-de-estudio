@@ -50,13 +50,15 @@ class PublicacionTest extends TestCase
         $this->getJson('/salud')->assertStatus(503)->assertExactJson(['estado' => 'error']);
     }
 
-    public function test_robots_oculta_las_zonas_privadas(): void
+    public function test_robots_oculta_las_zonas_privadas_y_anuncia_el_mapa_del_sitio(): void
     {
-        $robots = file_get_contents(public_path('robots.txt'));
+        config(['app.url' => 'https://tudominio.com.ar']);
+        $robots = $this->get('/robots.txt')->assertOk()->getContent();
 
         foreach (['/admin', '/panel', '/suscripcion', '/documentos', '/foro', '/webhooks'] as $ruta) {
             $this->assertStringContainsString("Disallow: {$ruta}", $robots);
         }
+        $this->assertStringContainsString('Sitemap: https://tudominio.com.ar/sitemap.xml', $robots);
     }
 
     // ---------- Primer administrador ----------

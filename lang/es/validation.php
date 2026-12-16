@@ -37,6 +37,9 @@ return [
         'symbols' => ':Attribute debe contener al menos un símbolo.',
         'uncompromised' => ':Attribute apareció en una filtración de datos. Elige otra.',
     ],
+    'custom' => [
+        'email' => ['unique' => 'Ese correo ya tiene una cuenta. Puedes ingresar o recuperar tu contraseña.'],
+    ],
     'attributes' => [
         'name' => 'nombre',
         'email' => 'correo electrónico',

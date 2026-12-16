@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('descripcion', 'Mira clases gratuitas de muestra, sin crear cuenta.')
 @section('titulo', 'Clases gratis · '.config('app.name'))
 @section('contenido')
 <h1 class="text-3xl font-bold">Clases gratis</h1>
@@ -18,9 +19,9 @@
             </a>
         @endforeach
     </div>
-    <div class="rv mt-10 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 p-8 text-center text-white">
+    <div class="rv mt-10 rounded-2xl bg-gradient-to-r from-sky-700 to-indigo-700 p-8 text-center text-white">
         <h2 class="text-2xl font-bold">¿Te gustó? Accede a todo</h2>
-        <a href="{{ route('registro') }}" class="mt-4 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-sky-600">Empezar {{ config('estudio.dias_de_prueba') }} días gratis</a>
+        <a href="{{ route('registro') }}" class="mt-4 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-sky-700">Empezar {{ config('estudio.dias_de_prueba') }} días gratis</a>
     </div>
 @endif
 @endsection

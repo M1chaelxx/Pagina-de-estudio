@@ -38,6 +38,7 @@ class ComprobarSeguridad extends Command
         $this->revisar('Firma de avisos de Mercado Pago', filled(config('estudio.mercadopago.webhook_secret')), 'Falta MERCADOPAGO_WEBHOOK_SECRET: sin eso cualquiera podría simular un pago.');
         $this->revisar('Credenciales de Mercado Pago', filled(config('estudio.mercadopago.access_token')), 'Falta MERCADOPAGO_ACCESS_TOKEN.', aviso: true);
         $this->revisar('Captcha (Turnstile) activo', filled(config('estudio.turnstile.site_key')) && filled(config('estudio.turnstile.secret_key')), 'Sin captcha, los robots pueden crear cuentas y mandar mensajes (TURNSTILE_SITE_KEY y TURNSTILE_SECRET_KEY).', aviso: true);
+        $this->revisar('qpdf instalado (PDF de Word con marca de agua)', filled(config('estudio.qpdf')), 'Sin qpdf, muchos PDF hechos con Word no se pueden estampar y los alumnos los descargan sin marca. En el servidor: apt install qpdf y ESTUDIO_QPDF=qpdf.', aviso: true);
         $this->revisar('Cuentas de demostración eliminadas', $this->cuentasDeDemostracion() === [], 'Siguen activas cuentas con contraseña "password": '.implode(', ', $this->cuentasDeDemostracion()));
 
         if ($this->option('auditar')) {

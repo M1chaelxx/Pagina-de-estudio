@@ -1,4 +1,6 @@
 @extends('layouts.app')
+@section('sin_decoracion', true)
+@section('noindex', true)
 @section('titulo', 'Documentos · '.config('app.name'))
 @section('contenido')
 @php($iconos = ['pdf' => '📕', 'doc' => '📘', 'docx' => '📘', 'xls' => '📗', 'xlsx' => '📗', 'ppt' => '📙', 'pptx' => '📙'])
@@ -6,8 +8,8 @@
 <p class="mb-6 mt-2 text-slate-600">Apuntes, fórmulas y resúmenes para descargar.</p>
 
 <form method="GET" class="mb-8 flex gap-2">
-    <input name="q" value="{{ $buscar }}" placeholder="🔎 Buscar documento…" class="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200">
-    <button class="rounded-lg bg-sky-500 px-4 py-2 font-semibold text-white hover:bg-sky-600">Buscar</button>
+    <input aria-label="Buscar documentos" name="q" value="{{ $buscar }}" placeholder="🔎 Buscar documento…" class="w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200">
+    <button class="rounded-lg bg-sky-700 px-4 py-2 font-semibold text-white hover:bg-sky-800">Buscar</button>
     @if ($buscar !== '')<a href="{{ route('documentos.index') }}" class="px-3 py-2 text-sm text-slate-500 hover:underline">Limpiar</a>@endif
 </form>
 
@@ -21,8 +23,8 @@
                     <b class="text-sm">{{ $doc->titulo }}</b>
                     @if ($doc->descripcion)<span class="block text-xs text-slate-500">{{ $doc->descripcion }}</span>@endif
                 </span>
-                @if ($doc->tamano)<span class="hidden text-xs text-slate-400 sm:block">{{ \Illuminate\Support\Number::fileSize($doc->tamano) }}</span>@endif
-                <span class="text-sm text-sky-600">Descargar</span>
+                @if ($doc->tamano)<span class="hidden text-xs text-slate-500 sm:block">{{ \Illuminate\Support\Number::fileSize($doc->tamano) }}</span>@endif
+                <span class="text-sm text-sky-700">Descargar</span>
             </a>
         @endforeach
     </div>

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Materia;
 use App\Models\User;
 use App\Support\Tiempo;
 use Database\Seeders\PlanSeeder;
@@ -70,5 +71,70 @@ class MejorasDeUsoTest extends TestCase
             ->assertSessionHasErrors('password');
 
         $this->assertMatchesRegularExpression('/^[A-ZÁÉÍÓÚ]/u', session('errors')->first('password'));
+    }
+
+    // ---------- Segunda ronda: diseño, accesibilidad y SEO ----------
+
+    public function test_las_paginas_publicas_traen_titulo_con_marca_descripcion_icono_y_vista_previa(): void
+    {
+        config(['app.name' => 'Mi Plataforma']);
+
+        $html = $this->get('/registro')->assertOk()->getContent();
+
+        $this->assertStringContainsString('<title>Crear cuenta · Mi Plataforma</title>', $html);
+        $this->assertStringContainsString('name="description" content="Crea tu cuenta gratis', $html);
+        $this->assertStringContainsString('rel="icon"', $html);
+        $this->assertStringContainsString('property="og:image"', $html);
+        $this->assertStringContainsString('rel="canonical"', $html);
+        $this->assertStringContainsString('Saltar al contenido', $html);
+        $this->assertFileExists(public_path('favicon.svg'));
+        $this->assertFileExists(public_path('og-image.png'));
+        $this->assertFileDoesNotExist(public_path('favicon.ico'));
+    }
+
+    public function test_las_zonas_privadas_no_se_indexan_y_las_de_estudio_no_llevan_adornos(): void
+    {
+        $this->get('/olvide-mi-clave')->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+        $this->get('/')->assertDontSee('noindex');
+
+        $alumno = $this->alumno();
+        $this->actingAs($alumno)->get('/panel')->assertSee('noindex', false)->assertDontSee('data-deco', false);
+        $this->get('/materias')->assertSee('data-deco', false);
+    }
+
+    public function test_el_mapa_del_sitio_lista_lo_publico_y_no_lo_privado(): void
+    {
+        Materia::create(['nombre' => 'Mate', 'slug' => 'mate', 'icono' => '📐', 'publicada' => true]);
+        Materia::create(['nombre' => 'Oculta', 'slug' => 'oculta', 'icono' => '📐', 'publicada' => false]);
+
+        $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=utf-8')->getContent();
+
+        $this->assertStringContainsString('/materias/mate</loc>', $xml);
+        $this->assertStringNotContainsString('oculta', $xml);
+        $this->assertStringNotContainsString('/admin', $xml);
+        $this->assertStringNotContainsString('/panel', $xml);
+    }
+
+    public function test_el_registro_explica_la_oferta_y_el_correo_repetido_se_dice_bien(): void
+    {
+        $this->get('/registro')->assertSee('días gratis')->assertSee('sin tarjeta');
+
+        $this->alumno(['email' => 'ana@mail.com']);
+        $this->post('/registro', ['name' => 'Ana', 'email' => 'ana@mail.com', 'password' => 'clave-segura-123', 'password_confirmation' => 'clave-segura-123'])
+            ->assertSessionHasErrors(['email' => 'Ese correo ya tiene una cuenta. Puedes ingresar o recuperar tu contraseña.']);
+    }
+
+    public function test_al_cerrar_sesion_se_avisa(): void
+    {
+        $this->actingAs($this->alumno())->post('/salir')->assertRedirect('/')->assertSessionHas('estado');
+    }
+
+    public function test_los_formularios_de_busqueda_tienen_etiqueta_para_lectores_de_pantalla(): void
+    {
+        Materia::create(['nombre' => 'Mate', 'slug' => 'mate', 'icono' => '📐', 'publicada' => true]);
+        $alumno = $this->alumno(['trial_hasta' => now()->addDays(3)]);
+
+        $this->actingAs($alumno)->get('/materias/mate/foro')->assertSee('aria-label="Buscar en el foro"', false)->assertSee('aria-label="Filtrar por estado"', false);
+        $this->get('/documentos')->assertSee('aria-label="Buscar documentos"', false);
     }
 }

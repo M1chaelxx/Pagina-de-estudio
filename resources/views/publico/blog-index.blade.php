@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('descripcion', 'Consejos de estudio y novedades de la plataforma.')
 @section('titulo', 'Blog · '.config('app.name'))
 @section('contenido')
 <h1 class="text-3xl font-bold">Blog y recursos</h1>
@@ -6,9 +7,9 @@
 
 @if ($categorias->isNotEmpty())
     <div class="mb-8 flex flex-wrap gap-2 text-sm">
-        <a href="{{ route('blog.index') }}" class="rounded-full px-4 py-1 {{ $categoria ? 'bg-white text-slate-600' : 'bg-sky-500 text-white' }}">Todos</a>
+        <a href="{{ route('blog.index') }}" class="rounded-full px-4 py-1 {{ $categoria ? 'bg-white text-slate-600' : 'bg-sky-700 text-white' }}">Todos</a>
         @foreach ($categorias as $cat)
-            <a href="{{ route('blog.index', ['categoria' => $cat]) }}" class="rounded-full px-4 py-1 {{ $categoria === $cat ? 'bg-sky-500 text-white' : 'bg-white text-slate-600' }}">{{ $cat }}</a>
+            <a href="{{ route('blog.index', ['categoria' => $cat]) }}" class="rounded-full px-4 py-1 {{ $categoria === $cat ? 'bg-sky-700 text-white' : 'bg-white text-slate-600' }}">{{ $cat }}</a>
         @endforeach
     </div>
 @endif
@@ -22,7 +23,7 @@
                 @if ($articulo->categoria)<span class="rounded-full bg-sky-100 px-3 py-0.5 text-xs text-sky-700">{{ $articulo->categoria }}</span>@endif
                 <h2 class="mt-3 font-semibold">{{ $articulo->titulo }}</h2>
                 @if ($articulo->extracto)<p class="mt-1 text-sm text-slate-600">{{ $articulo->extracto }}</p>@endif
-                <p class="mt-3 text-xs text-slate-400">{{ ($articulo->publicado_en ?? $articulo->created_at)->translatedFormat('d \d\e F \d\e Y') }}</p>
+                <p class="mt-3 text-xs text-slate-500">{{ ($articulo->publicado_en ?? $articulo->created_at)->translatedFormat('d \d\e F \d\e Y') }}</p>
             </a>
         @endforeach
     </div>

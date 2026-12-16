@@ -94,7 +94,14 @@ function iniciar() {
 
     const boton = document.getElementById('menu-boton');
     const menu = document.getElementById('menu-movil');
-    if (boton && menu) boton.addEventListener('click', () => menu.classList.toggle('hidden'));
+    if (boton && menu) {
+        boton.addEventListener('click', () => {
+            const abierto = menu.classList.toggle('hidden') === false;
+            boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+            boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+            boton.textContent = abierto ? '✕' : '☰';
+        });
+    }
 
     window.addEventListener('scroll', actualizar, { passive: true });
     window.addEventListener('mousemove', (e) => {

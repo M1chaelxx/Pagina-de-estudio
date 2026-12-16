@@ -45,7 +45,7 @@ class SitioPublicoTest extends TestCase
     {
         $visible = $this->materia();
         $this->materia(['nombre' => 'Borrador', 'slug' => 'borrador', 'publicada' => false]);
-        $leccion = $this->leccion($visible, ['es_gratis' => true]);
+        $leccion = $this->leccion($visible, ['es_gratis' => true, 'video_id' => '5d5bc37ffcf54c9b82e996823bffbb81']);
         Ejercicio::create(['leccion_id' => $leccion->id, 'titulo' => 'Práctica', 'publicado' => true]);
 
         $this->get('/')->assertOk()

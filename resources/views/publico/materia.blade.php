@@ -2,7 +2,7 @@
 @section('titulo', $materia->nombre.' · '.config('app.name'))
 @section('descripcion', $materia->descripcion ?: 'Clases y ejercicios de '.$materia->nombre)
 @section('contenido')
-<a href="{{ route('materias.index') }}" class="text-sm text-sky-600 hover:underline">← Todas las materias</a>
+<a href="{{ route('materias.index') }}" class="text-sm text-sky-700 hover:underline miga">← Todas las materias</a>
 <div class="mt-4 flex items-center gap-4">
     <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white text-5xl shadow-sm">{{ $materia->icono }}</div>
     <div>
@@ -40,7 +40,7 @@
                 @elseif ($leccion->es_gratis)
                     <span class="rounded-full bg-green-100 px-3 py-1 text-xs text-green-800">Gratis</span>
                 @elseif (! $tieneAcceso)
-                    <span class="text-slate-400" title="Con suscripción">🔒</span>
+                    <span class="text-slate-500" title="Con suscripción">🔒</span>
                 @endif
             </a>
         @endforeach

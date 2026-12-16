@@ -1,7 +1,8 @@
 @extends('layouts.app')
+@section('sin_decoracion', true)
 @section('titulo', $leccion->titulo.' · '.$materia->nombre)
 @section('contenido')
-<a href="{{ route('materias.show', $materia->slug) }}" class="text-sm text-sky-600 hover:underline">← {{ $materia->icono }} {{ $materia->nombre }}</a>
+<a href="{{ route('materias.show', $materia->slug) }}" class="text-sm text-sky-700 hover:underline">← {{ $materia->icono }} {{ $materia->nombre }}</a>
 <div class="mt-3 flex flex-wrap items-center gap-3">
     <h1 class="text-3xl font-bold">{{ $leccion->titulo }}</h1>
     @if ($leccion->es_gratis)<span class="rounded-full bg-green-100 px-3 py-1 text-xs text-green-800">Clase gratuita</span>@endif
@@ -73,8 +74,8 @@
             @else
                 <div class="flex h-80 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-600 text-center text-white shadow-lg">
                     <div class="px-6">
-                        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sky-400 text-2xl text-slate-900">▶</div>
-                        <p class="mt-3 text-sm text-slate-300">El video de esta clase estará disponible muy pronto.</p>
+                        <div class="text-4xl" aria-hidden="true">🎬</div>
+                        <p class="mt-3 text-sm text-slate-200">El video de esta clase estará disponible muy pronto.</p>
                         @if ($videoPendiente && auth()->user()?->hasAnyRole(['admin', 'profesor']))
                             <p class="mx-auto mt-3 max-w-sm rounded-lg bg-amber-100 px-3 py-2 text-xs text-amber-900">Aviso para administración: esta clase ya tiene video cargado, pero falta conectar Cloudflare Stream en el archivo <code>.env</code>. Los alumnos no ven este aviso.</p>
                         @endif
@@ -96,12 +97,12 @@
                             @foreach ($ejercicio->archivos as $n => $ruta)
                                 @auth
                                     <a href="{{ route('ejercicios.archivo', [$ejercicio, $n]) }}" class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm hover:bg-sky-50">
-                                        <span>📎 {{ $ejercicio->nombreArchivo($ruta) }}</span><span class="text-sky-600">Descargar</span>
+                                        <span>📎 {{ $ejercicio->nombreArchivo($ruta) }}</span><span class="text-sky-700">Descargar</span>
                                     </a>
                                 @else
                                     <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-500">
                                         <span>📎 {{ $ejercicio->nombreArchivo($ruta) }}</span>
-                                        <a href="{{ route('login') }}" class="text-sky-600 hover:underline">Ingresa para descargar</a>
+                                        <a href="{{ route('login') }}" class="text-sky-700 hover:underline">Ingresa para descargar</a>
                                     </div>
                                 @endauth
                             @endforeach
@@ -114,17 +115,17 @@
                 <div class="rv mt-6 flex flex-wrap items-center gap-3">
                     <form method="POST" action="{{ route('lecciones.completar', [$materia->slug, $leccion->id]) }}">
                         @csrf
-                        <button class="rounded-lg px-6 py-3 font-semibold shadow-sm {{ $completada ? 'bg-green-100 text-green-800 hover:bg-green-200' : 'bg-sky-500 text-white hover:bg-sky-600' }}">
+                        <button class="rounded-lg px-6 py-3 font-semibold shadow-sm {{ $completada ? 'bg-green-100 text-green-800 hover:bg-green-200' : 'bg-sky-700 text-white hover:bg-sky-800' }}">
                             {{ $completada ? '✓ Completada (clic para desmarcar)' : '✓ Marcar como completada' }}
                         </button>
                     </form>
                     @if ($siguiente)
-                        <a href="{{ route('lecciones.show', [$materia->slug, $siguiente->id]) }}" class="rounded-lg border border-sky-500 bg-white px-6 py-3 font-semibold text-sky-600 hover:bg-sky-50">Siguiente clase →</a>
+                        <a href="{{ route('lecciones.show', [$materia->slug, $siguiente->id]) }}" class="rounded-lg border border-sky-500 bg-white px-6 py-3 font-semibold text-sky-700 hover:bg-sky-50">Siguiente clase →</a>
                     @endif
                 </div>
             @else
                 <div class="rv mt-6 rounded-2xl bg-sky-50 p-5 text-sm text-slate-700">
-                    ¿Te gustó la clase? <a href="{{ route('registro') }}" class="font-semibold text-sky-600 hover:underline">Crea tu cuenta gratis</a> para guardar tu progreso y acceder a todas las clases.
+                    ¿Te gustó la clase? <a href="{{ route('registro') }}" class="font-semibold text-sky-700 hover:underline">Crea tu cuenta gratis</a> para guardar tu progreso y acceder a todas las clases.
                 </div>
             @endauth
         @else
@@ -138,19 +139,19 @@
                 @auth
                     @if (($acceso['tipo'] ?? null) === 'sin_verificar')
                         <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">Te enviamos un enlace a <b>{{ auth()->user()->email }}</b>. Al confirmarlo se activa tu prueba gratuita con todas las clases.</p>
-                        <a href="{{ route('verification.notice') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Confirmar mi correo</a>
+                        <a href="{{ route('verification.notice') }}" class="mt-5 inline-block rounded-lg bg-sky-700 px-6 py-3 font-semibold text-white hover:bg-sky-800">Confirmar mi correo</a>
                     @else
                         <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">
                             {{ ($acceso['tipo'] ?? null) === 'pago_pendiente' ? 'No pudimos confirmar tu último pago.' : 'Tu prueba gratuita terminó o aún no tienes un plan.' }}
                             Elige un plan para seguir con todas las clases, ejercicios y documentos.
                         </p>
-                        <a href="{{ route('suscripcion') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Ver planes y suscribirme</a>
+                        <a href="{{ route('suscripcion') }}" class="mt-5 inline-block rounded-lg bg-sky-700 px-6 py-3 font-semibold text-white hover:bg-sky-800">Ver planes y suscribirme</a>
                     @endif
                 @else
                     <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">Prueba {{ config('estudio.dias_de_prueba') }} días gratis y accede a todas las clases, ejercicios y documentos.</p>
-                    <a href="{{ route('registro') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Desbloquear todo · {{ config('estudio.dias_de_prueba') }} días gratis</a>
+                    <a href="{{ route('registro') }}" class="mt-5 inline-block rounded-lg bg-sky-700 px-6 py-3 font-semibold text-white hover:bg-sky-800">Desbloquear todo · {{ config('estudio.dias_de_prueba') }} días gratis</a>
                 @endauth
-                <p class="mt-3 text-xs text-slate-500">¿Quieres ver cómo son las clases? <a href="{{ route('clase-gratis') }}" class="text-sky-600 hover:underline">Mira las clases gratuitas</a>.</p>
+                <p class="mt-3 text-xs text-slate-500">¿Quieres ver cómo son las clases? <a href="{{ route('clase-gratis') }}" class="text-sky-700 hover:underline">Mira las clases gratuitas</a>.</p>
             </div>
         @endif
     </div>
@@ -160,12 +161,12 @@
         <div class="space-y-1 text-sm">
             @foreach ($clases as $otra)
                 <a href="{{ route('lecciones.show', [$materia->slug, $otra->id]) }}" class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-slate-50 {{ $otra->id === $leccion->id ? 'bg-sky-50 font-semibold' : '' }}">
-                    <span class="w-5 text-center text-xs text-slate-400">{{ $loop->iteration }}</span>
+                    <span class="w-5 text-center text-xs text-slate-500">{{ $loop->iteration }}</span>
                     <span class="flex-1">{{ $otra->titulo }}</span>
                     @if ($completadas->contains($otra->id))
-                        <span class="text-green-600" title="Completada">✓</span>
+                        <span class="text-green-700" title="Completada">✓</span>
                     @elseif ($otra->es_gratis)
-                        <span class="text-xs text-green-600">Gratis</span>
+                        <span class="text-xs text-green-700">Gratis</span>
                     @elseif (! $tieneAcceso)
                         <span class="text-slate-300">🔒</span>
                     @endif
@@ -178,11 +179,11 @@
                 <h2 class="mb-1 font-semibold">💬 Dudas de esta clase</h2>
                 <p class="text-xs text-slate-500">{{ $dudas }} {{ $dudas === 1 ? 'pregunta' : 'preguntas' }} en el foro.</p>
                 <div class="mt-3 flex flex-col gap-2 text-sm">
-                    @if ($dudas > 0)<a href="{{ route('foro.index', ['slug' => $materia->slug, 'leccion' => $leccion->id]) }}" class="text-sky-600 hover:underline">Ver las preguntas</a>@endif
+                    @if ($dudas > 0)<a href="{{ route('foro.index', ['slug' => $materia->slug, 'leccion' => $leccion->id]) }}" class="text-sky-700 hover:underline">Ver las preguntas</a>@endif
                     @if (auth()->user()->foro_silenciado)
                         <span class="text-xs text-slate-500">Tu cuenta solo puede leer el foro.</span>
                     @else
-                        <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccion->id]) }}" class="rounded-lg bg-sky-500 px-3 py-2 text-center font-semibold text-white hover:bg-sky-600">Hacer una pregunta</a>
+                        <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccion->id]) }}" class="rounded-lg bg-sky-700 px-3 py-2 text-center font-semibold text-white hover:bg-sky-800">Hacer una pregunta</a>
                     @endif
                 </div>
             </div>

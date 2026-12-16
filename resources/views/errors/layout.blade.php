@@ -12,7 +12,7 @@
         <p class="mt-4 text-sm font-semibold tracking-widest text-sky-500">ERROR @yield('codigo')</p>
         <h1 class="mt-2 text-3xl font-bold">@yield('titulo')</h1>
         <p class="mt-3 text-slate-600">@yield('mensaje')</p>
-        <a href="/" class="mt-8 inline-block rounded-lg bg-sky-500 px-6 py-2.5 font-semibold text-white hover:bg-sky-600">Volver al inicio</a>
+        <a href="/" class="mt-8 inline-block rounded-lg bg-sky-700 px-6 py-2.5 font-semibold text-white hover:bg-sky-800">Volver al inicio</a>
     </div>
 </body>
 </html>

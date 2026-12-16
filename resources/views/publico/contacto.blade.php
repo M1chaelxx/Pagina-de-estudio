@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('descripcion', 'Escríbenos: te respondemos a la brevedad.')
 @section('titulo', 'Contacto · '.config('app.name'))
 @section('contenido')
 <h1 class="text-3xl font-bold">Contacto</h1>
@@ -15,7 +16,7 @@
             @error('mensaje')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
         </div>
         @include('auth._captcha')
-        <button class="rounded-lg bg-sky-500 px-6 py-2.5 font-semibold text-white hover:bg-sky-600">Enviar mensaje</button>
+        <button class="rounded-lg bg-sky-700 px-6 py-2.5 font-semibold text-white hover:bg-sky-800">Enviar mensaje</button>
     </form>
     <aside class="rv rv-r space-y-4">
         @if ($whatsapp)

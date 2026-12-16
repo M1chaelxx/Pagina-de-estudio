@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('noindex', true)
 @section('titulo', 'Nueva contraseña')
 @section('contenido')
 <div class="mx-auto max-w-md rounded-2xl bg-white p-8 shadow-sm">
@@ -9,7 +10,7 @@
         @include('auth._campo', ['nombre' => 'email', 'etiqueta' => 'Correo electrónico', 'tipo' => 'email', 'auto' => 'email', 'valor' => $email])
         @include('auth._campo', ['nombre' => 'password', 'etiqueta' => 'Contraseña nueva (mínimo 8, con letras y números)', 'tipo' => 'password', 'auto' => 'new-password', 'autofocus' => true])
         @include('auth._campo', ['nombre' => 'password_confirmation', 'etiqueta' => 'Repetir contraseña', 'tipo' => 'password', 'auto' => 'new-password'])
-        <button class="w-full rounded-lg bg-sky-500 py-2.5 font-semibold text-white hover:bg-sky-600">Guardar contraseña</button>
+        <button class="w-full rounded-lg bg-sky-700 py-2.5 font-semibold text-white hover:bg-sky-800">Guardar contraseña</button>
     </form>
 </div>
 @endsection

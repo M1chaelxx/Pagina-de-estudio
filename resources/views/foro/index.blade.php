@@ -1,7 +1,9 @@
 @extends('layouts.app')
+@section('sin_decoracion', true)
+@section('noindex', true)
 @section('titulo', 'Foro de '.$materia->nombre.' · '.config('app.name'))
 @section('contenido')
-<a href="{{ route('materias.show', $materia->slug) }}" class="text-sm text-sky-600 hover:underline">← {{ $materia->icono }} {{ $materia->nombre }}</a>
+<a href="{{ route('materias.show', $materia->slug) }}" class="text-sm text-sky-700 hover:underline">← {{ $materia->icono }} {{ $materia->nombre }}</a>
 <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
     <div>
         <h1 class="text-balance text-3xl font-bold">💬 Foro de {{ $materia->nombre }}</h1>
@@ -14,19 +16,19 @@
     @if (auth()->user()->foro_silenciado)
         <span class="rounded-lg bg-amber-100 px-4 py-2 text-sm text-amber-900">Tu cuenta solo puede leer el foro.</span>
     @else
-        <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccionId]) }}" class="rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600">+ Hacer una pregunta</a>
+        <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccionId]) }}" class="rounded-lg bg-sky-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-800">+ Hacer una pregunta</a>
     @endif
 </div>
 
 <form method="GET" class="mt-6 grid gap-3 rounded-2xl bg-white p-4 shadow-sm sm:grid-cols-[1fr_auto_auto_auto]">
-    <input type="search" name="q" value="{{ $buscar }}" placeholder="Buscar en el foro…" maxlength="100" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-    <select name="estado" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    <input type="search" aria-label="Buscar en el foro" name="q" value="{{ $buscar }}" placeholder="Buscar en el foro…" maxlength="100" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    <select aria-label="Filtrar por estado" name="estado" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <option value="">Todas</option>
         <option value="sin_resolver" @selected($estado === 'sin_resolver')>Sin resolver</option>
         <option value="resueltas" @selected($estado === 'resueltas')>Resueltas</option>
         <option value="sin_respuestas" @selected($estado === 'sin_respuestas')>Sin respuestas</option>
     </select>
-    <select name="leccion" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    <select aria-label="Filtrar por clase" name="leccion" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <option value="">Todas las clases</option>
         @foreach ($lecciones as $l)<option value="{{ $l->id }}" @selected($leccionId === $l->id)>{{ \Illuminate\Support\Str::limit($l->titulo, 40) }}</option>@endforeach
     </select>
@@ -45,7 +47,7 @@
                 <b class="text-slate-800">{{ $hilo->titulo }}</b>
             </div>
             <p class="mt-1 line-clamp-2 text-sm text-slate-500">{{ \Illuminate\Support\Str::limit($hilo->cuerpo, 160) }}</p>
-            <p class="mt-2 text-xs text-slate-400">
+            <p class="mt-2 text-xs text-slate-500">
                 {{ $hilo->autor->name }} · {{ \App\Support\Tiempo::hace($hilo->ultima_actividad_en) }} ·
                 {{ $hilo->respuestas_visibles_count }} {{ $hilo->respuestas_visibles_count === 1 ? 'respuesta' : 'respuestas' }}
                 @if ($hilo->leccion) · 🎬 {{ \Illuminate\Support\Str::limit($hilo->leccion->titulo, 40) }}@endif

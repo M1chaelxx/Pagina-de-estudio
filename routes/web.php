@@ -15,6 +15,7 @@ use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PortadaController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\SaludController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\SubidaVideoController;
 use App\Http\Controllers\SuscripcionController;
@@ -23,6 +24,8 @@ use App\Http\Controllers\VideoLeccionController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Sitio público ----------
+Route::get('/robots.txt', [SeoController::class, 'robots']);
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
 Route::get('/salud', SaludController::class)->middleware('throttle:salud')->name('salud');
 Route::get('/', PortadaController::class)->name('inicio');
 Route::get('/materias', [MateriaController::class, 'index'])->name('materias.index');
