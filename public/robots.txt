@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /panel
+Disallow: /suscripcion
+Disallow: /documentos
+Disallow: /videos
+Disallow: /foro
+Disallow: /materias/*/foro
+Disallow: /verificar-correo
+Disallow: /avisos
+Disallow: /webhooks

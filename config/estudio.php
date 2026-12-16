@@ -49,6 +49,16 @@ return [
     // Dominios extra (separados por coma) con los que se puede entrar al sitio, además del de APP_URL. Solo se aplica en producción.
     'hosts_extra' => env('ESTUDIO_HOSTS_EXTRA'),
 
+    // Copias de seguridad de la base de datos (php artisan estudio:respaldar). Disco vacío = el mismo de los archivos.
+    'respaldos' => [
+        'disco' => env('ESTUDIO_RESPALDOS_DISCO'),
+        'dias' => (int) env('ESTUDIO_RESPALDOS_DIAS', 14),
+    ],
+
+    // Direcciones de los servidores intermedios (balanceador, Cloudflare...) en las que se confía para saber si la visita usa HTTPS.
+    // Vacío = ninguna. "*" = todas (solo si el servidor solo es accesible a través del intermediario).
+    'proxies' => env('TRUSTED_PROXIES'),
+
     // Programa qpdf (opcional): permite estampar PDF con compresión moderna. Vacío = no se usa. En Linux: "qpdf".
     'qpdf' => env('ESTUDIO_QPDF'),
 

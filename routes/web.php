@@ -14,6 +14,7 @@ use App\Http\Controllers\MercadoPagoWebhookController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PortadaController;
 use App\Http\Controllers\RegistroController;
+use App\Http\Controllers\SaludController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\SubidaVideoController;
 use App\Http\Controllers\SuscripcionController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\VideoLeccionController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Sitio público ----------
+Route::get('/salud', SaludController::class)->middleware('throttle:60,1')->name('salud');
 Route::get('/', PortadaController::class)->name('inicio');
 Route::get('/materias', [MateriaController::class, 'index'])->name('materias.index');
 Route::get('/materias/{slug}', [MateriaController::class, 'show'])->name('materias.show');

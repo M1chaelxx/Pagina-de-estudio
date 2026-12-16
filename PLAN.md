@@ -105,7 +105,9 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☐ Pruebas de cobro con tarjeta rechazada en Mercado Pago de prueba (hacer tú en el navegador).
 
 ## Etapa 11 – Publicación
-- ☐ Servidor, dominio, Cloudflare, HTTPS, copias de seguridad.
+- ☑ Preparado (no depende del hosting): guía `docs/PUBLICACION.md`, modelo de `.env` de producción, comando para crear el primer administrador, copias de seguridad de la base (`estudio:respaldar`, diarias), estado del sitio en `/salud`, `robots.txt`, soporte para proxies (Cloudflare).
+- ☐ Decidir nombre, dominio y hosting; después publicar siguiendo la guía.
+- ☐ Servicio de correo real (SMTP con SPF/DKIM/DMARC) y Mercado Pago de producción (con webhooks).
 
 ## Etapa 12 – Legal y operación (con contador/abogado)
 - ☐ Términos y condiciones, política de privacidad.

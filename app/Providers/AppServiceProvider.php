@@ -6,6 +6,7 @@ use App\Support\EnlacesCorreo;
 use Filament\Pages\Page;
 use Filament\Tables\Table;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Detrás de Cloudflare o de un balanceador, para que el sitio sepa que la visita llegó por HTTPS.
+        if (filled(config('estudio.proxies'))) {
+            TrustProxies::at(config('estudio.proxies') === '*' ? '*' : array_map('trim', explode(',', (string) config('estudio.proxies'))));
+        }
+
         // Tablas del panel: mismos criterios en todas.
         Table::configureUsing(fn (Table $table) => $table
             ->paginationPageOptions([10, 25, 50])
