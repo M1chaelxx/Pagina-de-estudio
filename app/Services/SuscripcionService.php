@@ -7,9 +7,14 @@ use App\Models\Pago;
 use App\Models\Plan;
 use App\Models\Suscripcion;
 use App\Models\User;
+use App\Notifications\PagoAprobado;
+use App\Notifications\PagoRechazado;
+use App\Notifications\SuscripcionCancelada;
+use Illuminate\Notifications\Notification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class SuscripcionService
 {
@@ -108,7 +113,12 @@ class SuscripcionService
             $cambios['cancelada_en'] = now();
         }
 
+        $estabaVigente = in_array($suscripcion->estado, ['activa', 'pausada'], true);
         $suscripcion->update($cambios);
+
+        if ($estabaVigente && $estado === 'cancelada') {
+            $this->avisar($suscripcion->user, new SuscripcionCancelada($suscripcion));
+        }
 
         return $suscripcion->refresh();
     }
@@ -148,7 +158,12 @@ class SuscripcionService
         $suscripcion = $this->sincronizar($suscripcion);
 
         if ($suscripcion->estado !== 'cancelada') {
+            $estabaVigente = in_array($suscripcion->estado, ['activa', 'pausada'], true);
             $suscripcion->update(['estado' => 'cancelada', 'cancelada_en' => now(), 'proximo_cobro' => null]);
+
+            if ($estabaVigente) {
+                $this->avisar($suscripcion->user, new SuscripcionCancelada($suscripcion));
+            }
         }
 
         return $suscripcion->refresh();
@@ -175,7 +190,9 @@ class SuscripcionService
             ?? $this->fecha($datos['date_created'] ?? null)
             ?? now();
 
-        return DB::transaction(function () use ($suscripcion, $datos, $estado, $fecha) {
+        $estadoAnterior = Pago::where('mp_pago_autorizado_id', (string) $datos['id'])->value('estado');
+
+        $pago = DB::transaction(function () use ($suscripcion, $datos, $estado, $fecha) {
             $pago = Pago::updateOrCreate(
                 ['mp_pago_autorizado_id' => (string) $datos['id']],
                 [
@@ -197,6 +214,31 @@ class SuscripcionService
 
             return $pago;
         });
+
+        if ($estado !== $estadoAnterior) {
+            $primero = $estado === 'aprobado' && ! Pago::where('suscripcion_id', $suscripcion->id)->where('estado', 'aprobado')->whereKeyNot($pago->id)->exists();
+            $this->avisar($suscripcion->user, match ($estado) {
+                'aprobado' => new PagoAprobado($pago->load('suscripcion.plan'), $primero),
+                'rechazado' => new PagoRechazado($pago),
+                default => null,
+            });
+        }
+
+        return $pago;
+    }
+
+    /** Un fallo al mandar el correo nunca debe romper el registro de un pago. */
+    private function avisar(?User $usuario, ?Notification $aviso): void
+    {
+        if (! $usuario || ! $aviso) {
+            return;
+        }
+
+        try {
+            $usuario->notify($aviso);
+        } catch (Throwable $e) {
+            report($e);
+        }
     }
 
     private function fecha(?string $valor): ?Carbon

@@ -17,6 +17,10 @@ class ExigirAcceso
             return $next($request);
         }
 
+        if ($usuario && $usuario->estadoAcceso()['tipo'] === 'sin_verificar') {
+            return redirect()->route('verification.notice')->with('aviso', 'Confirma tu correo para entrar a esta sección.');
+        }
+
         $aviso = $usuario && $usuario->estadoAcceso()['tipo'] === 'pago_pendiente'
             ? 'No pudimos confirmar tu último pago. Revisa tu suscripción para recuperar el acceso.'
             : 'Esta sección es para suscriptores. Tu prueba gratuita terminó o aún no tienes un plan.';

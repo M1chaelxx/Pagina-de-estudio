@@ -25,7 +25,11 @@
 @php
     $dias = ($acceso['hasta'] ?? null) ? max(0, (int) ceil(now()->diffInDays($acceso['hasta'], false))) : 0;
 @endphp
-@if ($acceso['tipo'] === 'prueba')
+@if ($acceso['tipo'] === 'sin_verificar')
+    <a href="{{ route('verification.notice') }}" class="rv mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-100 px-5 py-3 text-sm text-amber-900 hover:bg-amber-200">
+        <span>📬 Confirma tu correo para activar tu prueba gratuita y ver las clases.</span><span class="font-semibold">Confirmar →</span>
+    </a>
+@elseif ($acceso['tipo'] === 'prueba')
     <a href="{{ route('suscripcion') }}" class="rv mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sky-50 px-5 py-3 text-sm text-sky-900 hover:bg-sky-100">
         <span>🎁 Prueba gratuita: te {{ $dias === 1 ? 'queda' : 'quedan' }} <b>{{ $dias }} {{ $dias === 1 ? 'día' : 'días' }}</b>.</span><span class="font-semibold">Ver planes →</span>
     </a>
@@ -85,4 +89,14 @@
         @endforeach
     </div>
 @endif
+
+{{-- Avisos por correo --}}
+<form method="POST" action="{{ route('avisos.cambiar') }}" class="rv mt-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 text-sm shadow-sm">
+    @csrf
+    <label class="flex items-center gap-3">
+        <input type="checkbox" name="avisos_por_correo" value="1" @checked(auth()->user()->avisos_por_correo) onchange="this.form.submit()" class="h-4 w-4 rounded border-slate-300">
+        <span><b>Avisos por correo</b><span class="block text-xs text-slate-500">Clases nuevas, recordatorio de fin de prueba y respuestas en el foro. Los correos de pagos y de tu cuenta se envían siempre.</span></span>
+    </label>
+    <noscript><button class="rounded-lg bg-slate-800 px-3 py-1.5 text-white">Guardar</button></noscript>
+</form>
 @endsection

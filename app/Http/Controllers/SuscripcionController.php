@@ -26,7 +26,7 @@ class SuscripcionController extends Controller
             'actual' => $actual,
             'pagos' => $actual ? $actual->pagos()->get() : collect(),
             'planes' => Plan::activos()->get(),
-            'puedeSuscribirse' => ! in_array($acceso['tipo'], ['equipo', 'suscripcion'], true),
+            'puedeSuscribirse' => ! in_array($acceso['tipo'], ['equipo', 'suscripcion', 'sin_verificar'], true),
             'pagosHabilitados' => MercadoPago::configurado(),
             'diasDePrueba' => config('estudio.dias_de_prueba'),
         ]);

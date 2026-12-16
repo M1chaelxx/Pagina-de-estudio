@@ -15,7 +15,7 @@ class Leccion extends Model
 
     protected $table = 'lecciones';
 
-    protected $fillable = ['materia_id', 'titulo', 'descripcion', 'orden', 'video_id', 'video_archivo', 'video_nombre', 'video_tamano', 'duracion_minutos', 'es_gratis', 'publicada'];
+    protected $fillable = ['materia_id', 'titulo', 'descripcion', 'orden', 'video_id', 'video_archivo', 'video_nombre', 'video_tamano', 'duracion_minutos', 'es_gratis', 'publicada', 'aviso_enviado_en'];
 
     protected static function booted(): void
     {
@@ -31,7 +31,7 @@ class Leccion extends Model
 
     protected function casts(): array
     {
-        return ['es_gratis' => 'boolean', 'publicada' => 'boolean'];
+        return ['es_gratis' => 'boolean', 'publicada' => 'boolean', 'aviso_enviado_en' => 'datetime'];
     }
 
     public function materia(): BelongsTo

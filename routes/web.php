@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArchivoEjercicioController;
+use App\Http\Controllers\AvisosController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ClaseGratisController;
 use App\Http\Controllers\ClaveController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\SubidaVideoController;
 use App\Http\Controllers\SuscripcionController;
+use App\Http\Controllers\VerificacionCorreoController;
 use App\Http\Controllers\VideoLeccionController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +32,10 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
 Route::post('/contacto', [ContactoController::class, 'store'])->middleware('throttle:5,1')->name('contacto.enviar');
+
+// Enlaces de los correos (firmados; no necesitan sesión).
+Route::get('/verificar-correo/{id}/{hash}', [VerificacionCorreoController::class, 'verificar'])->whereNumber('id')->middleware(['signed:relative', 'throttle:20,1'])->name('verification.verify');
+Route::get('/avisos/baja/{usuario}', [AvisosController::class, 'baja'])->whereNumber('usuario')->middleware(['signed:relative', 'throttle:20,1'])->name('avisos.baja');
 
 Route::post('/webhooks/mercadopago', MercadoPagoWebhookController::class)->name('webhooks.mercadopago');
 
@@ -50,6 +56,11 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/salir', [SesionController::class, 'destroy'])->name('logout');
     Route::get('/panel', PanelController::class)->name('panel');
+    Route::post('/panel/avisos', [AvisosController::class, 'cambiar'])->name('avisos.cambiar');
+
+    // ---------- Confirmación del correo ----------
+    Route::get('/verificar-correo', [VerificacionCorreoController::class, 'aviso'])->name('verification.notice');
+    Route::post('/verificar-correo/reenviar', [VerificacionCorreoController::class, 'reenviar'])->middleware('throttle:3,1')->name('verification.send');
 
     // ---------- Zona del alumno ----------
     Route::post('/materias/{slug}/clases/{leccion}/completar', [LeccionController::class, 'completar'])->whereNumber('leccion')->name('lecciones.completar');
@@ -93,5 +104,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/suscripcion', [SuscripcionController::class, 'index'])->name('suscripcion');
     Route::post('/suscripcion/cancelar', [SuscripcionController::class, 'cancelar'])->name('suscripcion.cancelar');
     Route::get('/suscripcion/retorno', [SuscripcionController::class, 'retorno'])->name('suscripcion.retorno');
-    Route::post('/suscripcion/{plan:clave}', [SuscripcionController::class, 'suscribir'])->middleware('throttle:10,1')->name('suscripcion.suscribir');
+    Route::post('/suscripcion/{plan:clave}', [SuscripcionController::class, 'suscribir'])->middleware(['verified', 'throttle:10,1'])->name('suscripcion.suscribir');
 });

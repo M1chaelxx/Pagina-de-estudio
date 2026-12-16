@@ -42,10 +42,11 @@ class AutenticacionTest extends TestCase
             'email' => 'lucia@mail.com',
             'password' => 'clave-segura-123',
             'password_confirmation' => 'clave-segura-123',
-        ])->assertRedirect('/panel');
+        ])->assertRedirect('/verificar-correo');
 
         $usuario = User::where('email', 'lucia@mail.com')->firstOrFail();
         $this->assertTrue($usuario->hasRole('alumno'));
+        $this->assertFalse($usuario->hasVerifiedEmail());
         $this->assertAuthenticatedAs($usuario);
     }
 

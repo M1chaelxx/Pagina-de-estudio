@@ -133,7 +133,7 @@
                 <h2 class="mt-3 text-xl font-semibold">Esta clase es para suscriptores</h2>
                 @auth
                     <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">
-                        {{ ($acceso['tipo'] ?? null) === 'pago_pendiente' ? 'No pudimos confirmar tu último pago.' : 'Tu prueba gratuita terminó o aún no tienes un plan.' }}
+                        {{ match ($acceso['tipo'] ?? null) { 'pago_pendiente' => 'No pudimos confirmar tu último pago.', 'sin_verificar' => 'Falta confirmar tu correo para activar tu prueba gratuita.', default => 'Tu prueba gratuita terminó o aún no tienes un plan.' } }}
                         Elige un plan para seguir con todas las clases, ejercicios y documentos.
                     </p>
                     <a href="{{ route('suscripcion') }}" class="mt-5 inline-block rounded-lg bg-sky-500 px-6 py-3 font-semibold text-white hover:bg-sky-600">Ver planes y suscribirme</a>

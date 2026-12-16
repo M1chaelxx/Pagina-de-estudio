@@ -41,7 +41,7 @@ class Resumen extends StatsOverviewWidget
             ->groupBy(fn ($p) => $p->pagado_en->format('Y-m-d'))->map->sum('monto');
         $serie = collect(range(13, 0))->map(fn ($d) => (float) ($porDia[now()->subDays($d)->format('Y-m-d')] ?? 0))->all();
 
-        $enPrueba = User::role('alumno')->where('trial_hasta', '>', now())
+        $enPrueba = User::role('alumno')->whereNotNull('email_verified_at')->where('trial_hasta', '>', now())
             ->whereDoesntHave('suscripciones', fn ($q) => $q->where('estado', 'activa'))->count();
 
         $altas = User::role('alumno')->where('created_at', '>=', now()->subDays(6)->startOfDay())->pluck('created_at')

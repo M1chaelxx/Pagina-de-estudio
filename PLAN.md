@@ -89,7 +89,12 @@ Estado: ☐ pendiente · ◐ en curso · ☑ hecho
 - ☑ «Mi panel» del equipo muestra preguntas sin responder y reportes.
 
 ## Etapa 9 – Emails y avisos
-- ☐ Bienvenida, pago fallido, fin de prueba, nueva clase.
+- ☑ Confirmación del correo (hace de bienvenida) y la prueba gratis empieza al confirmar.
+- ☑ Correos de pagos: suscripción activa / pago recibido, pago rechazado y suscripción cancelada.
+- ☑ Recordatorio de fin de prueba (2 días antes), aviso de nueva clase (opcional al publicar) y «te respondieron en el foro».
+- ☑ Preferencia de avisos (Mi panel y enlace de baja en cada correo), diseño de correos con la marca, recuperación de contraseña en español.
+- ☑ Los enlaces de los correos usan siempre la dirección configurada (APP_URL): cierra el hallazgo de seguridad del enlace de contraseña manipulable.
+- ☐ Pendiente para el servidor (Etapa 11): servicio SMTP con SPF/DKIM/DMARC, trabajador de cola y programador. Guía: `docs/CORREOS.md`.
 
 ## Etapa 10 – Pruebas y seguridad
 - ☐ Pruebas automáticas de permisos y de cobro (modo sandbox).

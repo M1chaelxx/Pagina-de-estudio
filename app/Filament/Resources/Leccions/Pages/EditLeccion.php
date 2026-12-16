@@ -3,7 +3,9 @@
 namespace App\Filament\Resources\Leccions\Pages;
 
 use App\Filament\Resources\Leccions\LeccionResource;
+use App\Services\AvisoNuevaClase;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditLeccion extends EditRecord
@@ -15,6 +17,17 @@ class EditLeccion extends EditRecord
         return [
             DeleteAction::make(),
         ];
+    }
+
+    protected function afterSave(): void
+    {
+        if ($this->data['avisar_alumnos'] ?? false) {
+            $enviados = app(AvisoNuevaClase::class)->enviar($this->record);
+
+            if ($enviados > 0) {
+                Notification::make()->title("Aviso enviado a {$enviados} alumnos")->success()->send();
+            }
+        }
     }
 
     protected function getRedirectUrl(): ?string

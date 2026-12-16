@@ -47,6 +47,11 @@
             <span class="rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-800">No pudimos confirmar tu pago</span>
             <p class="mt-3 text-slate-600">Tu último cobro no se completó. Revisa tu medio de pago en Mercado Pago o vuelve a suscribirte para recuperar el acceso.</p>
             @break
+        @case('sin_verificar')
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-800">Falta confirmar tu correo</span>
+            <p class="mt-3 text-slate-600">Confirma tu correo para activar tu prueba gratuita y poder suscribirte.</p>
+            <a href="{{ route('verification.notice') }}" class="mt-4 inline-block rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600">Confirmar mi correo</a>
+            @break
         @default
             <span class="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-600">Sin plan</span>
             <p class="mt-3 text-slate-600">

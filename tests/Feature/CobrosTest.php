@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\Plans\Pages\EditPlan;
+use App\Filament\Widgets\Resumen;
 use App\Models\Documento;
 use App\Models\Leccion;
 use App\Models\Materia;
@@ -10,11 +11,19 @@ use App\Models\Pago;
 use App\Models\Plan;
 use App\Models\Suscripcion;
 use App\Models\User;
+use App\Notifications\PagoAprobado;
+use App\Notifications\PagoRechazado;
+use App\Notifications\SuscripcionCancelada;
 use App\Services\MercadoPago;
+use App\Services\SuscripcionService;
 use Database\Seeders\RoleSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Notifications\Events\NotificationSending;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -94,7 +103,12 @@ class CobrosTest extends TestCase
 
         $usuario = User::where('email', 'lucia@mail.com')->firstOrFail();
         $this->assertEqualsWithDelta(now()->addDays(7)->timestamp, $usuario->trial_hasta->timestamp, 10);
-        $this->assertTrue($usuario->tieneAcceso());
+
+        // La prueba se activa al confirmar el correo.
+        $this->assertFalse($usuario->tieneAcceso());
+        $this->assertSame('sin_verificar', $usuario->estadoAcceso()['tipo']);
+        $usuario->markEmailAsVerified();
+        $this->assertTrue($usuario->fresh()->tieneAcceso());
         $this->assertSame('prueba', $usuario->estadoAcceso()['tipo']);
     }
 
@@ -323,7 +337,7 @@ class CobrosTest extends TestCase
 
     public function test_si_se_cae_la_conexion_con_mercado_pago_el_sitio_responde_con_un_mensaje(): void
     {
-        Http::fake(fn () => throw new \Illuminate\Http\Client\ConnectionException('timeout'));
+        Http::fake(fn () => throw new ConnectionException('timeout'));
         $alumno = $this->sinPrueba();
         $this->suscripcion($alumno, ['estado' => 'pendiente', 'mp_preapproval_id' => 'pre-1', 'acceso_hasta' => null]);
 
@@ -342,7 +356,7 @@ class CobrosTest extends TestCase
         $largo = now()->addDays(40);
         $s = $this->suscripcion($alumno, ['acceso_hasta' => $largo]);
 
-        app(\App\Services\SuscripcionService::class)->sincronizar($s);
+        app(SuscripcionService::class)->sincronizar($s);
 
         $this->assertEqualsWithDelta($largo->timestamp, $s->fresh()->acceso_hasta->timestamp, 5);
     }
@@ -358,7 +372,7 @@ class CobrosTest extends TestCase
             $alumno = $this->sinPrueba();
             $s = $this->suscripcion($alumno, ['estado' => 'pendiente', 'acceso_hasta' => null]);
 
-            app(\App\Services\SuscripcionService::class)->sincronizar($s);
+            app(SuscripcionService::class)->sincronizar($s);
 
             $this->assertSame($local, $s->fresh()->estado, "estado {$mp}");
         }
@@ -370,7 +384,7 @@ class CobrosTest extends TestCase
         $alumno = $this->sinPrueba();
         $s = $this->suscripcion($alumno, ['estado' => 'pendiente', 'acceso_hasta' => null]);
 
-        app(\App\Services\SuscripcionService::class)->sincronizar($s);
+        app(SuscripcionService::class)->sincronizar($s);
 
         $this->assertNull($s->fresh()->acceso_hasta);
         $this->assertFalse($alumno->fresh()->tieneAcceso());
@@ -637,7 +651,7 @@ class CobrosTest extends TestCase
         $this->get('/admin/suscripciones')->assertOk()->assertSee($alumno->name);
         $this->get("/admin/suscripciones/{$s->id}")->assertOk()->assertSee($alumno->email);
         $this->get('/admin/pagos')->assertOk()->assertSee('5.990');
-        Livewire::test(\App\Filament\Widgets\Resumen::class)->assertSee('Suscripciones activas')->assertSee('Cobrado este mes')->assertSee('$5.990');
+        Livewire::test(Resumen::class)->assertSee('Suscripciones activas')->assertSee('Cobrado este mes')->assertSee('$5.990');
     }
 
     public function test_el_admin_cambia_el_precio_de_un_plan_desde_el_panel(): void
@@ -663,5 +677,92 @@ class CobrosTest extends TestCase
         $doc = Documento::create(['materia_id' => $materia->id, 'titulo' => 'Guía', 'archivo' => 'documentos/a.pdf', 'publicado' => true, 'tamano' => 1]);
 
         $this->actingAs($this->sinPrueba())->get("/documentos/{$doc->id}/descargar")->assertRedirect('/suscripcion');
+    }
+
+    // ---------- Correos de pagos ----------
+
+    public function test_un_cobro_aprobado_avisa_por_correo_una_sola_vez(): void
+    {
+        Notification::fake();
+        $this->mpFalso([
+            'api.mercadopago.com/authorized_payments/*' => Http::response(['id' => 900, 'preapproval_id' => 'pre-1', 'status' => 'processed', 'transaction_amount' => 5990, 'payment' => ['id' => 4441, 'status' => 'approved', 'date_approved' => now()->toIso8601String()]]),
+            'api.mercadopago.com/preapproval/*' => Http::response(['id' => 'pre-1', 'status' => 'authorized']),
+        ]);
+        $alumno = $this->sinPrueba();
+        $this->suscripcion($alumno, ['mp_preapproval_id' => 'pre-1']);
+
+        $url = '/webhooks/mercadopago?data.id=900&type=subscription_authorized_payment';
+        $this->postJson($url, [], $this->firmar('900'))->assertOk();
+        $this->postJson($url, [], $this->firmar('900'))->assertOk(); // el aviso repetido no duplica el correo
+
+        Notification::assertSentToTimes($alumno, PagoAprobado::class, 1);
+        Notification::assertSentTo($alumno, PagoAprobado::class, fn ($n) => $n->primero === true && str_contains($n->toMail($alumno)->subject, 'activa'));
+    }
+
+    public function test_los_cobros_siguientes_se_avisan_como_renovacion(): void
+    {
+        Notification::fake();
+        $this->mpFalso([
+            'api.mercadopago.com/authorized_payments/*' => Http::response(['id' => 902, 'preapproval_id' => 'pre-1', 'status' => 'processed', 'transaction_amount' => 5990, 'payment' => ['id' => 4443, 'status' => 'approved', 'date_approved' => now()->toIso8601String()]]),
+            'api.mercadopago.com/preapproval/*' => Http::response(['id' => 'pre-1', 'status' => 'authorized']),
+        ]);
+        $alumno = $this->sinPrueba();
+        $s = $this->suscripcion($alumno, ['mp_preapproval_id' => 'pre-1']);
+        Pago::create(['suscripcion_id' => $s->id, 'mp_pago_autorizado_id' => '800', 'monto' => 5990, 'estado' => 'aprobado', 'pagado_en' => now()->subMonth()]);
+
+        $this->postJson('/webhooks/mercadopago?data.id=902&type=subscription_authorized_payment', [], $this->firmar('902'))->assertOk();
+
+        Notification::assertSentTo($alumno, PagoAprobado::class, fn ($n) => $n->primero === false);
+    }
+
+    public function test_un_cobro_rechazado_avisa_por_correo(): void
+    {
+        Notification::fake();
+        $this->mpFalso([
+            'api.mercadopago.com/authorized_payments/*' => Http::response(['id' => 901, 'preapproval_id' => 'pre-1', 'status' => 'recycling', 'transaction_amount' => 5990, 'payment' => ['id' => 4442, 'status' => 'rejected']]),
+            'api.mercadopago.com/preapproval/*' => Http::response(['id' => 'pre-1', 'status' => 'authorized', 'next_payment_date' => now()->addDay()->toIso8601String()]),
+        ]);
+        $alumno = $this->sinPrueba();
+        $this->suscripcion($alumno, ['mp_preapproval_id' => 'pre-1']);
+
+        $url = '/webhooks/mercadopago?data.id=901&type=subscription_authorized_payment';
+        $this->postJson($url, [], $this->firmar('901'))->assertOk();
+        $this->postJson($url, [], $this->firmar('901'))->assertOk();
+
+        Notification::assertSentToTimes($alumno, PagoRechazado::class, 1);
+        Notification::assertNotSentTo($alumno, PagoAprobado::class);
+    }
+
+    public function test_cancelar_avisa_por_correo_con_la_fecha_de_acceso(): void
+    {
+        Notification::fake();
+        $this->mpFalso(['api.mercadopago.com/preapproval/*' => Http::response(['id' => 'pre-1', 'status' => 'cancelled'])]);
+        $alumno = $this->sinPrueba();
+        $this->suscripcion($alumno, ['mp_preapproval_id' => 'pre-1', 'acceso_hasta' => now()->addDays(12)]);
+
+        $this->actingAs($alumno)->post('/suscripcion/cancelar')->assertRedirect('/suscripcion');
+
+        Notification::assertSentToTimes($alumno, SuscripcionCancelada::class, 1);
+        Notification::assertSentTo($alumno, SuscripcionCancelada::class, fn ($n) => str_contains(implode(' ', $n->toMail($alumno)->introLines), 'Mantienes el acceso'));
+    }
+
+    public function test_un_fallo_al_enviar_el_correo_no_rompe_el_registro_del_pago(): void
+    {
+        $this->mpFalso([
+            'api.mercadopago.com/authorized_payments/*' => Http::response(['id' => 900, 'preapproval_id' => 'pre-1', 'status' => 'processed', 'transaction_amount' => 5990, 'payment' => ['id' => 4441, 'status' => 'approved', 'date_approved' => now()->toIso8601String()]]),
+            'api.mercadopago.com/preapproval/*' => Http::response(['id' => 'pre-1', 'status' => 'authorized']),
+        ]);
+        $intentos = 0;
+        Event::listen(NotificationSending::class, function () use (&$intentos) {
+            $intentos++;
+            throw new \RuntimeException('SMTP caído');
+        });
+        $alumno = $this->sinPrueba();
+        $this->suscripcion($alumno, ['mp_preapproval_id' => 'pre-1']);
+
+        $this->postJson('/webhooks/mercadopago?data.id=900&type=subscription_authorized_payment', [], $this->firmar('900'))->assertOk();
+
+        $this->assertSame(1, $intentos); // sí se intentó enviar
+        $this->assertDatabaseHas('pagos', ['mp_pago_autorizado_id' => '900', 'estado' => 'aprobado']);
     }
 }

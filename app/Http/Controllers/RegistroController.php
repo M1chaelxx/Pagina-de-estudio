@@ -29,9 +29,11 @@ class RegistroController extends Controller
         ]);
         $usuario->assignRole('alumno');
 
+        $usuario->sendEmailVerificationNotification();
+
         Auth::login($usuario);
         $request->session()->regenerate();
 
-        return redirect()->route('panel');
+        return redirect()->route('verification.notice');
     }
 }

@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\VerificarCorreo;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,9 +16,9 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'password', 'trial_hasta', 'acceso_cortesia_hasta', 'foro_silenciado'])]
+#[Fillable(['name', 'email', 'password', 'trial_hasta', 'acceso_cortesia_hasta', 'foro_silenciado', 'avisos_por_correo'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
@@ -35,7 +36,7 @@ class User extends Authenticatable implements FilamentUser
     /**
      * Cómo tiene acceso al contenido completo (clases de pago, ejercicios y documentos).
      *
-     * tipo: equipo (admin/profesor), suscripcion, cancelada (pagada hasta una fecha), cortesia,
+     * tipo: equipo (admin/profesor), sin_verificar (correo sin confirmar), suscripcion, cancelada (pagada hasta una fecha), cortesia,
      *       prueba, pago_pendiente (suscripción sin pago vigente) o sin_acceso.
      *
      * @return array{tipo: string, activo: bool, hasta: ?Carbon, suscripcion: ?Suscripcion}
@@ -52,6 +53,11 @@ class User extends Authenticatable implements FilamentUser
 
         if (! $this->hasRole('alumno')) {
             return $resultado('sin_acceso', false);
+        }
+
+        // Sin correo confirmado no hay acceso (ni prueba): evita cuentas falsas para repetir la prueba.
+        if (! $this->hasVerifiedEmail()) {
+            return $resultado('sin_verificar', false);
         }
 
         $suscripcion = $this->suscripciones()
@@ -85,6 +91,17 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Materia::class, 'profesor_id');
     }
 
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerificarCorreo);
+    }
+
+    /** ¿Se le pueden mandar avisos no imprescindibles (novedades, recordatorios, foro)? */
+    public function aceptaAvisos(): bool
+    {
+        return $this->avisos_por_correo && $this->hasVerifiedEmail();
+    }
+
     /** El admin modera todo el foro; el profesor, el de sus materias. */
     public function puedeModerarForo(Materia $materia): bool
     {
@@ -110,6 +127,8 @@ class User extends Authenticatable implements FilamentUser
             'acceso_cortesia_hasta' => 'datetime',
             'password' => 'hashed',
             'foro_silenciado' => 'boolean',
+            'avisos_por_correo' => 'boolean',
+            'aviso_fin_prueba_en' => 'datetime',
         ];
     }
 }

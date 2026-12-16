@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Leccions\Schemas;
 
 use App\Filament\Forms\Components\SubidaDeVideo;
+use App\Models\Leccion;
 use App\Support\VideoStream;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
@@ -34,6 +35,14 @@ class LeccionForm
                 Hidden::make('video_tamano'),
                 Toggle::make('es_gratis')->label('Clase gratuita de muestra')->inline(false),
                 Toggle::make('publicada')->label('Publicada (visible para los alumnos)')->inline(false),
+                Toggle::make('avisar_alumnos')
+                    ->label('Avisar a los alumnos por correo')
+                    ->helperText('Se envía una sola vez, cuando la clase queda publicada. Solo lo reciben los alumnos con acceso que aceptan avisos.')
+                    ->default(true)
+                    ->dehydrated(false)
+                    ->visible(fn (?Leccion $record) => $record?->aviso_enviado_en === null)
+                    ->columnSpanFull()
+                    ->inline(false),
             ]),
             Section::make('Cloudflare Stream (opcional)')->columnSpanFull()->collapsed()->schema([
                 TextInput::make('video_id')

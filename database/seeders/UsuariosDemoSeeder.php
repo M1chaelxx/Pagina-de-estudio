@@ -22,7 +22,7 @@ class UsuariosDemoSeeder extends Seeder
         foreach ($usuarios as [$nombre, $email, $rol]) {
             $usuario = User::firstOrCreate(
                 ['email' => $email],
-                ['name' => $nombre, 'password' => 'password'],
+                ['name' => $nombre, 'password' => 'password', 'email_verified_at' => now()],
             );
             $usuario->syncRoles([$rol]);
         }

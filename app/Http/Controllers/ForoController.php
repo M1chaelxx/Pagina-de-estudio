@@ -6,6 +6,7 @@ use App\Models\ForoReporte;
 use App\Models\Hilo;
 use App\Models\Materia;
 use App\Models\Respuesta;
+use App\Notifications\RespuestaEnForo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -124,6 +125,13 @@ class ForoController extends Controller
 
         $respuesta = $hilo->respuestas()->create(['user_id' => $request->user()->id, 'cuerpo' => trim($datos['cuerpo'])]);
         $hilo->forceFill(['ultima_actividad_en' => now()])->save();
+
+        // Se le avisa por correo a quien preguntó (si no es la misma persona y acepta avisos).
+        $autor = $hilo->autor;
+
+        if ($autor && $autor->id !== $request->user()->id && $autor->aceptaAvisos() && ! $hilo->oculto) {
+            $autor->notify(new RespuestaEnForo($respuesta->setRelation('hilo', $hilo->load('materia'))->setRelation('autor', $request->user())));
+        }
 
         return redirect(route('foro.hilo', [$materia->slug, $hilo]).'#respuesta-'.$respuesta->id)->with('estado', 'Tu respuesta quedó publicada.');
     }
