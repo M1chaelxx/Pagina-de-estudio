@@ -23,7 +23,7 @@ class LeccionsTable
                 TextColumn::make('materia.nombre')->label('Materia')->searchable()->sortable(),
                 TextColumn::make('orden')->label('N.º')->sortable(),
                 TextColumn::make('titulo')->label('Título')->searchable(),
-                TextColumn::make('duracion_minutos')->label('Minutos')->placeholder('—'),
+                TextColumn::make('duracion_minutos')->label('Minutos')->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('ejercicios_count')->label('Ejercicios')->counts('ejercicios'),
                 IconColumn::make('video')->label('Video')->boolean()
                     ->state(fn ($record) => filled($record->video_archivo) || filled($record->video_id))
@@ -40,7 +40,7 @@ class LeccionsTable
                 Filter::make('sin_video')->label('Sin video')->query(fn (Builder $query) => $query->sinVideo()),
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()->iconButton(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -15,7 +15,7 @@
                 </div>
                 <x-filament::button type="button" color="danger" size="sm" outlined x-on:click="quitar()">Quitar video</x-filament::button>
             </div>
-            <p style="{{ $nota }}">Para cambiarlo, quita este video y sube otro. Los cambios se aplican al pulsar «Guardar».</p>
+            <p style="{{ $nota }}">Para cambiarlo, quita este video y sube otro. Los cambios se aplican cuando guardas el formulario.</p>
         @else
             <div x-show="estado !== 'subiendo'">
                 <input type="file" x-ref="archivo" accept="video/mp4,video/webm,.mp4,.webm" x-on:change="elegir($event)" style="{{ $caja }}width:100%;cursor:pointer;">
@@ -31,10 +31,10 @@
                 <span x-text="`Subiendo… ${progreso}%` + (partes ? ` (parte ${parteActual} de ${partes})` : '')"></span>
                 <x-filament::button type="button" color="gray" size="xs" x-on:click="cancelar()">Cancelar</x-filament::button>
             </div>
-            <p style="font-size:.75rem;color:#b45309;margin-top:.5rem;">No cierres ni recargues esta página hasta que termine. Cuando llegue a 100 % pulsa «Guardar».</p>
+            <p style="font-size:.75rem;color:#b45309;margin-top:.5rem;">No cierres ni recargues esta página hasta que termine. Cuando llegue a 100 %, guarda el formulario.</p>
         </div>
 
-        <p x-show="estado === 'listo'" x-cloak style="display:none;border-radius:.5rem;background:#dcfce7;color:#166534;padding:.5rem .75rem;font-size:.875rem;">✅ Video subido. Pulsa «Guardar» para dejarlo asociado a la clase.</p>
+        <p x-show="estado === 'listo'" x-cloak style="display:none;border-radius:.5rem;background:#dcfce7;color:#166534;padding:.5rem .75rem;font-size:.875rem;">✅ Video subido. Guarda el formulario (botón Crear o Guardar cambios) para dejarlo asociado a la clase. Mientras la clase esté en borrador, los alumnos no la ven.</p>
         <p x-show="error" x-cloak x-text="error" style="display:none;border-radius:.5rem;background:#fee2e2;color:#991b1b;padding:.5rem .75rem;font-size:.875rem;"></p>
     </div>
 </x-dynamic-component>

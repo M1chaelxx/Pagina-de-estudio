@@ -8,6 +8,19 @@ use App\Notifications\NuevaClase;
 
 class AvisoNuevaClase
 {
+    /** Cuántos alumnos recibirían hoy el aviso de una clase nueva. */
+    public static function destinatarios(): int
+    {
+        $total = 0;
+
+        User::role('alumno')->whereNotNull('email_verified_at')->where('avisos_por_correo', true)
+            ->chunkById(200, function ($alumnos) use (&$total) {
+                $total += $alumnos->filter(fn (User $alumno) => $alumno->tieneAcceso())->count();
+            });
+
+        return $total;
+    }
+
     /** Avisa por correo de una clase recién publicada. Solo una vez por clase. Devuelve a cuántos alumnos se les avisó. */
     public function enviar(Leccion $leccion): int
     {

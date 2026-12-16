@@ -15,7 +15,10 @@ class EditLeccion extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->modalHeading('¿Borrar esta lección?')
+                ->modalDescription(fn ($record) => 'Se borrarán también sus '.$record->ejercicios()->count().' ejercicios y su video. No se puede deshacer.')
+                ->modalSubmitActionLabel('Sí, borrar'),
         ];
     }
 

@@ -43,7 +43,7 @@
                         }
                         let detalle = '';
                         try { detalle = JSON.parse(xhr.responseText).mensaje || ''; } catch (e) {}
-                        rechazar(new Error(detalle || 'La nube rechazó el envío (error ' + xhr.status + ').'));
+                        rechazar(new Error(detalle || (xhr.status === 413 ? 'El video es demasiado grande para subirse de esta forma. Pide a quien administra el servidor que suba los límites de subida de PHP (ver docs/VIDEOS.md).' : xhr.status === 403 ? 'La nube no aceptó el envío (permiso denegado). Revisa las claves de R2 y la regla CORS del bucket (ver docs/VIDEOS.md).' : 'No se pudo subir el video (error ' + xhr.status + '). Inténtalo de nuevo.')));
                     };
                     xhr.onerror = () => rechazar(new Error('No se pudo conectar. Revisa tu internet y la regla CORS del bucket de R2 (ver docs/VIDEOS.md).'));
                     xhr.onabort = () => rechazar(new Error('cancelado'));

@@ -58,9 +58,9 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Contenido'),
                 NavigationGroup::make('Foro'),
-                NavigationGroup::make('Cobros')->collapsed(),
-                NavigationGroup::make('Sitio')->collapsed(),
-                NavigationGroup::make('Usuarios')->collapsed(),
+                NavigationGroup::make('Cobros'),
+                NavigationGroup::make('Sitio'),
+                NavigationGroup::make('Usuarios'),
             ])
             ->userMenuItems([
                 Action::make('sitio')

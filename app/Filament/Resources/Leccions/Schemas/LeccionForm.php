@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Leccions\Schemas;
 
 use App\Filament\Forms\Components\SubidaDeVideo;
 use App\Models\Leccion;
+use App\Services\AvisoNuevaClase;
 use App\Support\VideoStream;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
@@ -11,6 +12,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -34,13 +36,14 @@ class LeccionForm
                 Hidden::make('video_nombre'),
                 Hidden::make('video_tamano'),
                 Toggle::make('es_gratis')->label('Clase gratuita de muestra')->inline(false),
-                Toggle::make('publicada')->label('Publicada (visible para los alumnos)')->inline(false),
+                Toggle::make('publicada')->label('Publicada (visible para los alumnos)')->inline(false)->live(),
                 Toggle::make('avisar_alumnos')
-                    ->label('Avisar a los alumnos por correo')
-                    ->helperText('Se envía una sola vez, cuando la clase queda publicada. Solo lo reciben los alumnos con acceso que aceptan avisos.')
-                    ->default(true)
+                    ->label(fn () => 'Avisar por correo a '.AvisoNuevaClase::destinatarios().' alumnos')
+                    ->helperText(fn (Get $get) => 'Se envía una sola vez, ahora, al guardar.'.(blank($get('video_archivo')) && blank($get('video_id')) ? ' Ojo: esta clase todavía no tiene video.' : ''))
+                    ->default(false)
                     ->dehydrated(false)
-                    ->visible(fn (?Leccion $record) => $record?->aviso_enviado_en === null)
+                    ->live()
+                    ->visible(fn (Get $get, ?Leccion $record) => (bool) $get('publicada') && $record?->aviso_enviado_en === null)
                     ->columnSpanFull()
                     ->inline(false),
             ]),

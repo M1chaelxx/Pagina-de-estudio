@@ -7,7 +7,11 @@
         <h1 class="text-balance text-3xl font-bold">💬 Foro de {{ $materia->nombre }}</h1>
         <p class="mt-1 text-sm text-slate-500">Haz tus preguntas y ayuda a tus compañeros. El equipo docente responde y modera.</p>
     </div>
-    <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccionId]) }}" class="rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600">+ Hacer una pregunta</a>
+    @if (auth()->user()->foro_silenciado)
+        <span class="rounded-lg bg-amber-100 px-4 py-2 text-sm text-amber-900">Tu cuenta solo puede leer el foro.</span>
+    @else
+        <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccionId]) }}" class="rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-600">+ Hacer una pregunta</a>
+    @endif
 </div>
 
 <form method="GET" class="mt-6 grid gap-3 rounded-2xl bg-white p-4 shadow-sm sm:grid-cols-[1fr_auto_auto_auto]">

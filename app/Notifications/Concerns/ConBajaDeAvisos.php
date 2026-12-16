@@ -15,7 +15,7 @@ trait ConBajaDeAvisos
         $baja = e(EnlacesCorreo::bajaDeAvisos($notifiable->getKey()));
 
         return $mensaje->salutation(new HtmlString(
-            "Saludos, equipo de {$nombre}<br><br>"
+            "Saludos, equipo de {$nombre}\n\n<br><br>"
             ."<span style=\"font-size:12px;color:#94a3b8;\">Recibes este aviso porque tienes una cuenta en {$nombre}. "
             ."<a href=\"{$baja}\" style=\"color:#94a3b8;\">Dejar de recibir avisos</a>.</span>"
         ));

@@ -7,12 +7,13 @@ use App\Models\ForoReporte;
 use App\Models\Hilo;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
@@ -39,6 +40,11 @@ class HiloResource extends Resource
     protected static ?string $pluralModelLabel = 'preguntas del foro';
 
     protected static ?string $slug = 'foro/preguntas';
+
+    public static function getTitleCasePluralModelLabel(): string
+    {
+        return 'Preguntas del foro';
+    }
 
     public static function getNavigationLabel(): string
     {
@@ -77,12 +83,16 @@ class HiloResource extends Resource
                 TextColumn::make('materia.nombre')->label('Materia')->sortable(),
                 TextColumn::make('autor.name')->label('Autor')->searchable(),
                 TextColumn::make('respuestas_count')->label('Resp.')->sortable(),
+                TextColumn::make('estado')->label('Estado')->badge()
+                    ->state(fn (Hilo $record) => array_values(array_filter([
+                        $record->oculto ? 'Oculta' : null,
+                        $record->fijado ? 'Fijada' : null,
+                        $record->cerrado ? 'Cerrada' : null,
+                        $record->estaResuelto() ? 'Resuelta' : null,
+                    ])))
+                    ->color(fn (string $state) => ['Oculta' => 'danger', 'Fijada' => 'warning', 'Cerrada' => 'gray', 'Resuelta' => 'success'][$state] ?? 'gray'),
                 TextColumn::make('reportes')->label('Reportes')->badge()->color(fn ($state) => $state > 0 ? 'danger' : 'gray')->sortable(),
-                IconColumn::make('solucion_id')->label('Resuelta')->boolean()->state(fn (Hilo $record) => $record->estaResuelto()),
-                IconColumn::make('fijado')->label('Fijada')->boolean(),
-                IconColumn::make('cerrado')->label('Cerrada')->boolean(),
-                IconColumn::make('oculto')->label('Oculta')->boolean(),
-                TextColumn::make('created_at')->label('Creada')->dateTime('d/m/Y H:i')->sortable(),
+                TextColumn::make('created_at')->label('Creada')->dateTime('d/m/Y H:i')->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('materia_id')->label('Materia')->relationship('materia', 'nombre', fn (Builder $query) => $query->gestionablePor(auth()->user())),
@@ -92,25 +102,37 @@ class HiloResource extends Resource
                 TernaryFilter::make('cerrado')->label('Cerradas'),
             ])
             ->recordActions([
-                Action::make('ver')->label('Ver en el sitio')->icon('heroicon-o-arrow-top-right-on-square')
-                    ->url(fn (Hilo $record) => route('foro.hilo', [$record->materia->slug, $record]))->openUrlInNewTab(),
-                Action::make('fijar')->label(fn (Hilo $record) => $record->fijado ? 'Desfijar' : 'Fijar')->icon('heroicon-o-bookmark')
-                    ->action(fn (Hilo $record) => $record->update(['fijado' => ! $record->fijado])),
-                Action::make('cerrar')->label(fn (Hilo $record) => $record->cerrado ? 'Reabrir' : 'Cerrar')->icon('heroicon-o-lock-closed')
-                    ->action(fn (Hilo $record) => $record->update(['cerrado' => ! $record->cerrado])),
-                Action::make('ocultar')->label(fn (Hilo $record) => $record->oculto ? 'Mostrar' : 'Ocultar')->icon('heroicon-o-eye-slash')
-                    ->action(function (Hilo $record) {
-                        $record->update(['oculto' => ! $record->oculto, 'reportes' => 0]);
-                        ForoReporte::where('tipo', 'hilo')->where('objetivo_id', $record->id)->delete();
-                    }),
-                Action::make('descartar')->label('Descartar reportes')->icon('heroicon-o-check')
-                    ->visible(fn (Hilo $record) => $record->reportes > 0)
-                    ->requiresConfirmation()
-                    ->action(function (Hilo $record) {
-                        $record->update(['reportes' => 0]);
-                        ForoReporte::where('tipo', 'hilo')->where('objetivo_id', $record->id)->delete();
-                    }),
-                DeleteAction::make(),
+                ActionGroup::make([
+                    Action::make('ver')->label('Ver en el sitio')->icon('heroicon-o-arrow-top-right-on-square')
+                        ->url(fn (Hilo $record) => route('foro.hilo', [$record->materia->slug, $record]))->openUrlInNewTab(),
+                    Action::make('fijar')->label(fn (Hilo $record) => $record->fijado ? 'Desfijar' : 'Fijar')->icon('heroicon-o-bookmark')
+                        ->action(function (Hilo $record) {
+                            $record->update(['fijado' => ! $record->fijado]);
+                            Notification::make()->title($record->fijado ? 'Pregunta fijada arriba del foro' : 'Pregunta desfijada')->success()->send();
+                        }),
+                    Action::make('cerrar')->label(fn (Hilo $record) => $record->cerrado ? 'Reabrir' : 'Cerrar')->icon('heroicon-o-lock-closed')
+                        ->action(function (Hilo $record) {
+                            $record->update(['cerrado' => ! $record->cerrado]);
+                            Notification::make()->title($record->cerrado ? 'Pregunta cerrada: ya no admite respuestas' : 'Pregunta reabierta')->success()->send();
+                        }),
+                    Action::make('ocultar')->label(fn (Hilo $record) => $record->oculto ? 'Mostrar' : 'Ocultar')->icon('heroicon-o-eye-slash')
+                        ->action(function (Hilo $record) {
+                            $record->update(['oculto' => ! $record->oculto, 'reportes' => 0]);
+                            ForoReporte::where('tipo', 'hilo')->where('objetivo_id', $record->id)->delete();
+                            Notification::make()->title($record->oculto ? 'Pregunta oculta para los alumnos' : 'Pregunta visible de nuevo')->success()->send();
+                        }),
+                    Action::make('descartar')->label('Descartar reportes')->icon('heroicon-o-check')
+                        ->visible(fn (Hilo $record) => $record->reportes > 0)
+                        ->requiresConfirmation()
+                        ->action(function (Hilo $record) {
+                            $record->update(['reportes' => 0]);
+                            ForoReporte::where('tipo', 'hilo')->where('objetivo_id', $record->id)->delete();
+                        }),
+                    DeleteAction::make()
+                        ->modalHeading('¿Borrar esta pregunta?')
+                        ->modalDescription(fn (Hilo $record) => 'Se borrarán también sus '.$record->respuestas()->count().' respuestas. No se puede deshacer.')
+                        ->modalSubmitActionLabel('Sí, borrar'),
+                ]),
             ])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }

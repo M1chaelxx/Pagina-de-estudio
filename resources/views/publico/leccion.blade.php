@@ -179,7 +179,11 @@
                 <p class="text-xs text-slate-500">{{ $dudas }} {{ $dudas === 1 ? 'pregunta' : 'preguntas' }} en el foro.</p>
                 <div class="mt-3 flex flex-col gap-2 text-sm">
                     @if ($dudas > 0)<a href="{{ route('foro.index', ['slug' => $materia->slug, 'leccion' => $leccion->id]) }}" class="text-sky-600 hover:underline">Ver las preguntas</a>@endif
-                    <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccion->id]) }}" class="rounded-lg bg-sky-500 px-3 py-2 text-center font-semibold text-white hover:bg-sky-600">Hacer una pregunta</a>
+                    @if (auth()->user()->foro_silenciado)
+                        <span class="text-xs text-slate-500">Tu cuenta solo puede leer el foro.</span>
+                    @else
+                        <a href="{{ route('foro.crear', ['slug' => $materia->slug, 'leccion' => $leccion->id]) }}" class="rounded-lg bg-sky-500 px-3 py-2 text-center font-semibold text-white hover:bg-sky-600">Hacer una pregunta</a>
+                    @endif
                 </div>
             </div>
         @endif

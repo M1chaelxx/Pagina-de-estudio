@@ -17,7 +17,7 @@ class EjerciciosTable
         return $table
             ->defaultSort('orden')
             ->columns([
-                TextColumn::make('leccion.materia.nombre')->label('Materia'),
+                TextColumn::make('leccion.materia.nombre')->label('Materia')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('leccion.titulo')->label('Lección')->searchable(),
                 TextColumn::make('titulo')->label('Ejercicio')->searchable(),
                 TextColumn::make('dificultad')
@@ -33,7 +33,7 @@ class EjerciciosTable
                     ->options(['facil' => 'Fácil', 'media' => 'Media', 'dificil' => 'Difícil']),
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()->iconButton(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

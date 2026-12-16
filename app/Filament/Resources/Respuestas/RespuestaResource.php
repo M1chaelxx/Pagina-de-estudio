@@ -7,9 +7,11 @@ use App\Models\ForoReporte;
 use App\Models\Respuesta;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -35,6 +37,11 @@ class RespuestaResource extends Resource
     protected static ?string $pluralModelLabel = 'respuestas del foro';
 
     protected static ?string $slug = 'foro/respuestas';
+
+    public static function getTitleCasePluralModelLabel(): string
+    {
+        return 'Respuestas del foro';
+    }
 
     public static function getNavigationLabel(): string
     {
@@ -82,25 +89,29 @@ class RespuestaResource extends Resource
                 TernaryFilter::make('oculta')->label('Ocultas'),
             ])
             ->recordActions([
-                Action::make('ver')->label('Ver en el sitio')->icon('heroicon-o-arrow-top-right-on-square')
-                    ->url(fn (Respuesta $record) => route('foro.hilo', [$record->hilo->materia->slug, $record->hilo]).'#respuesta-'.$record->id)->openUrlInNewTab(),
-                Action::make('ocultar')->label(fn (Respuesta $record) => $record->oculta ? 'Mostrar' : 'Ocultar')->icon('heroicon-o-eye-slash')
-                    ->action(function (Respuesta $record) {
-                        $record->update(['oculta' => ! $record->oculta, 'reportes' => 0]);
-                        ForoReporte::where('tipo', 'respuesta')->where('objetivo_id', $record->id)->delete();
+                ActionGroup::make([
+                    Action::make('ver')->label('Ver en el sitio')->icon('heroicon-o-arrow-top-right-on-square')
+                        ->url(fn (Respuesta $record) => route('foro.hilo', [$record->hilo->materia->slug, $record->hilo]).'#respuesta-'.$record->id)->openUrlInNewTab(),
+                    Action::make('ocultar')->label(fn (Respuesta $record) => $record->oculta ? 'Mostrar' : 'Ocultar')->icon('heroicon-o-eye-slash')
+                        ->action(function (Respuesta $record) {
+                            $record->update(['oculta' => ! $record->oculta, 'reportes' => 0]);
+                            ForoReporte::where('tipo', 'respuesta')->where('objetivo_id', $record->id)->delete();
 
-                        if ($record->oculta && $record->hilo->solucion_id === $record->id) {
-                            $record->hilo->update(['solucion_id' => null, 'resuelto_en' => null]);
-                        }
-                    }),
-                Action::make('descartar')->label('Descartar reportes')->icon('heroicon-o-check')
-                    ->visible(fn (Respuesta $record) => $record->reportes > 0)
-                    ->requiresConfirmation()
-                    ->action(function (Respuesta $record) {
-                        $record->update(['reportes' => 0]);
-                        ForoReporte::where('tipo', 'respuesta')->where('objetivo_id', $record->id)->delete();
-                    }),
-                DeleteAction::make(),
+                            if ($record->oculta && $record->hilo->solucion_id === $record->id) {
+                                $record->hilo->update(['solucion_id' => null, 'resuelto_en' => null]);
+                            }
+
+                            Notification::make()->title($record->oculta ? 'Respuesta oculta para los alumnos' : 'Respuesta visible de nuevo')->success()->send();
+                        }),
+                    Action::make('descartar')->label('Descartar reportes')->icon('heroicon-o-check')
+                        ->visible(fn (Respuesta $record) => $record->reportes > 0)
+                        ->requiresConfirmation()
+                        ->action(function (Respuesta $record) {
+                            $record->update(['reportes' => 0]);
+                            ForoReporte::where('tipo', 'respuesta')->where('objetivo_id', $record->id)->delete();
+                        }),
+                    DeleteAction::make()->modalHeading('¿Borrar esta respuesta?')->modalSubmitActionLabel('Sí, borrar'),
+                ]),
             ])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }

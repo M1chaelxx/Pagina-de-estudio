@@ -78,10 +78,14 @@ class ForoController extends Controller
 
     // ---------- Preguntar y responder ----------
 
-    public function create(Request $request, string $slug): View
+    public function create(Request $request, string $slug): View|RedirectResponse
     {
         $materia = $this->materia($slug);
-        $this->exigirParticipar($request);
+
+        if ($request->user()->foro_silenciado) {
+            return redirect()->route('foro.index', $materia->slug)->with('aviso', 'Tu cuenta no puede publicar en el foro, pero puedes leerlo. Si crees que es un error, escríbenos desde Contacto.');
+        }
+
         $lecciones = $materia->lecciones()->where('publicada', true)->get(['id', 'titulo']);
         $leccionId = $lecciones->contains('id', $request->integer('leccion')) ? $request->integer('leccion') : null;
 

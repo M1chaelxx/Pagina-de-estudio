@@ -117,7 +117,8 @@ class ForoTest extends TestCase
         $this->alumno->update(['foro_silenciado' => true]);
         $hilo = $this->hilo($this->usuario('alumno'));
 
-        $this->actingAs($this->alumno)->get($this->url('/nueva'))->assertForbidden();
+        $this->actingAs($this->alumno)->get($this->url('/nueva'))->assertRedirect($this->url())->assertSessionHas('aviso');
+        $this->get($this->url())->assertOk()->assertDontSee('Hacer una pregunta')->assertSee('solo puede leer el foro');
         $this->post($this->url(), ['titulo' => 'Hola mundo', 'cuerpo' => 'Texto suficientemente largo'])->assertForbidden();
         $this->post($this->url("/{$hilo->id}/respuestas"), ['cuerpo' => 'Respuesta'])->assertForbidden();
         $this->get($this->url("/{$hilo->id}"))->assertOk()->assertSee('no puede publicar'); // sí puede leer

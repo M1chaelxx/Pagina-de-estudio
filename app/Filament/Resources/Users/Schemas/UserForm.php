@@ -38,6 +38,7 @@ class UserForm
                 Select::make('roles')
                     ->label('Rol')
                     ->relationship('roles', 'name')
+                    ->getOptionLabelFromRecordUsing(fn ($record) => ['admin' => 'Administración', 'profesor' => 'Profesor', 'alumno' => 'Alumno'][$record->name] ?? $record->name)
                     ->multiple()
                     ->preload()
                     ->required(),

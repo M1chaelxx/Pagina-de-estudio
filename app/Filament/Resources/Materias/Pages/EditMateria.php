@@ -13,7 +13,10 @@ class EditMateria extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->modalHeading('¿Borrar esta materia?')
+                ->modalDescription(fn ($record) => 'Se borrarán también sus '.$record->lecciones()->count().' lecciones (con sus ejercicios y videos), sus '.$record->documentos()->count().' documentos y todas las preguntas de su foro. No se puede deshacer.')
+                ->modalSubmitActionLabel('Sí, borrar todo'),
         ];
     }
 

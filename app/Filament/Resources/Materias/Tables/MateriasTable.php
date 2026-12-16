@@ -28,11 +28,14 @@ class MateriasTable
                 TernaryFilter::make('publicada')->label('Publicada'),
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()->iconButton(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->modalHeading('¿Borrar las materias seleccionadas?')
+                        ->modalDescription('Se borrarán también todas sus lecciones, ejercicios, documentos y preguntas del foro. No se puede deshacer.')
+                        ->modalSubmitActionLabel('Sí, borrar todo'),
                 ]),
             ]);
     }
